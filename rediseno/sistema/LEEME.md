@@ -57,7 +57,7 @@ La web carga también las letras: Caprasimo, Kiwi Maru 300, 400 y 500, y Playwri
 | Choice | `ec-choice`, dentro de `ec-fieldset` y `ec-choices` | |
 | Field | `ec-field`, caja `ec-field__box`, ayuda `ec-field__help` | |
 | Notice | `ec-notice` | `--success`, `--danger` |
-| Header, Menu, Sidebar, Footer | `ec-header`, `ec-nav`, `ec-menu`, `ec-sidebar`, `ec-footer` | `ec-header--light`, sin cápsula. Lleva su `data-accent`, y `prepareHeader` pone la cápsula al bajar |
+| Header, Menu, Sidebar, Footer | `ec-header`, `ec-nav`, `ec-menu`, `ec-sidebar`, `ec-footer` | `ec-header--light`, sin cápsula ni botón Encargar. Lleva su `data-accent`, y `prepareHeader` pone la cápsula al bajar |
 | Product | `ec-product`, foto `ec-product__stage`, datos `ec-product__info`, acciones `ec-actions` | Con foto, mantel o textura detrás, `ec-card` en lugar de `ec-product__info` |
 | CloudWord | `ec-cloud-word`, lo crea `cloudWord` | `decorativa: true` si la palabra ya se lee al lado |
 | Spinner | `ec-spinner` | |
