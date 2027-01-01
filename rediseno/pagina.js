@@ -60,7 +60,7 @@ function cuadro(t) {
   const k = anclas.findLastIndex(a => a.getBoundingClientRect().top < vh * .4); if (k !== cap) { cap = k; nav.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
   if (Math.abs(y - y0) > 5) { cab.classList.toggle('fuera', y > y0 && y > vh * .25 && !quietas()); y0 = y; }
   // Sin fondo donde nada pasa por debajo (portada y escenas fijas); con fondo en el resto
-  const enHero = y < vh * .25, S = !enHero && quietas(true); cab.classList.toggle('ec-header--light', enHero || !!S); cab.dataset.accent = enHero ? hero.dataset.accent : S ? S.el.dataset.accent : 'nata';
+  const enHero = y < vh * .25, S = !enHero && quietas(true); cab.classList.toggle('ec-header--light', enHero || !!S); cab.classList.toggle('portada', enHero); cab.dataset.accent = enHero ? hero.dataset.accent : S ? S.el.dataset.accent : 'nata';
   if (sigue) pide();
 }
 const hero = $('#hero'), quietas = liso => fijo.matches && series.find(S => { const r = S.el.getBoundingClientRect(); return r.top < 60 && r.bottom > innerHeight + (liso ? 90 : 0) && !(liso && S.el.matches('.ec-gingham')); });

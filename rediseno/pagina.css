@@ -13,6 +13,8 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 @media (max-width: 430px) { #cabecera { padding-left: 14px; gap: 6px; } #cabecera .ec-brand { font-size: 17px; gap: 7px; } #cabecera .ec-brand img { width: 28px; height: 28px; } #cabecera .ec-button { padding-inline: 14px; } }
 @media (max-width: 374px) { #cabecera .ec-brand img { display: none; } }
 #cabecera.ec-header--light { padding-inline: 0; }
+/* El sistema esconde Encargar sin cápsula porque cuenta con otro primario a la vista. La portada no lo tiene, así que aquí se queda */
+#cabecera.portada .ec-button { visibility: visible; }
 .ec-header .ec-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 
 /* ---------- La hoja: todo entra como la Gran Tarta, una lámina de color que sube y tapa a la anterior ---------- */
@@ -82,7 +84,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 @media not all and (min-width: 861px) and (min-height: 680px) { .serie--gran-tarta, .serie--gran-tarta * { --c: 40px; } .serie--gran-tarta .escena { padding-top: 24px !important; } .serie--gran-tarta .titular { background-position: 0 100%; } .serie--gran-tarta .titular h2 { font-size: clamp(22px, 6.9vw, 27px); } }
 
 /* Sobre un dulce oscuro, la línea y el cordel van en claro. Su dibujo es la versión con contorno crema */
-[data-accent="cacao"] .corrida { stroke: var(--accent-tinta); } [data-accent="cacao"] > .pieza > .ec-price--hang::before { filter: brightness(0) invert(.94) sepia(.12); }
+[data-accent="cacao"] .corrida { stroke: var(--accent-tinta); }
 
 /* ---------- Esther y Coco a línea. Se mueven a saltos, como un dibujo animado, y solo cuando se ven ---------- */
 .dibujo { position: absolute; z-index: 2; color: #3a0f16; pointer-events: none; }
