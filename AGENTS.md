@@ -39,8 +39,10 @@ Cada regla lleva su origen entre corchetes. «Isma» es una decisión suya, reco
 - Una sola jerarquía en toda la web, también en el formulario: primario, secundario y discreto. [Isma]
 - Los precios van en etiquetas de tienda clásica. [Isma]
 - El color por dulce es un acento y tiene que admitir dulces nuevos. [Isma]
+- Cada relleno del roscón cambia el esquema entero: fondo, letra de nube, controles y dibujos. [Isma]
 
 **Imagen y letra**
+- El roscón se ve siempre limpio: nada lo tapa, los controles ocupan poco y la información se reparte a su alrededor. [Isma]
 - El roscón es el único objeto 3D. Ni Coco, ni mantel, ni letras, ni decorado. [Isma]
 - Todo lo demás es dibujo de línea fina con foto real. [Isma]
 - Detrás de una foto recortada van figuras de nuestro estilo de dibujo, para que no flote. [Isma]
