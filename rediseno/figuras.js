@@ -16,4 +16,5 @@ export const FIGURAS = {
   nubes: () => `<path d="${NUBE}" ${clara} transform="translate(-42 -72) scale(1.17 1.42)"/><path d="${NUBE}" ${media} transform="translate(226 262) scale(.42)"/><path d="${NUBE}" ${media} transform="translate(-16 -6) scale(.3)"/><g transform="translate(-42 -72) scale(1.17 1.42)">${corrida(NUBE)}</g>`,
   estallido: () => { const d = puntas(199, 172, 26), e = ondas(150, 24); return `<path d="${d}" fill="#b5202e"/><path d="${e}" fill="#fff"/><circle cx="200" cy="200" r="138" ${clara}/>${corrida(d)}`; },
 };
-export const figura = id => `<svg class="figura" viewBox="0 0 400 400" aria-hidden="true">${FIGURAS[id]()}</svg>`;
+// La mancha lleva el volumen de la letra de nube (filtro #nata, en index.html); la línea queda limpia encima
+export const figura = id => { const t = FIGURAS[id](), i = t.search(/(<g [^>]*>)?<(path|circle) class="corrida"/); return `<svg class="figura" viewBox="0 0 400 400" aria-hidden="true"><g filter="url(#nata)">${t.slice(0, i)}</g>${t.slice(i)}</svg>`; };
