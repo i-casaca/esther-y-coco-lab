@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esther &amp; Coco, repostería de casa</title>
+<meta name="claude:search" content="Prototipo de la web de una repostería casera de Madrid. Cada dulce aparece solo, grande y recortado sobre un escenario casi blanco, con relieve y sombra que responden al puntero. Se recorre con scroll, se pasa de tarta en tarta y termina en una nota de encargo sobre un paño de cuadros.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Roscones, tartaletas y tartas de celebración hechas en casa, en Madrid y por encargo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+<header id="cabecera">
+  <a class="logo" href="#inicio">Esther &amp; Coco</a>
+  <nav aria-label="Principal"><a href="#merienda">Merienda</a><a href="#velas">Celebrar</a><a href="#encargo">Encargar</a></nav>
+</header>
+<main id="contenido">
+  <i class="ancla" id="inicio"></i>
+  <!-- Hero provisional con foto: aquí entra el roscón 3D sobre blanco -->
+  <section id="hero" class="sala s-hero" data-luz="#FFFFFF">
+    <div class="texto"><h1>Roscón de Reyes</h1><p>Masa casera, almendra tostada y fruta escarchada, abierto y relleno de nata.</p></div>
+    <figure class="pieza" data-pieza="roscon" data-hondo=".1" data-largo=".5"><img src="img/roscon.webp" width="1264" height="779" alt="Roscón de Reyes abierto por la mitad y relleno de nata, con almendra, azúcar y fruta escarchada"></figure>
+  </section>
+
+  <i class="ancla" id="merienda"></i>
+  <section class="sala s-tartaleta" data-luz="#FFFFFF">
+    <figure class="pieza" data-pieza="tartaleta" data-hondo=".07" data-largo=".5"><img src="img/tartaleta.webp" width="1264" height="974" alt="Tartaleta redonda de hojaldre cubierta de fresas laminadas y brillantes"></figure>
+    <div class="texto"><h2>Tartaleta de fresa</h2><p>Hojaldre de mantequilla, crema pastelera y mermelada que Esther cuece a fuego lento. Encima, fresas laminadas al momento.</p><dl class="dato"><div><dt>Tamaño</dt><dd>28 cm</dd></div><div><dt>Raciones</dt><dd>10</dd></div></dl><a class="pedir" href="#encargo" data-pedir="Tartaleta de fresa">Encargar esta tartaleta</a></div>
+  </section>
+
+  <section class="sala s-duo" data-luz="#FFFFFF">
+    <article class="corona"><figure class="pieza" data-pieza="corona" data-hondo=".16" data-rota="-6" data-largo=".55"><img src="img/corona.webp" width="1178" height="1034" alt="Corona de brioche rellena de nata, con almendra tostada y azúcar glas"></figure>
+      <div class="texto"><h2>Corona de la Almudena</h2><p>Brioche tierno con almendra tostada y azúcar glas, abierto y lleno de nata.</p><dl class="dato"><div><dt>Tamaño</dt><dd>32 cm</dd></div><div><dt>Raciones</dt><dd>10 o 12</dd></div></dl><a class="pedir" href="#encargo" data-pedir="Corona de la Almudena">Encargar la corona</a></div></article>
+    <article class="hojaldre"><figure class="pieza" data-pieza="hojaldre" data-hondo=".05" data-rota="7" data-largo=".28"><img src="img/hojaldre.webp" width="1152" height="1264" alt="Plancha de hojaldre con filas de mango, kiwi, piña y frambuesas"></figure>
+      <div class="texto"><h2>Hojaldre de la huerta</h2><p>Crema pastelera y fruta de temporada, en filas. Tú eliges qué fruta.</p><dl class="dato"><div><dt>Raciones</dt><dd>10</dd></div></dl><a class="pedir" href="#encargo" data-pedir="Hojaldre de la huerta">Encargar el hojaldre</a></div></article>
+  </section>
+
+  <i class="ancla" id="velas"></i>
+  <section class="sala s-velas" data-luz="#FFFFFF" aria-labelledby="t-velas" aria-roledescription="carrusel">
+    <h2 id="t-velas">Para soplar las velas</h2>
+    <div class="piezas"></div>
+    <div class="fichas" aria-live="polite"></div>
+    <fieldset class="capsula"><legend>Elegir tarta</legend></fieldset>
+  </section>
+
+  <section class="sala s-gran" data-luz="#FFFFFF">
+    <figure class="pieza" data-pieza="gran" data-hondo=".12" data-rota="-9" data-largo=".4"><img src="img/gran.webp" width="1264" height="1149" alt="Tarta enorme con corona de Kit Kat, fresas, nubes y huevos de chocolate"></figure>
+    <div class="texto"><h2>La Gran Tarta de Esther</h2><p>Kilo y medio de nata montada al momento, 1,7&nbsp;kilos de fresas y una corona entera de Kit Kat.</p><dl class="dato"><div><dt>Tamaño</dt><dd>30 cm</dd></div><div><dt>Peso</dt><dd>5 kg</dd></div><div><dt>Raciones</dt><dd>30</dd></div></dl><a class="pedir" href="#encargo" data-pedir="La Gran Tarta de Esther">Encargar la Gran Tarta</a></div>
+  </section>
+
+  <section class="sala s-casa" data-luz="#FFFFFF">
+    <figure class="pieza" data-pieza="macro" data-hondo=".09" data-rota="-7" data-largo=".3"><img src="img/roscon.webp" width="1264" height="779" alt=""></figure>
+    <div class="texto"><h2>Hecho en la cocina de Esther</h2><p>Masa casera, nata 100&nbsp;% láctea y fruta natural, sin preparados industriales. Aquí no hay vitrina ni stock. Cada pieza empieza cuando la encargas y se monta cerca de tu fecha, para que la nata y la fruta lleguen en su punto.</p><p>Coco supervisa desde el suelo.</p></div>
+  </section>
+
+  <i class="ancla" id="encargo"></i>
+  <section class="sala s-encargo" data-luz="#FFFFFF" aria-labelledby="t-encargo">
+    <div class="pano" data-pano aria-hidden="true"></div>
+    <form class="nota" id="nota">
+      <h2 id="t-encargo">Hola, Esther</h2>
+      <p class="frase">Me gustaría encargar <label><span>Producto</span><select id="producto" name="producto"></select></label> para el <label><span>Fecha</span><input id="fecha" name="fecha" type="date" required></label>. Seremos <label><span>Número de personas</span><input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="99" value="10" required></label> y me llamo <label><span>Tu nombre</span><input id="nombre" name="nombre" autocomplete="given-name" placeholder="tu nombre" required></label>.</p>
+      <p class="error" id="error" role="alert"></p>
+      <div class="acciones"><button type="submit">Enviar por WhatsApp</button><a id="correo" href="mailto:">Mejor por correo</a></div>
+      <p class="aviso" id="aviso">Se abre WhatsApp con la nota escrita. Esther te responde con el hueco y los detalles.</p>
+    </form>
+  </section>
+</main>
+<footer><p class="logo">Esther &amp; Coco</p><p>Repostería de casa en Madrid, por encargo.</p><a href="#inicio">Volver al roscón</a></footer>
+<script src="config.js"></script>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>
