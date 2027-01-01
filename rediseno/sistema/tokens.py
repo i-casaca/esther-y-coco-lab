@@ -5,7 +5,9 @@
   python3 rediseno/sistema/tokens.py --check   falla si tokens.css no está al día
 
 Un dulce nuevo es una línea en "accent" de tokens.json: matiz, claridad y croma (OKLCH).
-De ahí salen el fondo, las figuras, la tinta y la sombra. "fondo" fija un color ya aprobado.
+De ahí salen el fondo, las figuras, la tinta, la sombra, la masa de la nube y el botón.
+Para afinarlo: "fondo", "masa", "accion" y "viva" fijan ese color, en hexadecimal o [L, C, H];
+"canto" es la fuerza de la sombra interior de la letra de nube.
 """
 import json
 import math
@@ -25,7 +27,7 @@ LETRAS = {
 }
 # Volumen de la nube. "initial" deja que el botón use la sombra del color de la sección
 NUBE = {
-    "strong-low": ("rgb(88 10 22 / .5)", "rgb(181 32 46 / .5)"),
+    "strong-low": ("color-mix(in srgb, color-mix(in srgb, var(--background-action-strong-pressed), #000 40%) 60%, transparent)", "rgb(181 32 46 / .5)"),
     "strong-high": ("rgb(255 255 255 / .42)", "#fff"),
     "soft-low": ("initial", "rgb(40 5 10 / .5)"),
     "soft-high": ("#fff", "rgb(255 255 255 / .18)"),
@@ -59,6 +61,42 @@ def oklch(L, C, H):
         C -= .004
 
 
+def tono(x):
+    return x if isinstance(x, str) else oklch(*x)
+
+
+def esquema(a, color, oscuro):
+    """Material de la nube (letra y opción elegida) y botón principal, en el color del dulce."""
+    H, blanco, tinta = a["matiz"], "#FFFFFF", P["berry/900"]
+    m = a.get("masa", (.56, .085, H) if oscuro else (.70, .13, H))
+    masa = tono(m)
+    if isinstance(m, str):  # nata: blanca, con canto rosado
+        claro, canto = blanco, oklch(.60, .10, 28)
+    else:
+        L, C, h = m
+        claro = oklch(min(.97, L + .24), C * .55, h + 4)
+        canto = oklch(.16 if oscuro else L - .30, C * .8, h - 8)
+    color |= {"viva": tono(a.get("viva", (.64, .12, H))), "masa": masa, "masa-luz": claro, "masa-borde": canto,
+              "masa-texto": tinta if ratio(tinta, masa) >= 4.5 else blanco}
+    x = a.get("accion", "#F6DDCF" if oscuro else (.47, .11, H))
+    if oscuro:  # sobre oscuro el botón es crema; en caja blanca, del color del fondo
+        accion, pasar, pulsar, texto = x, P["cream/accent"], "#E3BFAB", color["fondo"]
+        papel = (color["fondo"], color["figura"], color["sombra"], P["cream/accent"])
+    else:
+        if isinstance(x, str):
+            accion, pasar, pulsar = x, P["berry/550"], P["berry/700"]
+        else:
+            L, C, h = x
+            while ratio(oklch(L, C, h), blanco) < 4.8:
+                L -= .005
+            accion, pasar, pulsar = oklch(L, C, h), oklch(L - .035, C, h), oklch(L - .12, C * .9, h)
+        texto = blanco
+        papel = (accion, pasar, pulsar, texto)
+    claves = ("accion", "accion-pasar", "accion-pulsar", "accion-texto")
+    color |= dict(zip(claves, (accion, pasar, pulsar, texto)))
+    color |= dict(zip((k.replace("accion", "papel") for k in claves), papel))
+
+
 def acento(a):
     """Colores de un dulce, y los tokens de texto que cambian sobre su fondo."""
     H, L, C = a["matiz"], a["claridad"], a["croma"]
@@ -73,20 +111,30 @@ def acento(a):
         "figura-clara": oklch(.52, .09, H) if oscuro else oklch(min(.965, L + .062), C * .5, H),
         "tinta": tinta,
         "tinta-suave": suave,
+        "marca": tinta if oscuro else next(P[b] for b in ("berry/500", "berry/550", "berry/700") if ratio(P[b], fondo) >= 4.5),
         "sombra": oklch(.18, .05, H) if oscuro else oklch(.42, .09, H),
     }
+    esquema(a, color, oscuro)
     texto = {
         "text/on-surface/default": tinta,
         "text/on-surface/subtle/default": suave,
         "text/link/default": enlace,
         "text/link/hover": P["milk/0"] if oscuro else tinta,
         "text/danger/default": enlace,
+        "text/brand/default": color["marca"],
         "border/action/strong/focus": tinta,
     }
     return color, texto
 
 
 A = {n: acento(a) for n, a in T["accent"].items()}
+
+
+ACCION = [(k, x[0]) for k, x in S.items() if x[0].startswith("accent/")]
+
+
+def valor(ruta, dulce="nata"):
+    return A[dulce][0][ruta[7:]] if ruta.startswith("accent/") else P[ruta]
 
 
 def var(ruta):
@@ -104,33 +152,41 @@ def letra(t, tam):
 def genera():
     semantica = lambda i: [(var(k), f"var({var(x[i])})") for k, x in S.items()]
     nube = lambda i: [(f"--cloud-{k}", x[i]) for k, x in NUBE.items()]
+    colores = lambda n: [(f"--accent-{k}", x.lower()) for k, x in A[n][0].items()] + [("--accent-canto", T["accent"][n].get("canto", .7))]
+    accion = [(var(k), f"var({var(x)})") for k, x in ACCION]
+    # En caja blanca el botón usa la versión para papel, que solo cambia en los dulces oscuros
+    papel = [(k, v.replace("--accent-accion", "--accent-papel")) for k, v in semantica(0)]
     base = [(var(k), x.lower()) for k, x in P.items()]
-    base += [(f"--accent-{k}", x.lower()) for k, x in A["nata"][0].items()]
+    base += colores("nata")
     base += [(var(f"type/{k}"), letra(t, "lg")) for k, t in T["type"].items()]
     base += [(var(k), x) for k, x in T["dimension"].items()]
     movil = [(var(f"type/{k}"), letra(t, "sm")) for k, t in T["type"].items() if t["lg"] != t["sm"]]
     partes = [
         "/* Generado por tokens.py desde tokens.json. No editar a mano. */",
-        bloque(":root", base),
+        bloque(":root", base + semantica(0) + nube(0)),
         "@media (max-width: 860px) {\n" + bloque(":root", movil, "  ") + "\n}",
-        '/* Franja fresa: data-theme="on-brand" en la sección */\n'
-        + bloque('[data-theme="on-brand"]', semantica(1) + nube(1) + [("--accent-sombra", "var(--berry-900)")]),
-        "/* Tema claro: la página y todas las cajas blancas */\n"
-        + bloque(f":root, {PAPEL}", semantica(0) + nube(0)),
         "/* Un color por dulce: data-accent en la sección */\n" + "\n".join(
-            bloque(f'[data-accent="{n}"]', [(f"--accent-{k}", x.lower()) for k, x in color.items()]
-                   + [(var(k), x.lower()) for k, x in texto.items()])
-            for n, (color, texto) in A.items()),
+            bloque(f'[data-accent="{n}"]', colores(n) + [(var(k), x.lower()) for k, x in texto.items()])
+            for n, (_, texto) in A.items()),
+        bloque("[data-accent]", accion + [("--cloud-strong-low", NUBE["strong-low"][0])]),
+        '/* Franja fresa: data-theme="on-brand" en la sección. Gana al color del dulce */\n'
+        + bloque('[data-theme="on-brand"]', semantica(1) + nube(1) + [c for c in colores("nata") if "-accion" in c[0] or "-papel" in c[0]] + [("--accent-sombra", "var(--berry-900)")]),
+        "/* Cajas blancas: vuelven al tema claro y conservan el botón del dulce */\n"
+        + bloque(PAPEL, papel + nube(0)),
     ]
     return "\n\n".join(partes) + "\n"
 
 
 def contraste():
-    pruebas = [(f"{m}  {a} / {b}", P[S[a][m != "default"]], P[S[b][m != "default"]], mn) for a, b, m, mn in T["pairs"]]
+    pruebas = [(f"{m}  {a} / {b}", valor(S[a][m != "default"]), valor(S[b][m != "default"]), mn) for a, b, m, mn in T["pairs"]]
     for n, (c, t) in A.items():
         f = c["fondo"]
         pruebas += [(f"{n}  tinta", c["tinta"], f, 7), (f"{n}  tinta-suave", c["tinta-suave"], f, 4.5),
                     (f"{n}  tinta sobre figura", c["tinta"], c["figura"], 4.5)]
+        pruebas += [(f"{n}  masa-texto / masa", c["masa-texto"], c["masa"], 4.5),
+                    (f"{n}  canto de la nube", c["masa"] if T["accent"][n]["claridad"] < .5 else c["masa-borde"], f, 2 if T["accent"][n]["claridad"] < .5 else 3),
+                    (f"{n}  botón / fondo", c["accion"], f, 3), (f"{n}  botón / caja blanca", c["papel"], "#FFFFFF", 4.5)]
+        pruebas += [(f"{n}  texto / {v}{e}", c[v + "-texto"], c[v + e], 4.5) for v in ("accion", "papel") for e in ("", "-pasar", "-pulsar")]
         pruebas += [(f"{n}  {k}", x, f, 3 if k.startswith("border") else 4.5) for k, x in t.items()]
     fallos = [(q, ratio(a, b), mn) for q, a, b, mn in pruebas if ratio(a, b) < mn]
     for q, r, mn in fallos:
