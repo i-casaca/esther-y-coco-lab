@@ -23,6 +23,7 @@
   <button class="cierra-menu" type="button">Cerrar</button>
   <nav aria-label="Toda la oferta"><a href="#inicio">Roscón <small>desde 25&nbsp;€</small></a><a href="#merienda">Merienda <small>desde 45&nbsp;€</small></a><a href="#velas">Cumpleaños <small>desde 60&nbsp;€</small></a><a href="#gran-tarta">Gran Tarta <small>150&nbsp;€</small></a><a href="#encargo">Encargar</a></nav>
 </dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="calco1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="calco2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="14"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="calco3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="fondo" aria-hidden="true"></div>
 <main id="contenido">
   <i class="ancla" id="inicio"></i>
@@ -65,7 +66,7 @@
           <p class="meta">28 cm · 10 raciones</p>
           <div class="compra"><p class="precio">45&nbsp;€</p><a class="boton" href="#encargo" data-pedir="Tartaleta de fresa">Encargar tartaleta</a></div>
         </div>
-        <figure class="pieza" data-pieza="tartaleta"><img src="img/tartaleta.webp" width="1264" height="974" alt="Tartaleta redonda de hojaldre cubierta de fresas laminadas y brillantes"></figure>
+        <figure class="pieza" data-pieza="tartaleta"><img src="img/tartaleta.webp" width="1264" height="974" alt="Tartaleta redonda de hojaldre cubierta de fresas laminadas y brillantes"><div class="dibujo d-1" data-dibujo="1-tartaleta" aria-hidden="true"></div></figure>
       </article>
       <article class="escena">
         <div class="ficha">
@@ -74,7 +75,7 @@
           <p class="meta">32 cm · 10 o 12 raciones</p>
           <div class="compra"><p class="precio">45&nbsp;€</p><a class="boton" href="#encargo" data-pedir="Corona de la Almudena">Encargar corona</a></div>
         </div>
-        <figure class="pieza" data-pieza="corona"><img src="img/corona.webp" width="1178" height="1034" alt="Corona de brioche rellena de nata, con almendra tostada y azúcar glas"></figure>
+        <figure class="pieza" data-pieza="corona"><img src="img/corona.webp" width="1178" height="1034" alt="Corona de brioche rellena de nata, con almendra tostada y azúcar glas"><div class="dibujo d-2" data-dibujo="2-corona" aria-hidden="true"></div></figure>
       </article>
       <article class="escena">
         <div class="ficha">
@@ -83,7 +84,7 @@
           <p class="meta">10 raciones</p>
           <div class="compra"><p class="precio">50&nbsp;€</p><a class="boton" href="#encargo" data-pedir="Hojaldre de la huerta">Encargar hojaldre</a></div>
         </div>
-        <figure class="pieza" data-pieza="hojaldre"><img src="img/hojaldre.webp" width="1152" height="1264" alt="Plancha de hojaldre con filas de mango, kiwi, piña y frambuesas"></figure>
+        <figure class="pieza" data-pieza="hojaldre"><img src="img/hojaldre.webp" width="1152" height="1264" alt="Plancha de hojaldre con filas de mango, kiwi, piña y frambuesas"><div class="dibujo d-3" data-dibujo="3-hojaldre" aria-hidden="true"></div></figure>
       </article>
       <nav class="pestanas" aria-label="Dulces para la merienda"><i aria-hidden="true"></i><button type="button">Tartaleta</button><button type="button">Corona</button><button type="button">Hojaldre</button></nav>
     </div>
@@ -129,6 +130,7 @@
         </div>
         <figure class="pieza" data-pieza="bosque"><img src="img/bosque.webp" width="940" height="760" alt="Tarta con frambuesas, fresas, nubes y borde de Huesitos blancos y negros" draggable="false"></figure>
       </article>
+      <div class="dibujo d-4" data-dibujo="4-soplan" aria-hidden="true"></div>
       <fieldset class="pestanas"><legend class="oculto">Elegir tarta</legend><i aria-hidden="true"></i><label><input type="radio" name="tarta" value="0" checked><span>Huesitos</span></label><label><input type="radio" name="tarta" value="1" ><span>Ferrero</span></label><label><input type="radio" name="tarta" value="2" ><span>Lima</span></label><label><input type="radio" name="tarta" value="3" ><span>Bosque</span></label></fieldset>
     </div>
   </section>
@@ -143,6 +145,7 @@
           <div class="compra"><p class="precio">150&nbsp;€</p><a class="boton" href="#encargo" data-pedir="La Gran Tarta de Esther">Encargar la Gran Tarta</a></div>
         </div>
       <figure class="pieza" data-pieza="gran"><img src="img/gran.webp" width="1264" height="1149" alt="Tarta enorme con corona de Kit Kat, fresas, nubes y huevos de chocolate"></figure>
+      <div class="dibujo d-5" data-dibujo="5-gran-tarta" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -161,7 +164,7 @@
       <div class="acciones"><button class="boton" type="submit">Enviar por WhatsApp</button><a id="correo" href="mailto:">Mejor por correo</a></div>
       <p class="aviso" id="aviso">Se abre WhatsApp con la nota escrita. Los precios son orientativos: Esther te confirma el tuyo y el hueco.</p>
     </form>
-    <div class="regalo" data-par="60" aria-hidden="true"></div>
+    <div class="regalo" data-par="60" aria-hidden="true"><div class="dibujo d-6" data-dibujo="6-nota" aria-hidden="true"></div></div>
   </section>
 </main>
 <footer class="hoja"><p>Repostería de casa en Madrid, por encargo.</p><a href="#inicio">Volver arriba</a><img class="sello" src="img/sello-blanco.svg" width="240" height="240" alt=""></footer>

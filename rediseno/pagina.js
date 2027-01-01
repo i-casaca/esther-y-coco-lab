@@ -29,6 +29,11 @@ const ve = k => { const r = esc.getBoundingClientRect(); scrollTo({ top: scrollY
 botones.forEach((b, k) => b.onclick = () => ve(k));
 escenas.forEach((el, k) => el.addEventListener('focusin', () => { if (Math.abs(s - k) > .4) ve(k); }));
 
+// Dibujos de línea: se cargan aparte y solo se mueven a la vista
+for (const d of $$('[data-dibujo]')) fetch(`img/dibujos/${d.dataset.dibujo}.svg`).then(r => r.ok ? r.text() : '').then(t => { d.innerHTML = t; });
+const mira = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('vivo', e.isIntersecting)), { threshold: .2 });
+$$('[data-dibujo]').forEach(d => mira.observe(d));
+
 // Manifiesto
 const man = $('.manifiesto'); man.innerHTML = man.textContent.split(/ /).map(w => `<span>${w}</span>`).join(' '); const pal = $$('span', man);
 
