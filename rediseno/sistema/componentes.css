@@ -73,6 +73,83 @@
   cursor: not-allowed;
 }
 
+/* ---------- Icon ----------
+   <span class="ec-icon" data-icon="menu"></span>
+   Decorativo: el nombre lo pone quien lo contiene. Toma el color del texto. */
+:root {
+  --icon-shape-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8H20M4 16H20'/%3E%3C/svg%3E");
+  --icon-shape-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6L18 18M18 6L6 18'/%3E%3C/svg%3E");
+  --icon-shape-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5L12 15.5L18 9.5'/%3E%3C/svg%3E");
+  --icon-shape-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11H19M9 4.5V8M15 4.5V8M5 7H19V19H5V7Z'/%3E%3C/svg%3E");
+  --icon-shape-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12H19M13 18L19 12L13 6'/%3E%3C/svg%3E");
+  --icon-shape-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5L9.5 17L19 7.5'/%3E%3C/svg%3E");
+}
+.ec-icon {
+  flex: none;
+  display: inline-block;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--shape) center / contain no-repeat;
+  mask: var(--shape) center / contain no-repeat;
+}
+.ec-icon[data-icon="menu"] { --shape: var(--icon-shape-menu); }
+.ec-icon[data-icon="close"] { --shape: var(--icon-shape-close); }
+.ec-icon[data-icon="chevron-down"] { --shape: var(--icon-shape-chevron-down); }
+.ec-icon[data-icon="calendar"] { --shape: var(--icon-shape-calendar); }
+.ec-icon[data-icon="arrow-right"] { --shape: var(--icon-shape-arrow-right); }
+.ec-icon[data-icon="check"] { --shape: var(--icon-shape-check); }
+
+/* ---------- IconButton ----------
+   <button class="ec-icon-button" type="button" aria-label="Abrir el menú">
+     <span class="ec-icon" data-icon="menu"></span>
+   </button>
+   data-kind: plain (por defecto), solid. El aria-label es obligatorio. */
+.ec-icon-button {
+  --fill: transparent;
+  --fill-hover: var(--background-action-subtle-hover);
+  --fill-pressed: var(--background-action-subtle-pressed);
+  --fill-disabled: transparent;
+  --label: var(--text-action-strong-default);
+  --radius: var(--border-radius-full);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-target-min);
+  height: var(--size-target-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--fill);
+  color: var(--label);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-out);
+}
+.ec-icon-button[data-kind="solid"] {
+  --fill: var(--background-action-strong-default);
+  --fill-hover: var(--background-action-strong-hover);
+  --fill-pressed: var(--background-action-strong-pressed);
+  --fill-disabled: var(--background-action-strong-disabled);
+  --label: var(--text-on-action-default);
+}
+@media (hover: hover) {
+  .ec-icon-button:hover { background: var(--fill-hover); }
+}
+.ec-icon-button:active { background: var(--fill-pressed); }
+.ec-icon-button:focus-visible {
+  outline: var(--border-width-focus) solid var(--border-action-strong-focus);
+  outline-offset: var(--border-offset-focus);
+}
+.ec-icon-button:disabled {
+  background: var(--fill-disabled);
+  color: var(--text-on-surface-disabled);
+  cursor: not-allowed;
+}
+
 /* ---------- Link ----------
    <a class="ec-link" href="…">Escríbenos por WhatsApp</a>
    Toma el tamaño del texto que lo rodea. Siempre subrayado. */
@@ -170,7 +247,8 @@
      <input class="ec-field__control" id="nombre" name="nombre" aria-describedby="nombre-ayuda">
      <p class="ec-field__help" id="nombre-ayuda">Para saber cómo llamarte.</p>
    </div>
-   kind: text es <input>, textarea es <textarea>. El error lo pone campo.js. */
+   kind es el control nativo: <input>, <textarea>, <select>, <input type="date">, <input type="number">.
+   En <select>, la opción de ejemplo lleva value="". El error lo pone campo.js. */
 .ec-field {
   --fill: var(--background-surface-strong-default);
   --fill-disabled: var(--background-action-strong-disabled);
@@ -208,6 +286,38 @@
   appearance: none;
   transition: box-shadow var(--motion-duration-fast) var(--motion-easing-out);
 }
+/* Filas fijas, para que el icono de lista y fecha caiga sobre el control */
+.ec-field__label { grid-area: 1 / 1; }
+.ec-field__control { grid-area: 2 / 1; }
+.ec-field > :is(.ec-field__help, .ec-field__error) { grid-area: 3 / 1; }
+.ec-field:has(> :is(select, [type="date"]))::after {
+  --shape: var(--icon-shape-chevron-down);
+
+  content: "";
+  grid-area: 2 / 1;
+  place-self: center end;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  margin-right: var(--space-16);
+  background: var(--value);
+  -webkit-mask: var(--shape) center / contain no-repeat;
+  mask: var(--shape) center / contain no-repeat;
+  pointer-events: none;
+}
+.ec-field:has(> :disabled)::after { background: var(--text-on-surface-disabled); }
+select.ec-field__control { padding-right: var(--space-48); text-overflow: ellipsis; cursor: pointer; }
+select.ec-field__control:has(option[value=""]:checked):enabled { color: var(--placeholder); }
+select.ec-field__control option { color: var(--value); }
+.ec-field__control[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.ec-field__control::-webkit-inner-spin-button { appearance: none; margin: 0; }
+/* Fecha: nuestro icono encima y el del navegador debajo, transparente y pulsable */
+@supports selector(::-webkit-calendar-picker-indicator) {
+  .ec-field:has(> [type="date"])::after { --shape: var(--icon-shape-calendar); }
+  .ec-field__control::-webkit-calendar-picker-indicator { width: var(--size-icon-md); height: var(--size-icon-md); padding: 0; opacity: 0; cursor: pointer; }
+}
+@supports not selector(::-webkit-calendar-picker-indicator) {
+  .ec-field:has(> [type="date"])::after { display: none; }
+}
 textarea.ec-field__control {
   min-height: var(--size-control-textarea);
   resize: vertical;
@@ -240,12 +350,12 @@ textarea.ec-field__control {
 
 /* ---------- Para todos ---------- */
 @media (prefers-reduced-motion: reduce) {
-  :is(.ec-button, .ec-link, .ec-field__control) { transition-duration: 0s; }
+  :is(.ec-button, .ec-icon-button, .ec-link, .ec-field__control) { transition-duration: 0s; }
 }
 /* Contraste alto del sistema: los rellenos y sombras desaparecen, así que se dibuja el borde */
 @media (forced-colors: active) {
-  .ec-button, .ec-tag, .ec-notice, .ec-field__control { border: var(--border-width-default) solid; }
+  .ec-button, .ec-icon-button, .ec-tag, .ec-notice, .ec-field__control { border: var(--border-width-default) solid; }
   .ec-field__control[aria-invalid="true"] { border-width: var(--border-width-strong); }
-  .ec-button:disabled, .ec-field__control:disabled { color: GrayText; border-color: GrayText; }
-  .ec-notice__title::before { background: CanvasText; }
+  .ec-button:disabled, .ec-icon-button:disabled, .ec-field__control:disabled { color: GrayText; border-color: GrayText; }
+  .ec-notice__title::before, .ec-icon, .ec-field::after { background: CanvasText; }
 }

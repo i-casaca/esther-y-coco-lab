@@ -1,6 +1,6 @@
 # Componentes base
 
-Button, Link, Tag, Notice y Field (texto), con los nombres y valores de Main Library en Figma. HTML y CSS, sin compilación.
+Button, IconButton, Link, Tag, Notice, Field e Icon, con los nombres y valores de Main Library en Figma. HTML y CSS, sin compilación.
 
 Para ver la muestra: `python3 -m http.server` en la raíz del repositorio y abrir `/rediseno/sistema/`.
 
@@ -9,7 +9,7 @@ Para ver la muestra: `python3 -m http.server` en la raíz del repositorio y abri
 | `tokens.json` | Los valores. Copia de la propuesta de tokens; Figma manda | No |
 | `genera-tokens.py` | Escribe `tokens.css` y comprueba el contraste AA. Con `--check` solo avisa | No |
 | `tokens.css` | Generado. No se edita | Sí |
-| `componentes.css` | Los cinco componentes. El HTML de cada uno está en su comentario | Sí |
+| `componentes.css` | Los componentes. El HTML de cada uno está en su comentario | Sí |
 | `campo.js` | `ponError` y `revisa`, para los errores de un formulario | Si hay formulario |
 | `index.html`, `muestra.css`, `muestra.js` | Página de muestra con todos los estados | No |
 
@@ -26,7 +26,7 @@ Cada componente empieza con su bloque de variables (`--fill`, `--radius`, `--dur
 
 ## Accesibilidad
 
-- Botones y campos miden 52 px de alto. El foco es un anillo de 3 px con separación.
+- Botones y campos miden 52 px de alto; IconButton, 44, y siempre lleva `aria-label`. El foco es un anillo de 3 px con separación.
 - El error de un campo se dice con texto, se enlaza con `aria-describedby` y marca `aria-invalid`. Al enviar, el foco va al primer fallo.
 - Un Notice que aparece después de cargar la página va dentro de un contenedor con `role="status"` que ya existía.
 - Con movimiento reducido no hay transiciones. En contraste alto del sistema, los bordes se dibujan.

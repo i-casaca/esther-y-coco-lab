@@ -58,6 +58,8 @@
   --border-offset-focus-field: 2px;
   --border-offset-focus-link: 1px;
   --border-radius-xs: 4px;
+  --size-icon-md: 24px;
+  --size-target-min: 44px;
   --opacity-pattern: 0.45;
   --font-family-heading: "Caprasimo", "Cooper Black", serif;
   --font-family-body: "Figtree", system-ui, sans-serif;
