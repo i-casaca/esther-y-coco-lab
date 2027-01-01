@@ -245,7 +245,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
 
   /* Roscón: dos tramos (aro y trozo), cada uno con base, relleno y tapa */
   const giro = new THREE.Group(); escena.add(giro);
-  const BASE = 0.46, tramos = [], cortes = [];
+  const BASE = 0.46, tramos = [], cortes = [], planos = [];
   for (const [u0, u1] of [[CORTE[1], CORTE[0] + TAU], CORTE]) {
     const g = new THREE.Group(), base = new THREE.Group(), relleno = new THREE.Group(), tapaG = new THREE.Group(), nu = Math.round((u1 - u0) * 62);
     g.position.y = BASE; g.add(base, relleno, tapaG); giro.add(g);
@@ -254,7 +254,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
       for (const u of [u0, u1]) { const t = con(tapa(masa, u, a, b, yc), mMiga); cortes.push(t); dest.add(t); }
       const plano = (u, v, o) => { masa(u, 0, o); const r0 = Math.hypot(o.x, o.z); masa(u, PI, o); const r1 = Math.hypot(o.x, o.z), r = mix(r0, r1, v); return o.set(r * cos(u), 0, r * sin(u)); };
       const pg = malla(plano, u0, u1, 0, 1, nu >> 1, 4), pp = pg.attributes.position, pu = pg.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pp.getX(i) * 0.6, pp.getZ(i) * 0.6);
-      dest.add(con(pg, mMiga, false)); await respira();
+      { const t = con(pg, mMiga, false); planos.push(t); dest.add(t); } await respira();
     }
     tramos.push({ g, base, relleno, tapa: tapaG, u0, u1 });
   }
@@ -355,7 +355,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
     else if (cambia) { if (quieto || !hay || traza <= 0) { pon(mom.relleno); traza = quieto ? 1 : 0; } else if (M.alza.x > 0.3) traza = max(0, traza - dt * 3.4); vivo = true; }
     else if (traza < 1) { traza = min(1, traza + dt * 1.25); vivo = true; }
     const abierta = intro >= 0 && intro < 1.55 ? 5 : cambia || traza < 0.93 && hay ? 0.72 : 0;
-    M.alza.a = max(mom.abrir * (1 - baja), abierta, asoma && mom.abrir < 0.2 ? 0.16 : 0); M.hueco.a = mom.relleno || (cambia && hay) ? ALTO : 0; M.porcion.a = intro >= 0 || cambia ? 0 : mom.porcion * (1 - baja);
+    M.alza.a = max(mom.abrir * (1 - baja), abierta, asoma && mom.relleno && mom.abrir < 0.2 ? 0.16 : 0); M.hueco.a = mom.relleno || (cambia && hay) ? ALTO : 0; M.porcion.a = intro >= 0 || cambia ? 0 : mom.porcion * (1 - baja);
     { const v = vista(), b = paso(0.05, 0.95, baja); for (const k of ['alto', 'zoom', 'x', 'y']) { M[k].a = mix(mom[k] + (v.de[k] || 0), v.a[k], b); if (baja !== antesBaja) { M[k].x = M[k].a; M[k].v = 0; } } antesBaja = baja; } if (arrastra?.raton) M.el.a = arrastra.dy;
     for (const m of Object.values(M)) { if (quieto) { m.x = m.a; m.v = 0; continue; }
       for (let i = 0; i < 4; i++) { const h = dt / 4; m.v += ((m.a - m.x) * m.k - m.v * m.c) * h; m.x += m.v * h; } if (abs(m.a - m.x) > 1e-3 || abs(m.v) > 1e-3) vivo = true; }
@@ -393,9 +393,11 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
   }
   function dibuja() {
     giro.rotation.y = angulo + baja * 2.4; const pr = M.presion.x; giro.scale.set(1 + pr * 0.022, 1 - pr * 0.075, 1 + pr * 0.022); flota(quieto ? 4 : reloj + 4, ultimaLluvia); escudilla(); sol.intensity = KEY * luz; rebote.intensity = REB * luz; escena.environmentIntensity = mix(mantel ? 0.1 : 0.3, ENV, luz);
-    tramos.forEach((t, i) => { const a = M.alza.x; t.tapa.position.y = max(0, M.hueco.x) + a; const inc = min(a, 1); t.tapa.rotation.set(0.1 * inc, 0, -0.09 * inc);
+    tramos.forEach((t, i) => { const a = M.alza.x; const abre = max(0, M.hueco.x) + a; t.tapa.position.y = abre > 0.004 ? abre : -0.005; const inc = min(a, 1); t.tapa.rotation.set(0.1 * inc, 0, -0.09 * inc);
       if (i) { t.g.position.x = cos(corteU) * M.porcion.x; t.g.position.z = sin(corteU) * M.porcion.x; } });
     for (const t of cortes) t.visible = M.porcion.x > 0.004;
+    // Cerrado (Solo) es una sola masa: sin miga a la vista y con la tapa apenas encajada, para que no asome la junta
+    { const abierto = max(0, M.hueco.x) + M.alza.x > 0.004; for (const t of planos) t.visible = abierto; }
     const asp = ancho / altoPx, e = clamp(M.alto.x + M.el.x, 8, 84) * PI / 180, d = 11.1 / M.zoom.x * max(1, 0.76 / asp), az = M.az.x, y = 0.5 + min(M.alza.x, 1) * 0.36;
     camara.position.set(sin(az) * cos(e) * d, y + sin(e) * d, cos(az) * cos(e) * d); camara.lookAt(0, y, 0);
     if (escena.fog) { escena.fog.near = d + 2.5; escena.fog.far = d + 17; }
