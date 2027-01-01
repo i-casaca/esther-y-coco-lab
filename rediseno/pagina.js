@@ -56,11 +56,15 @@ function cuadro(t) {
   // El sello rueda con la página y termina recto justo al llegar al final
   sello.style.rotate = quieto.matches ? '' : `${(Math.max(0, document.documentElement.scrollHeight - vh - y) * .12).toFixed(2)}deg`;
   const k = anclas.findLastIndex(a => a.getBoundingClientRect().top < vh * .4); if (k !== cap) { cap = k; nav.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-  if (Math.abs(y - y0) > 5) { cab.classList.toggle('fuera', !fijo.matches && y > y0 && y > vh * .4); y0 = y; }
+  if (Math.abs(y - y0) > 5) { cab.classList.toggle('fuera', y > y0 && y > vh * .25 && !quietas()); y0 = y; }
+  // Sin fondo donde nada pasa por debajo (portada y escenas fijas); con fondo en el resto
+  cab.classList.toggle('solida', !(y < vh * .25 || quietas(true))); cab.classList.toggle('clara', y < vh * .25 && hero.dataset.accent === 'cacao');
   if (sigue) pide();
 }
+const hero = $('#hero'), quietas = liso => fijo.matches && series.some(S => { const r = S.el.getBoundingClientRect(); return r.top < 60 && r.bottom > innerHeight && !(liso && S.el.matches('.ec-gingham')); });
 const pide = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
 addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); fijo.addEventListener('change', pide); pide();
+new MutationObserver(pide).observe(hero, { attributeFilter: ['data-accent'] });
 
 prepareMenu($('#menu'), $('.ec-menu-open'));
 
@@ -70,7 +74,7 @@ sel.innerHTML = `<option value="roscon">${ROSCON.nombre}</option>` + MOMENTOS.ma
 const opcion = (n, v, t, s = '') => `<label class="ec-choice"><input type="radio" name="${n}" value="${v}" ${E[n] === v ? 'checked' : ''}>${t}<small data-de="${v}">${s}</small></label>`;
 $('#opciones').innerHTML = `<fieldset class="ec-fieldset"><legend>Relleno</legend><div class="ec-choices">${ROSCON.rellenos.map(([v, t]) => opcion('relleno', v, t)).join('')}</div></fieldset><fieldset class="ec-fieldset"><legend>Tamaño</legend><div class="ec-choices">${ROSCON.tamanos.map(([v, t]) => opcion('tamano', v, t)).join('')}</div></fieldset>`;
 $$('#opciones small[data-de]').forEach(s => { if (!ROSCON.peso[s.dataset.de]) s.remove(); });
-const todo = [ROSCON, ...DULCES]; $('#foto').innerHTML = todo.map(d => `<figure class="pieza" data-accent="${d.acento}" data-id="${d.id}" hidden>${figura(d.figura).replaceAll('f-mantel', 'f-mantel-2')}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="" loading="lazy" style="width:${d.ancho}%"></figure>`).join('') + '<p class="ec-price ec-price--lg" id="total"></p>';
+const todo = [ROSCON, ...DULCES]; $('#foto').innerHTML = todo.map(d => `<figure class="pieza" data-accent="${d.acento}" data-id="${d.id}" hidden>${figura(d.figura).replaceAll('f-mantel', 'f-mantel-2')}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="" loading="lazy" style="width:${d.ancho}%"></figure>`).join('');
 let visto = '';
 function pinta() {
   const d = todo.find(x => x.id === sel.value), R = d === ROSCON; $('#opciones').hidden = !R; E.relleno = f.relleno.value; E.tamano = f.tamano.value;

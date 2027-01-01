@@ -7,11 +7,13 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 .ancla { display: block; height: 0; }
 [hidden] { display: none !important; }
 
-#cabecera { position: fixed; z-index: 30; top: 14px; left: var(--margin); right: var(--margin); transition: translate .6s var(--sale); }
+#cabecera { position: fixed; z-index: 30; top: 14px; left: var(--margin); right: var(--margin); transition: translate .6s var(--sale), background-color .3s, box-shadow .3s; }
 #cabecera.fuera:not(:focus-within) { translate: 0 -130%; }
 @media (max-width: 1080px) { #cabecera nav { display: none; } #cabecera .ec-menu-open { display: inline-grid; width: 44px; height: 44px; } #cabecera > div { display: flex; gap: 8px; } }
 @media (max-width: 430px) { #cabecera { padding-left: 14px; gap: 6px; } #cabecera .ec-brand { font-size: 17px; gap: 7px; } #cabecera .ec-brand img { width: 28px; height: 28px; } #cabecera .ec-button { padding-inline: 14px; } }
 @media (max-width: 374px) { #cabecera .ec-brand img { display: none; } }
+#cabecera:not(.solida) { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding-inline: 0; } #cabecera:not(.solida) .ec-nav a[aria-current] { background: rgb(255 255 255 / .6); }
+#cabecera.clara .ec-brand, #cabecera.clara .ec-nav a:not([aria-current], :hover) { color: #fff1ec; }
 .ec-header .ec-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 
 /* ---------- La hoja: todo entra como la Gran Tarta, una lámina de color que sube y tapa a la anterior ---------- */
@@ -27,7 +29,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 .pieza > img { position: relative; height: auto; filter: var(--sombra-foto); }
 .figura { width: 100%; height: 100%; overflow: visible; }
 .figura .corrida { translate: 6px 7px; vector-effect: non-scaling-stroke; }
-.pieza > .ec-price { position: absolute; margin: 0; right: 0; top: 2%; z-index: 3; }
+.pieza > .ec-price { position: absolute; margin: 0; right: -6%; top: 1%; z-index: 3; }
 
 /* ---------- Sin escena fija (móvil y ventanas bajas): cada dulce es su hoja y la siguiente sube por encima ---------- */
 @media not all and (min-width: 861px) and (min-height: 680px) {
@@ -116,7 +118,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 .encargo__campos { gap: 30px; } .opciones { display: grid; gap: 28px; } .opciones .ec-choices { grid-template-columns: 1fr 1fr; } @media (max-width: 860px) { .opciones .ec-choice { padding: 10px 44px 10px 16px; } .opciones .ec-choice::after { right: 12px; } } .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
 .ec-field__help:empty { display: none; }
 .resumen { position: sticky; top: 100px; } .resumen .ec-link { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; }
-.resumen__foto { position: relative; } .resumen__foto .pieza { width: min(100%, 300px); margin: 0 auto; background: none; animation: llega .7s var(--sale); } .resumen__foto > .ec-price { position: absolute; margin: 0; right: 0; bottom: 4%; }
+.resumen__foto { position: relative; } .resumen__foto .pieza { width: min(100%, 300px); margin: 0 auto; background: none; animation: llega .7s var(--sale); } .resumen__titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; } .resumen__titulo p { margin: 0; }
 @keyframes llega { from { scale: .86; rotate: 10deg; } }
 .d-6 { width: 150px; left: -96px; bottom: -58px; }
 
@@ -131,6 +133,8 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
   .alma, #nota, .pasos { grid-template-columns: minmax(0, 1fr); } .alma { padding-top: 72px; } .pasos li { grid-template-columns: 56px 1fr; } .pasos li::before { grid-row: 1/3; font-size: 48px; }
   .encargo { padding-bottom: calc(150px + var(--curva)); } .resumen { position: relative; top: 0; } .d-6 { width: 110px; left: auto; right: 10px; bottom: -112px; }
   .pie .ec-footer { justify-items: start; } .sello { justify-self: center; }
-  .d-1 { left: -3%; width: 34%; } .d-4, .d-7, .d-8, .d-9 { right: -4%; width: 34%; } .d-5 { left: -4%; width: 36%; }
+  /* El dulce se ve entero: la etiqueta cuelga fuera y los dibujos pisan el borde de la ficha */
+  .escena .pieza { margin-top: 44px; width: min(88%, 52svh, 460px) !important; } .pieza > .ec-price { right: -7%; top: -12%; --h: 62px; }
+  .d-1 { left: -6%; width: 25%; bottom: -7%; } .d-3 { width: 24%; right: -9%; bottom: -7%; } .d-4, .d-7, .d-8, .d-9 { right: -7%; width: 26%; bottom: -7%; } .d-5 { left: -8%; width: 27%; bottom: -7%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dibujo svg, .dibujo [data-p], .resumen__foto .pieza { animation: none !important; } }
