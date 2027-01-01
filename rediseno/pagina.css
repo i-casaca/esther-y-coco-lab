@@ -117,7 +117,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 /* ---------- Encargo ---------- */
 .encargo { margin-top: calc(-1 * var(--curva)); padding: clamp(64px, 8vw, 120px) var(--margin) calc(clamp(72px, 9vw, 136px) + var(--curva)); }
 #nota { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 28px; align-items: start; max-width: 1180px; margin: 0 auto; }
-.encargo__campos { gap: 30px; } .opciones { display: grid; gap: 28px; } .opciones .ec-choices { grid-template-columns: 1fr 1fr; } @media (max-width: 860px) { .opciones .ec-choice { padding: 10px 44px 10px 16px; } .opciones .ec-choice::after { right: 12px; } } .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+.encargo__campos { gap: 30px; } .opciones { display: grid; gap: 28px; } .opciones .ec-choices { grid-template-columns: 1fr 1fr; } .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
 .ec-field__help:empty { display: none; }
 .resumen { position: sticky; top: 100px; } .resumen .ec-link { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; }
 .resumen__foto { position: relative; } .resumen__foto .pieza { width: min(100%, 300px); margin: 0 auto; background: none; animation: llega .7s var(--sale); } .resumen__titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; } .resumen__titulo p { margin: 0; }
