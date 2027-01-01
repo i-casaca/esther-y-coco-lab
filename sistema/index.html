@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Componentes base · Esther &amp; Coco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="componentes.css">
+<link rel="stylesheet" href="muestra.css">
+</head>
+<body>
+<header class="m-cabecera">
+  <h1>Componentes base</h1>
+  <p>Los de Main Library, en HTML y CSS. Pasa, pulsa y recorre con el tabulador: todo es real. Las filas con nombre de estado lo dejan fijo para compararlo con Figma.</p>
+</header>
+<main id="muestra"></main>
+
+<section class="m-pieza" aria-labelledby="t-prueba">
+  <h2 id="t-prueba">Todo junto</h2>
+  <p class="m-nota">Envíalo vacío para ver los errores. No manda nada a ningún sitio.</p>
+  <form class="m-form" id="prueba" novalidate>
+    <div class="ec-field">
+      <label class="ec-field__label" for="nombre">Nombre</label>
+      <input class="ec-field__control" id="nombre" name="nombre" autocomplete="given-name" required aria-describedby="nombre-ayuda" data-error="Escribe tu nombre para saber quién eres.">
+      <p class="ec-field__help" id="nombre-ayuda">Para saber cómo llamarte.</p>
+    </div>
+    <div class="ec-field">
+      <label class="ec-field__label" for="mensaje">Mensaje</label>
+      <textarea class="ec-field__control" id="mensaje" name="mensaje" required aria-describedby="mensaje-ayuda" data-error="Escribe un mensaje para poder ayudarte."></textarea>
+      <p class="ec-field__help" id="mensaje-ayuda">Con una frase basta.</p>
+    </div>
+    <div class="m-fila">
+      <button class="ec-button" data-kind="primary" type="submit">Enviar mensaje</button>
+      <button class="ec-button" data-kind="text" type="reset">Borrar</button>
+    </div>
+    <div id="resultado" role="status"></div>
+  </form>
+</section>
+<script type="module" src="muestra.js"></script>
+</body>
+</html>

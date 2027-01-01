@@ -1,0 +1,19 @@
+/* Solo para la página de muestra. La web no carga este archivo. */
+body { margin: 0; background: var(--background-surface-default); color: var(--text-on-surface-default); font: var(--type-body-md-weight) var(--type-body-md-size) / var(--type-body-md-line-height) var(--font-family-body); -webkit-font-smoothing: antialiased; }
+.m-cabecera, .m-pieza { padding: var(--space-64) var(--layout-margin); }
+.m-cabecera { padding-bottom: 0; }
+h1, h2 { margin: 0; font-family: var(--font-family-heading); font-weight: 400; text-wrap: balance; }
+h1 { font-size: min(var(--type-display-lg-size), 13vw); line-height: var(--type-display-lg-line-height); letter-spacing: -.02em; }
+h2 { font-size: var(--type-heading-lg-size); line-height: var(--type-heading-lg-line-height); letter-spacing: -.01em; }
+.m-cabecera p, .m-nota { max-width: 62ch; margin: var(--space-16) 0 0; color: var(--text-on-surface-subtle-default); }
+.m-tabla { display: grid; gap: var(--space-32); margin-top: var(--space-32); }
+.m-estados { display: flex; flex-wrap: wrap; gap: var(--space-32); margin: 0; padding: 0; list-style: none; }
+.m-estados li { display: grid; gap: var(--space-12); align-content: start; justify-items: start; }
+.m-estados li:has(.ec-field, .ec-notice) { flex: 1 1 260px; max-width: 320px; justify-items: stretch; }
+.m-estados small { color: var(--text-on-surface-subtle-default); font-size: var(--type-caption-regular-size); line-height: var(--type-caption-regular-line-height); }
+h3 { margin: 0 0 var(--space-16); font-size: var(--type-heading-sm-size); line-height: var(--type-heading-sm-line-height); }
+.m-marca { margin-top: var(--space-32); padding: var(--space-32); border-radius: var(--border-radius-md); background: var(--background-brand-default); color: var(--text-on-surface-default); }
+.m-form { display: grid; gap: var(--space-24); max-width: 480px; margin-top: var(--space-32); }
+.m-fila { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.m-marca > .m-tabla { margin-top: 0; }
+@media (max-width: 480px) { .m-marca { margin-inline: calc(var(--layout-margin) * -1); border-radius: 0; padding-inline: var(--layout-margin); } }

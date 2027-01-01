@@ -1,0 +1,251 @@
+/* Componentes base de Esther & Coco. Mismos nombres y valores que Main Library en Figma.
+   Cada componente abre con un bloque de variables: su aspecto se cambia ahí.
+   Necesita tokens.css cargado antes. */
+
+/* ---------- Button ----------
+   <button class="ec-button" data-kind="primary">…</button>
+   data-kind: primary (por defecto), secondary, text. Vale también en <a href>. */
+.ec-button {
+  --fill: var(--background-action-strong-default);
+  --fill-hover: var(--background-action-strong-hover);
+  --fill-pressed: var(--background-action-strong-pressed);
+  --fill-disabled: var(--background-action-strong-disabled);
+  --label: var(--text-on-action-default);
+  --stroke: transparent;
+  --stroke-disabled: transparent;
+  --stroke-width: 0px;
+  --padding: var(--space-32);
+  --radius: var(--border-radius-full);
+  --duration: var(--motion-duration-fast);
+  --easing: var(--motion-easing-out);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--size-control-min-height);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-12) var(--padding);
+  border: var(--stroke-width) solid var(--stroke);
+  border-radius: var(--radius);
+  background: var(--fill);
+  color: var(--label);
+  font: var(--type-button-md-weight) var(--type-button-md-size) / var(--type-button-md-line-height) var(--font-family-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration);
+  transition-timing-function: var(--easing);
+}
+.ec-button[data-kind="secondary"],
+.ec-button[data-kind="text"] {
+  --fill: transparent;
+  --fill-hover: var(--background-action-subtle-hover);
+  --fill-pressed: var(--background-action-subtle-pressed);
+  --fill-disabled: transparent;
+  --label: var(--text-action-strong-default);
+}
+.ec-button[data-kind="secondary"] {
+  --stroke: var(--border-action-strong-default);
+  --stroke-disabled: var(--border-surface-strong-default);
+  --stroke-width: var(--border-width-control);
+}
+.ec-button[data-kind="text"] {
+  --padding: var(--space-12);
+}
+@media (hover: hover) {
+  .ec-button:hover { background: var(--fill-hover); }
+}
+.ec-button:active { background: var(--fill-pressed); }
+.ec-button:focus-visible {
+  outline: var(--border-width-focus) solid var(--border-action-strong-focus);
+  outline-offset: var(--border-offset-focus);
+}
+.ec-button:disabled {
+  background: var(--fill-disabled);
+  border-color: var(--stroke-disabled);
+  color: var(--text-on-surface-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------- Link ----------
+   <a class="ec-link" href="…">Escríbenos por WhatsApp</a>
+   Toma el tamaño del texto que lo rodea. Siempre subrayado. */
+.ec-link {
+  --color: var(--text-link-default);
+  --color-hover: var(--text-link-hover);
+
+  /* Agranda la zona de toque sin mover las líneas */
+  padding-block: var(--space-4);
+  border-radius: var(--border-radius-xs);
+  color: var(--color);
+  font-weight: var(--type-link-md-weight);
+  text-decoration: underline;
+  transition: color var(--motion-duration-fast) var(--motion-easing-out);
+}
+@media (hover: hover) {
+  .ec-link:hover { color: var(--color-hover); }
+}
+.ec-link:active { color: var(--color-hover); }
+.ec-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--border-action-strong-focus);
+  outline-offset: var(--border-offset-focus-link);
+}
+
+/* ---------- Tag ----------
+   <span class="ec-tag" data-kind="season">De temporada</span>
+   data-kind: neutral (por defecto), season. Informa; no se pulsa. */
+.ec-tag {
+  --fill: var(--background-surface-subtle-default);
+  --label: var(--text-on-surface-default);
+
+  display: inline-block;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--border-radius-full);
+  background: var(--fill);
+  color: var(--label);
+  font: var(--type-caption-regular-weight) var(--type-caption-regular-size) / var(--type-caption-regular-line-height) var(--font-family-body);
+}
+.ec-tag[data-kind="season"] {
+  --fill: var(--background-accent-default);
+  --label: var(--text-on-status-default);
+}
+
+/* ---------- Notice ----------
+   <div class="ec-notice" data-kind="success">
+     <p class="ec-notice__title">Mensaje enviado</p>
+     <p class="ec-notice__text">Te contestamos por WhatsApp.</p>
+   </div>
+   data-kind: info (por defecto), success, danger. */
+.ec-notice {
+  --fill: var(--background-info-subtle-default);
+  --icon-color: var(--icon-info-default);
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 9.4V14M10 6.3v.1'/%3E%3C/svg%3E");
+
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-20);
+  border-radius: var(--border-radius-sm);
+  background: var(--fill);
+  color: var(--text-on-status-default);
+}
+.ec-notice[data-kind="success"] {
+  --fill: var(--background-success-subtle-default);
+  --icon-color: var(--icon-success-default);
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M6.5 10.2l2.4 2.4 4.6-5'/%3E%3C/svg%3E");
+}
+.ec-notice[data-kind="danger"] {
+  --fill: var(--background-danger-subtle-default);
+  --icon-color: var(--icon-danger-default);
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 6v4.6M10 13.6v.1'/%3E%3C/svg%3E");
+}
+.ec-notice__title,
+.ec-notice__text { margin: 0; }
+.ec-notice__title {
+  display: flex;
+  gap: var(--space-8);
+  font: var(--type-body-strong-weight) var(--type-body-strong-size) / var(--type-body-strong-line-height) var(--font-family-body);
+}
+.ec-notice__title::before {
+  content: "";
+  flex: none;
+  width: var(--size-icon-sm);
+  height: 1lh;
+  background: var(--icon-color);
+  -webkit-mask: var(--icon) center / var(--size-icon-sm) no-repeat;
+  mask: var(--icon) center / var(--size-icon-sm) no-repeat;
+}
+.ec-notice__text {
+  font: var(--type-caption-regular-weight) var(--type-caption-regular-size) / var(--type-caption-regular-line-height) var(--font-family-body);
+}
+
+/* ---------- Field ----------
+   <div class="ec-field">
+     <label class="ec-field__label" for="nombre">Nombre</label>
+     <input class="ec-field__control" id="nombre" name="nombre" aria-describedby="nombre-ayuda">
+     <p class="ec-field__help" id="nombre-ayuda">Para saber cómo llamarte.</p>
+   </div>
+   kind: text es <input>, textarea es <textarea>. El error lo pone campo.js. */
+.ec-field {
+  --fill: var(--background-surface-strong-default);
+  --fill-disabled: var(--background-action-strong-disabled);
+  /* La caja es blanca también sobre fresa: el texto de dentro no cambia de modo */
+  --value: var(--text-on-status-default);
+  --placeholder: var(--text-on-surface-subtle-default);
+  --stroke: var(--border-surface-strong-default);
+  --stroke-error: var(--border-danger-default);
+  --radius: var(--border-radius-sm);
+
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+[data-mode="on-brand"] .ec-field { --placeholder: var(--value); }
+.ec-field__label {
+  justify-self: start;
+  color: var(--text-on-surface-default);
+  font: var(--type-body-strong-weight) var(--type-body-strong-size) / var(--type-body-strong-line-height) var(--font-family-body);
+}
+.ec-field__control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--size-control-min-height);
+  margin: 0;
+  /* El borde va por dentro: al engordar con el error, el texto no se mueve */
+  padding: var(--space-12) var(--space-16);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--stroke);
+  background: var(--fill);
+  color: var(--value);
+  font: var(--type-body-md-weight) var(--type-body-md-size) / var(--type-body-md-line-height) var(--font-family-body);
+  appearance: none;
+  transition: box-shadow var(--motion-duration-fast) var(--motion-easing-out);
+}
+textarea.ec-field__control {
+  min-height: var(--size-control-textarea);
+  resize: vertical;
+}
+.ec-field__control::placeholder { color: var(--placeholder); opacity: 1; }
+.ec-field__control:focus-visible {
+  outline: var(--border-width-focus) solid var(--border-action-strong-focus);
+  outline-offset: var(--border-offset-focus-field);
+}
+.ec-field__control[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--stroke-error);
+}
+.ec-field__control:disabled {
+  background: var(--fill-disabled);
+  color: var(--text-on-surface-disabled);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.ec-field__control:disabled::placeholder { color: inherit; }
+.ec-field:has(:disabled) .ec-field__label { color: var(--text-on-surface-disabled); }
+.ec-field__help,
+.ec-field__error {
+  margin: 0;
+  font: var(--type-caption-regular-weight) var(--type-caption-regular-size) / var(--type-caption-regular-line-height) var(--font-family-body);
+}
+.ec-field__help { color: var(--text-on-surface-subtle-default); }
+.ec-field__error { color: var(--text-danger-default); }
+.ec-field :is(.ec-field__help, .ec-field__error)[hidden] { display: none; }
+
+/* ---------- Para todos ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :is(.ec-button, .ec-link, .ec-field__control) { transition-duration: 0s; }
+}
+/* Contraste alto del sistema: los rellenos y sombras desaparecen, así que se dibuja el borde */
+@media (forced-colors: active) {
+  .ec-button, .ec-tag, .ec-notice, .ec-field__control { border: var(--border-width-default) solid; }
+  .ec-field__control[aria-invalid="true"] { border-width: var(--border-width-strong); }
+  .ec-button:disabled, .ec-field__control:disabled { color: GrayText; border-color: GrayText; }
+  .ec-notice__title::before { background: CanvasText; }
+}
