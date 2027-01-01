@@ -73,13 +73,15 @@
 .ec-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px 24px; margin: 0; } .ec-facts div { display: grid; gap: 2px; } .ec-facts dt { font: var(--type-caption-regular); color: var(--text-on-surface-subtle-default); } .ec-facts dd { margin: 0; font: var(--type-heading-sm); }
 
 /* ---------- Tabs: bandeja de color y una nube que se desliza ---------- */
-.ec-tabs { position: relative; display: inline-flex; margin: 0; padding: 6px; border: 0; border-radius: var(--border-radius-full); background: color-mix(in srgb, var(--accent-figura) 62%, transparent); min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
+.ec-tabs { --bandeja: color-mix(in srgb, var(--accent-figura) 62%, transparent); --paso: color-mix(in srgb, var(--accent-figura-clara) 50%, transparent); --letra: var(--accent-tinta); position: relative; display: inline-flex; margin: 0; padding: 6px; border: 0; border-radius: var(--border-radius-full); background: var(--bandeja); min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
 .ec-tabs::-webkit-scrollbar { display: none; }
-.ec-tabs label { position: relative; z-index: 1; display: grid; place-items: center; height: 44px; padding: 0 22px 1px; border-radius: var(--border-radius-full); cursor: pointer; color: var(--accent-tinta); font: var(--type-button-md); white-space: nowrap; flex: 1 0 auto; transition: background-color var(--motion-duration-fast); -webkit-tap-highlight-color: transparent; }
+.ec-tabs label { position: relative; z-index: 1; display: grid; place-items: center; height: 44px; padding: 0 22px 1px; border-radius: var(--border-radius-full); cursor: pointer; color: var(--letra); font: var(--type-button-md); white-space: nowrap; flex: 1 0 auto; transition: background-color var(--motion-duration-fast); -webkit-tap-highlight-color: transparent; }
 .ec-tabs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-@media (hover: hover) { .ec-tabs label:hover:not(:has(:checked)) { background: color-mix(in srgb, var(--accent-figura-clara) 50%, transparent); } }
+@media (hover: hover) { .ec-tabs label:hover:not(:has(:checked)) { background: var(--paso); } }
 .ec-tabs label:has(:focus-visible) { outline: var(--border-width-focus) solid var(--border-action-strong-focus); outline-offset: -3px; }
 .ec-tabs__cloud { position: absolute; top: 6px; left: 0; height: 44px; width: var(--w, 0); translate: var(--l, 0) 0; border-radius: var(--border-radius-full); background: var(--background-surface-strong-default); box-shadow: inset 0 -10px 12px -8px color-mix(in srgb, var(--accent-sombra) 40%, transparent), 0 5px 10px -4px color-mix(in srgb, var(--accent-sombra) 50%, transparent); transition: translate var(--motion-duration-moderate) var(--motion-easing-out), width var(--motion-duration-moderate) var(--motion-easing-out); pointer-events: none; }
+/* En caja blanca la bandeja es clara con cualquier color, así que la letra va en tinta */
+.ec-card:not(.ec-card--accent) .ec-tabs { --bandeja: color-mix(in srgb, var(--accent-figura) 34%, var(--background-surface-strong-default)); --paso: color-mix(in srgb, var(--accent-figura) 50%, var(--background-surface-strong-default)); --letra: var(--text-on-surface-default); }
 /* Sin sistema.js no hay nube: la opción elegida se pinta sola */
 .ec-tabs label:has(:checked) { color: var(--text-on-status-default); } .ec-tabs:not(:has(.ec-tabs__cloud)) label:has(:checked) { background: var(--background-action-soft-default); }
 
