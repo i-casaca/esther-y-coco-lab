@@ -1,14 +1,17 @@
-# Rediseño de la página
+# Página del rediseño
 
-Web estática, sin compilación. Para verla en local: `python3 -m http.server` dentro de esta carpeta.
+HTML, CSS y JavaScript sin compilación. Se abre con cualquier servidor estático desde esta carpeta.
 
-| Archivo | Qué cambia ahí |
+| Archivo | Qué contiene |
 |---|---|
-| `index.html` | Textos, orden de las secciones, tamaños y raciones |
-| `pagina.js` | Las cuatro tartas de celebración (`TARTAS`) y la nota de encargo |
-| `pagina.css` | Color, tipografía y composición. Los colores están en `:root` |
-| `luz.js` | Relieve, luz y sombra de las fotos (WebGL2). Sin WebGL quedan las fotos con sombra CSS |
-| `img/x.webp`, `img/x-n.webp` | Foto recortada y su mapa de relieve. Van siempre en pareja |
-| `config.js` | Correo y WhatsApp |
+| `index.html` | Todos los textos, precios y dulces, en el orden de la página |
+| `pagina.css` | Color, tipografía y espacio en `:root`; después, un bloque por sección |
+| `pagina.js` | Paso de dulce en dulce con el scroll, pestañas, tono de fondo, menú móvil y nota de encargo |
+| `config.js` | Contacto de Esther (WhatsApp y correo) |
+| `hero/` | El roscón 3D con su carga y sus rellenos. Textos, tonos y vistas en `hero/datos.js` |
+| `img/` | Fotos recortadas de Esther, Coco y las piezas de marca |
 
-El hero lleva una foto provisional hasta que entre el roscón 3D sobre blanco.
+- El 3D es solo del roscón y de Coco. El resto son fotos reales, sin efectos.
+- El color de fondo de cada dulce está en `TONOS`, al principio de `pagina.js`.
+- Los precios son los de la web actual. Crema y trufa no tienen precio todavía.
+- Con movimiento reducido, las escenas cambian sin animación. Sin WebGL, el roscón es una imagen fija.

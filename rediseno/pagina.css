@@ -1,90 +1,117 @@
-:root{color-scheme:light;--ink:#3A0F16;--suave:#6B444A;--berry:#B5202E;--escenario:#fff;--linea:#DDD3D3;--sale:cubic-bezier(.16,1,.3,1);--lado:clamp(20px,6.67vw,128px)}
+/* Tipografía y espacio de la marca: los valores vienen de design-system/tipografia-y-espacio.md */
+:root{color-scheme:light;
+  --display:"Caprasimo","Cooper Black",serif;--text:Figtree,system-ui,sans-serif;
+  --display-section:clamp(44px,5.9vw,88px);--display-name:clamp(28px,2.4vw,36px);--body:17px;--small:14px;
+  --margin:clamp(20px,4.45vw,64px);--section:clamp(112px,15vw,216px);
+  --ink:#3A0F16;--ink-soft:#72464B;--red:#B5202E;
+  --tono:#FFF;--claro:#FFF;--sale:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:0}
-body{margin:0;background:var(--escenario);color:var(--ink);font:400 18px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,.logo{font-family:DynaPuff,"Trebuchet MS",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1;text-wrap:balance;margin:0}
-h1,h2,h3{font-size:clamp(2.4rem,4.9vw,4.5rem)}
-p{margin:0;text-wrap:pretty}a{color:inherit}
-:focus-visible{outline:3px solid var(--berry);outline-offset:4px;border-radius:6px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--tono);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.logo,.titulo,.nombre,.manifiesto{font-family:var(--display);font-weight:400;font-synthesis:none}
+.titulo,.manifiesto{font-size:var(--display-section);line-height:.95;text-wrap:balance;letter-spacing:-.02em}
+.nombre{font-size:var(--display-name);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+.oculto,.frase span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .salta{position:fixed;z-index:30;left:12px;top:-80px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}.salta:focus{top:12px}
 .ancla{display:block;height:0}
 
-#cabecera{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px var(--lado);transition:translate .6s var(--sale),background-color .4s}
-#cabecera.lejos{background:rgb(255 255 255/.95)}#cabecera.fuera:not(:focus-within){translate:0 -110%}#cabecera a{text-decoration:none}
-.logo{font-size:24px;color:var(--berry)}#cabecera .logo{padding:10px 0}
-#cabecera nav{display:flex;gap:32px;font-size:16px;font-weight:500}#cabecera nav a{padding:11px 0;text-decoration:underline transparent 1.5px;text-underline-offset:6px;transition:text-decoration-color .3s}#cabecera nav a:hover{text-decoration-color:currentColor}
+/* Un único fondo fijo para toda la página: cada dulce trae su tono y el cambio no tiene costuras */
+.fondo{position:fixed;inset:0;z-index:-1;background:radial-gradient(72% 64% at 50% 56%,var(--claro),var(--tono))}
 
-.sala{position:relative;overflow:clip;isolation:isolate;display:grid;background:var(--escenario)}
-.luz{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.pieza{margin:0;position:relative;z-index:0}.pieza.con-luz{z-index:-2}.pieza img{display:block;width:100%;height:auto;filter:drop-shadow(10px 22px 24px rgb(58 15 22/.28))}.con-luz img{opacity:0}
-.texto,.s-velas>:not(.luz,.piezas){position:relative;z-index:1}
-.texto{display:grid;gap:18px;justify-items:start;align-content:start;max-width:25rem}
-.texto p,.ficha p{color:var(--suave)}
-.dato{margin:6px 0 0;display:flex;gap:34px;font-size:16px}.dato div{display:grid;gap:1px}.dato dt{color:var(--suave)}.dato dd{margin:0;font-weight:600;font-size:20px}
-.pedir{font-weight:600;color:var(--berry);padding:10px 0;text-decoration:underline 1.5px;text-underline-offset:7px;transition:text-underline-offset .35s var(--sale)}.pedir:hover{text-underline-offset:11px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:var(--small);text-decoration:none;white-space:nowrap;transition:scale .5s var(--sale)}
+.boton:hover{scale:1.05}.boton:active{scale:.97}
 
-.s-hero{min-height:100svh;justify-items:center;align-content:center;gap:2svh;padding:96px var(--lado) 40px}.s-hero .texto{justify-items:center;text-align:center;max-width:30rem;gap:14px}.s-hero h1{font-size:clamp(2.6rem,6vw,5.4rem)}.s-hero .pieza{width:min(960px,92vw,100svh)}
+#cabecera{position:fixed;z-index:20;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--margin);font-size:var(--small);font-weight:500;transition:translate .6s var(--sale),color .4s}
+#cabecera.fuera:not(:focus-within){translate:0 -110%}
+#cabecera .logo{font-size:20px;line-height:1;color:var(--red);padding:6px 0;text-decoration:none;justify-self:start;display:flex;align-items:center;gap:10px;transition:color .4s}
+#cabecera nav{display:flex;gap:36px}#cabecera nav a{padding:12px 0;text-decoration:underline transparent 1.5px;text-underline-offset:6px;transition:text-decoration-color .3s}#cabecera nav a:is(:hover,[aria-current]){text-decoration-color:currentColor}
+.abre-menu{display:none}
+#menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:20px var(--margin);background:#F7B9BD;color:var(--ink)}#menu[open]{animation:cae .7s var(--sale)}@keyframes cae{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+#menu nav{display:grid;gap:6px;margin-top:12svh}#menu nav a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:8px 0;font:400 clamp(38px,11.5vw,64px)/1 var(--display);letter-spacing:-.02em;text-decoration:none}#menu small{font:500 var(--small)/1 var(--text);letter-spacing:0}.cierra-menu,.abre-menu{min-height:44px;min-width:48px;font-weight:500;font-size:var(--body)}.cierra-menu{display:block;margin-left:auto}
+#cabecera .boton{justify-self:end;min-height:44px;transition:scale .5s var(--sale),background-color .4s,color .4s}
+#cabecera.sobre-rojo,#cabecera.sobre-rojo .logo{color:#FFF1EC}#cabecera.sobre-rojo .boton{background:#FFF1EC;color:#7A0C16}
 
-.s-tartaleta{min-height:100svh}
-.s-tartaleta .pieza{position:absolute;width:min(62vw,980px,112svh);right:-3vw;top:50%;translate:0 -50%}
-.s-tartaleta .texto{align-self:center;margin-left:var(--lado);width:min(25rem,29vw)}
+.hoja{position:relative;overflow:clip;isolation:isolate}
+.marco{position:relative;height:100svh;min-height:600px;overflow:clip;isolation:isolate;padding:96px var(--margin) 76px;display:grid}
+.marco>*{grid-area:1/1}
 
-/* Dos piezas menores: el título se mete un poco por debajo del dulce */
-.s-duo{grid-template-columns:1fr 1fr;gap:5vw;padding:12svh var(--lado) 14svh}
-.s-duo article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}.s-duo .texto{grid-area:1/1}.s-duo .pieza{grid-area:1/2;margin:0 -2vw 0 -1vw}
-.s-duo h2{font-size:clamp(2rem,2.9vw,2.7rem)}.s-duo p{font-size:16px}.hojaldre .pieza{margin-right:-4vw}
+/* Ficha: la misma columna en toda la página. Titular, frase, dato, precio y botón */
+.ficha{align-self:center;width:min(30rem,40vw);display:grid;justify-items:start}
+.ficha .titulo{margin-bottom:24px}.ficha p{max-width:26rem}.ficha .meta{margin-top:10px;font-size:var(--small);color:var(--ink-soft)}
+.compra{display:flex;align-items:center;gap:24px;margin-top:32px}.precio{font:400 var(--display-name)/1 var(--display);letter-spacing:-.01em}
 
-.s-velas{min-height:100svh;grid-template-rows:auto 1fr auto;padding:13svh var(--lado) 6svh;justify-items:center}
-.s-velas>h2{text-align:center}
-.piezas{position:relative;width:100%;display:grid;place-items:center;z-index:0;touch-action:pan-y;margin:3svh 0}
-.piezas .pieza{grid-area:1/1;width:min(600px,76vw,62svh)}.piezas .pieza[data-pieza=huesitos]{width:min(450px,58vw,46svh)}
-.gl .piezas .pieza[hidden]{display:block;visibility:hidden}
-/* Cápsula: misma anatomía que el selector de rellenos del hero */
-.capsula{grid-row:3;position:relative;display:flex;margin:0;border:0;padding:6px;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgb(58 15 22/.08),0 14px 40px -10px rgb(58 15 22/.24)}
-.capsula legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.capsula i{position:absolute;inset:6px auto 6px 0;width:var(--w,0);translate:var(--x,0) 0;border-radius:99px;background:var(--ink);transition:translate .6s var(--sale),width .6s var(--sale)}
-.capsula label{position:relative;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 4px;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .3s}
-.capsula label:has(:checked){color:#fff}.capsula label:has(:focus-visible){outline:3px solid var(--berry);outline-offset:3px}
-.capsula input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.capsula img{width:44px;height:44px;border-radius:50%}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
-.fichas{grid-row:4;display:grid;margin-top:26px;width:100%}.ficha{grid-area:1/1;display:grid;grid-template-columns:1fr minmax(0,30rem) 1fr;align-items:start;gap:24px}.ficha[hidden]{display:none}
-.ficha h3{font-size:clamp(1.5rem,1.9vw,1.75rem)}.ficha p{text-align:center;grid-area:1/2}.ficha h3{grid-area:1/1}.ficha .lado{grid-area:1/3;justify-self:end;display:flex;gap:28px;align-items:center}
-.ficha .dato{margin:0}.ficha .dato dd{font-size:18px}
-.ficha:not([hidden]){animation:sube .7s var(--sale)}@keyframes sube{from{opacity:0;transform:translateY(12px)}}
+/* Los dulces son fotos reales recortadas, sin relieve ni efectos. El 3D es solo del roscón y de Coco */
+.pieza{margin:0}.pieza img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgb(58 15 22/.16))}
+.marco .pieza{position:absolute;width:var(--an,min(54vw,98svh));top:50%;right:calc(var(--margin) - 1vw);translate:0 -50%}
 
-.s-gran{min-height:112svh}
-.s-gran .pieza{position:absolute;width:min(80vw,1240px,150svh);left:-20vw;top:50%;translate:0 -50%}
-.s-gran .texto{justify-self:end;align-self:center;width:min(27rem,33vw);margin-right:var(--lado)}
+/* Pestañas: texto y una línea que se desliza bajo la activa */
+.pestanas{grid-area:auto;position:absolute;z-index:3;left:var(--margin);bottom:24px;display:flex;gap:32px;margin:0;padding:0;border:0;min-inline-size:auto}
+.pestanas :is(button,label){position:relative;display:flex;justify-content:center;min-width:44px;align-items:center;min-height:44px;cursor:pointer;white-space:nowrap;font-weight:500;color:var(--ink)}
+/* El rizo de manga pastelera, igual que en el hero */
+.pestanas i{--rizo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3C2 .6 4 .6 6 3S10 5.4 12 3' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E") 0 50%/12px 6px repeat-x;position:absolute;left:0;bottom:3px;height:6px;width:var(--w,0);translate:var(--x,0) 0;background:var(--red);-webkit-mask:var(--rizo);mask:var(--rizo);transition:translate .6s var(--sale),width .6s var(--sale)}
+.pestanas :is(button,label)::after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:currentColor;opacity:0;transition:opacity .3s}.pestanas :is(button,label):hover::after{opacity:.5}
+.pestanas input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.pestanas label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
 
-.s-casa{min-height:96svh}
-.s-casa .pieza{position:absolute;width:min(88vw,1400px,170svh);right:-34vw;top:50%;translate:0 -50%}
-.s-casa .texto{align-self:center;margin-left:var(--lado);width:min(29rem,36vw)}
+/* Merienda: un dulce por pantalla. --d es la distancia a su turno (0 = en escena), --a su valor absoluto */
+.escaparate{height:390svh}.escaparate .marco{position:sticky;top:0}
+.escaparate .escena{--d:0;--a:0;display:grid}
+.escaparate .escena .pieza{translate:calc(var(--d)*-105vw) calc(-50% + var(--a)*10svh);rotate:calc(var(--d)*-24deg)}
+.escaparate .escena:nth-of-type(2){--an:min(48vw,84svh)}.escaparate .escena:nth-of-type(3){--an:min(42vw,66svh)}.escaparate .escena:nth-of-type(3) .pieza{right:9vw}
+.escaparate .escena .ficha{opacity:calc(1 - var(--a)*2.6);translate:0 calc(var(--d)*48px)}
+.escaparate .escena.lejos .ficha{visibility:hidden}
 
-.s-encargo{place-items:center;padding:18svh var(--lado) 20svh}.s-encargo>:not(.luz){grid-area:1/1}
-.pano{width:min(560px,74vw);height:min(600px,112%);justify-self:center;translate:min(21vw,270px) 4%;pointer-events:none}
-.nota{position:relative;z-index:1;background:#fff;width:min(740px,100%);padding:clamp(28px,4.6vw,60px);border-radius:10px;display:grid;gap:24px;box-shadow:0 1px 2px rgb(58 15 22/.10),0 14px 34px rgb(58 15 22/.14),0 50px 90px rgb(58 15 22/.16)}
-.nota h2{font-size:clamp(2.1rem,4vw,3.4rem)}
-.frase{font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:2.05}
-.frase label{display:inline-block;max-width:100%}.frase span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.frase :is(input,select){font:inherit;font-weight:600;line-height:1.3;color:var(--berry);background:#FAF6F6;border:1px solid #93757A;border-radius:10px;padding:5px 12px;min-height:46px;max-width:100%}
-#personas{width:4.2em}#nombre{width:9em}#nombre::placeholder{color:var(--suave);font-weight:400;opacity:1}
-.frase :is(input,select)[aria-invalid=true]{border-color:var(--berry);box-shadow:0 0 0 2px var(--berry)}
-.error{color:var(--berry);font-weight:600}.error:empty{display:none}
-.acciones{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-.acciones button{background:var(--berry);color:#fff;font-weight:600;padding:16px 28px;border-radius:99px;transition:background-color .3s}.acciones button:hover{background:#8E1522}.acciones a{font-weight:600;padding:10px 0;text-underline-offset:6px}
-.aviso{font-size:16px;color:var(--suave)}
-footer{position:relative;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;padding:54px var(--lado);background:#1C0509;color:#FFF8F4;font-size:16px}footer .logo{color:inherit}footer a{padding:10px 0;text-underline-offset:6px}
+/* Cumpleaños: la composición se da la vuelta. Se queda fija mientras la Gran Tarta sube por encima */
+.celebrar{height:200svh}.celebrar .marco{position:sticky;top:0}
+.celebrar .marco{grid-template-rows:auto 1fr}.celebrar .marco>.titulo{justify-self:end;width:min(30rem,40vw);align-self:start;margin-top:5svh}.tarta{grid-row:2!important;display:grid}.tarta[hidden]{display:none}
+.tarta .ficha{justify-self:end;align-self:start;margin-top:40px}.tarta .nombre{margin-bottom:14px}.tarta .pieza{right:auto;left:calc(var(--margin) - 1vw);width:min(50vw,92svh)}.tarta .pieza[data-pieza=huesitos]{width:min(42vw,72svh);left:7vw}
+.celebrar .pestanas{left:auto;right:var(--margin);width:min(30rem,40vw)}
+.tarta:not([hidden]) .ficha{animation:sube .6s var(--sale)}.tarta:not([hidden]) .pieza{animation:rueda .9s var(--sale)}
+@keyframes sube{from{opacity:0;transform:translateY(20px)}}@keyframes rueda{from{opacity:0;transform:translateX(calc(var(--dir,1)*18vw)) rotate(calc(var(--dir,1)*14deg))}}
+[data-par]{transform:translate3d(0,calc(var(--p,0)*1px),0)}
 
-@media(max-width:760px){
-  body{font-size:17px}#cabecera{padding-block:8px}.logo{font-size:21px}#cabecera nav a:nth-child(-n+2){display:none}
-  .s-hero .pieza{width:116vw;margin:0 -14vw}
-  .s-tartaleta{min-height:0}.s-tartaleta .pieza{width:118vw;right:-26vw;top:40px;translate:none}.s-tartaleta .texto{width:auto;margin:0;padding:calc(64px + 92vw) var(--lado) 40px}
-  .s-duo{grid-template-columns:1fr;gap:72px;padding:56px var(--lado) 72px}.s-duo article{grid-template-columns:1fr;gap:26px}.s-duo .texto,.s-duo .pieza{grid-area:auto}.s-duo .pieza{order:-1;margin:0;width:78vw}.hojaldre .pieza{justify-self:end;margin-right:-8vw!important}.s-duo h2{font-size:2.1rem}
-  .s-velas{min-height:0;padding:72px var(--lado)}.piezas{height:86vw;margin:8px 0}.piezas .pieza{width:88vw}.piezas .pieza[data-pieza=huesitos]{width:66vw}
-  .capsula{width:100%;border-radius:28px}.capsula i{border-radius:22px}.capsula label{flex:1 1 0;flex-direction:column;justify-content:center;gap:6px;height:92px;padding:0;font-size:13px}
-  .ficha{grid-template-columns:1fr;gap:12px;justify-items:center;text-align:center}.ficha :is(h3,p,.lado){grid-area:auto!important}.ficha .lado{justify-self:center}.ficha h3{font-size:1.7rem}
-  .s-gran{min-height:0}.s-gran .pieza{width:150vw;left:-66vw;top:40px;translate:none}.s-gran .texto{width:auto;justify-self:start;margin:0;padding:calc(64px + 138vw) var(--lado) 48px}
-  .s-casa{min-height:0}.s-casa .pieza{width:160vw;right:-84vw;top:40px;translate:none}.s-casa .texto{width:auto;margin:0;padding:calc(56px + 99vw) var(--lado) 48px}
-  .s-encargo{padding:72px var(--lado) 96px}.pano{width:78vw;height:106%;translate:12vw 3%}.frase{line-height:2.5}.acciones button{width:100%}
+/* La Gran Tarta: cacao, y la pieza más grande de la página */
+.ancla.sube{margin-top:-100svh;height:0}.gran{z-index:2;height:180svh;border-radius:clamp(24px,2.8vw,40px);color:#FFF6F0;background:#4A2418}
+.gran .marco{position:sticky;top:0}.gran .meta{color:#E8CFC2}.gran .boton{background:#FFF6F0;color:#4A2418}
+.gran .pieza{width:min(74vw,132svh);right:-16vw;scale:calc(.8 + .2*var(--e,1));rotate:calc((1 - var(--e,1))*18deg)}
+
+/* Pausa: se entinta palabra a palabra */
+.casa{padding:var(--section) var(--margin);display:grid;grid-template-columns:1fr 1fr;column-gap:2vw;row-gap:32px}.coco{margin:0 -12vw 0 -6vw;grid-area:1/2/3/3;align-self:center}.coco img{display:block;width:100%;height:auto}.casa .manifiesto{align-self:end}
+.manifiesto{max-width:6.5em;text-wrap:balance}.manifiesto span{color:#A98A8E;transition:color .5s}.manifiesto span.si{color:var(--ink)}
+.casa .cuenta{max-width:42ch}
+
+.encargo,footer{background:var(--red);color:#fff}.encargo{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;padding:calc(var(--section)*.6) var(--margin) calc(var(--section)*.5);align-items:center}
+.nota{position:relative;z-index:2;display:grid;gap:32px}
+.regalo{position:relative;display:grid;place-items:center;min-height:420px}.regalo>*{grid-area:1/1}.regalo .pieza:not([hidden]){animation:rueda .9s var(--sale)}
+.regalo .pieza{width:min(46vw,640px)}
+.frase{font-size:clamp(22px,2.500vw,36px);font-weight:500;line-height:1.95;letter-spacing:-.01em}
+.frase label{display:inline-block;max-width:100%}
+.frase :is(input,select){font:inherit;letter-spacing:inherit;font-weight:600;line-height:1.3;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;padding:4px 2px;min-height:48px;max-width:100%}
+#personas{width:2.4em}#quien{width:6.5em}#quien::placeholder{color:#FBE3E1;font-weight:500;opacity:1}
+.frase :is(input,select)[aria-invalid=true]{box-shadow:0 3px 0 currentColor}
+.error{font-weight:600}.error:empty{display:none}
+.acciones{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}.acciones .boton{min-height:56px;padding:0 32px;font-size:var(--body)}.acciones a{font-weight:600;padding:12px 0;text-underline-offset:6px}
+.aviso{max-width:42ch}.encargo .boton{background:#fff;color:var(--ink)}.frase option{color:var(--ink)}#fecha{color-scheme:dark}
+.regalo .pieza img{filter:drop-shadow(0 16px 18px rgb(58 15 22/.3))}
+
+footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center;padding:0 var(--margin)}footer a{padding:12px 0;text-underline-offset:6px}
+.sello{width:clamp(150px,15vw,216px);height:auto;rotate:calc(var(--giro,0)*1deg)}
+footer{display:grid;grid-template-columns:1fr auto 1fr;padding-bottom:40px}footer a{justify-self:end;order:3}footer p{order:1}footer .sello{order:2}
+
+@media(max-width:767px){
+  #cabecera{padding-block:10px;grid-template-columns:1fr auto auto;gap:16px}#cabecera nav{display:none}.abre-menu{display:block}#cabecera .logo{font-size:17px;gap:7px;white-space:nowrap}#cabecera .boton{padding:0 16px}
+  .marco{min-height:640px;padding:72px var(--margin) 74px}
+  .ficha{width:100%;align-self:end}.ficha .titulo{margin-bottom:12px;font-size:clamp(38px,11.5vw,46px)}.ficha .meta{margin-top:4px}.compra{width:100%;justify-content:space-between;margin-top:16px}
+  .marco .pieza{--an:min(104vw,47svh);top:calc(72px + 19svh);right:50%;translate:50% -50%}
+  .escaparate .escena .pieza{width:min(96vw,48svh);right:50%!important;translate:calc(50% + var(--d)*-110vw) calc(-50% + var(--a)*6svh)}.escaparate .escena:nth-of-type(3) .pieza{width:min(74vw,35svh)}
+  .pestanas,.celebrar .pestanas{left:var(--margin);right:var(--margin);width:auto;bottom:14px;justify-content:space-between;gap:8px}
+  .celebrar .marco>.titulo{justify-self:start;width:auto;margin-top:0;font-size:clamp(38px,11.5vw,46px)}
+  .tarta .ficha{align-self:end;margin:0}.tarta .pieza,.tarta .pieza[data-pieza=huesitos]{left:50%;translate:-50% -50%;width:min(88vw,40svh);top:calc(50% - 7svh)}.tarta .pieza[data-pieza=huesitos]{width:min(66vw,31svh)}
+  .gran .pieza{width:min(126vw,62svh);right:50%}
+  .casa{grid-template-columns:1fr;padding-top:60px}.coco{grid-area:auto;margin:0 -24vw 0 -14vw}
+  .encargo{grid-template-columns:1fr;padding-top:72px}.regalo{min-height:0;order:-1}.regalo .pieza{width:72vw}.frase{line-height:2.25}.acciones .boton{width:100%}
+  footer{grid-template-columns:1fr 1fr}footer .sello{grid-column:1/3;justify-self:center;order:0}
 }
+@media(max-height:620px) and (min-width:768px){.marco{min-height:360px;padding-block:76px 60px}.ficha .titulo{font-size:40px;margin-bottom:12px}.compra{margin-top:16px}.celebrar .marco>.titulo{margin:0;font-size:40px}.tarta .ficha{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
