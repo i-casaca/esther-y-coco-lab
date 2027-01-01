@@ -2,7 +2,7 @@
 
 Button, Link, Tag, Notice y Field (texto), con los nombres y valores de Main Library en Figma. HTML y CSS, sin compilación.
 
-Para ver la muestra: `python3 -m http.server` en la raíz del repositorio y abrir `/sistema/`.
+Para ver la muestra: `python3 -m http.server` en la raíz del repositorio y abrir `/rediseno/sistema/`.
 
 | Archivo | Qué es | Lo carga la web |
 |---|---|---|
@@ -22,7 +22,7 @@ Para ver la muestra: `python3 -m http.server` en la raíz del repositorio y abri
 
 ## Cambiar el aspecto
 
-Cada componente empieza con su bloque de variables (`--fill`, `--radius`, `--duration`…). Se cambia ahí, o en `tokens.json` si el cambio es de toda la web. Después: `python3 sistema/genera-tokens.py`.
+Cada componente empieza con su bloque de variables (`--fill`, `--radius`, `--duration`…). Se cambia ahí, o en `tokens.json` si el cambio es de toda la web. Después: `python3 rediseno/sistema/genera-tokens.py`.
 
 ## Accesibilidad
 

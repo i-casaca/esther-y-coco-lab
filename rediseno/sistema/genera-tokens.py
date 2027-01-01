@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Genera tokens.css a partir de tokens.json y comprueba el contraste WCAG 2.2 AA.
 
-  python3 sistema/genera-tokens.py           escribe tokens.css
-  python3 sistema/genera-tokens.py --check   falla si tokens.css no está al día
+  python3 rediseno/sistema/genera-tokens.py           escribe tokens.css
+  python3 rediseno/sistema/genera-tokens.py --check   falla si tokens.css no está al día
 """
 import json
 import sys
@@ -103,7 +103,7 @@ css, destino = genera(), AQUI / "tokens.css"
 if "--check" in sys.argv:
     viejo = not destino.exists() or destino.read_text("utf-8") != css
     if viejo:
-        print("tokens.css no está al día: ejecuta python3 sistema/genera-tokens.py")
+        print("tokens.css no está al día: ejecuta python3 rediseno/sistema/genera-tokens.py")
 else:
     destino.write_text(css, "utf-8")
     viejo = False
