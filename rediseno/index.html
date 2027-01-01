@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esther &amp; Coco, repostería de casa</title>
+<meta name="claude:search" content="Prototipo de la web de una repostería casera de Madrid. Abre con un roscón en 3D que cambia de relleno. Después, cada dulce tiene su hoja de color, su figura, su ficha y su precio en una etiqueta: meriendas, tartas de cumpleaños y la Gran Tarta. Cierra con quién es Esther y un formulario de encargo por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Roscones, tartaletas y tartas de celebración hechas en casa, en Madrid y por encargo.">
+<link rel="icon" href="img/coco-marca.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Kiwi+Maru:wght@300;400;500&family=Playwrite+ES:wght@300&display=swap">
+<link rel="stylesheet" href="sistema/tokens.css">
+<link rel="stylesheet" href="sistema/sistema.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="hero/estilos.css">
+</head>
+<body class="ec">
+<a class="salta ec-button ec-button--sm" href="#contenido">Saltar al contenido</a>
+<header class="ec-header ec-header--light" id="cabecera" data-accent="nata">
+  <a class="ec-brand" href="#inicio"><img src="img/coco-marca.svg" width="34" height="34" alt="">Esther &amp; Coco</a>
+  <nav aria-label="Principal"><ul class="ec-nav"><li><a href="#inicio">Roscón</a></li><li><a href="#merienda">Merienda</a></li><li><a href="#velas">Cumpleaños</a></li><li><a href="#gran-tarta">Gran Tarta</a></li><li><a href="#esther">Esther</a></li></ul></nav>
+  <div><a class="ec-button ec-button--sm" href="#encargo">Encargar</a><button class="ec-icon-button ec-menu-open" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+</header>
+<dialog class="ec-menu" id="menu" aria-label="Menú">
+  <div class="ec-menu__top"><span class="ec-brand">Esther &amp; Coco</span><button class="ec-icon-button" type="button" aria-label="Cerrar menú" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav aria-label="Toda la oferta"><ul><li><a href="#inicio">Roscón</a></li><li><a href="#merienda">Merienda</a></li><li><a href="#velas">Cumpleaños</a></li><li><a href="#gran-tarta">Gran Tarta</a></li><li><a href="#esther">Esther y Coco</a></li></ul></nav>
+  <a class="ec-button ec-button--block" href="#encargo">Encargar</a>
+</dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="calco1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="calco2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="14"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="calco3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nata" x="-10%" y="-10%" width="120%" height="125%" color-interpolation-filters="sRGB"><feFlood flood-color="#7a2a20" flood-opacity=".42" result="t"/><feComposite in="t" in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="9"/><feOffset dx="-5" dy="-9"/><feComposite in2="SourceAlpha" operator="in" result="s"/><feFlood flood-color="#fff" flood-opacity=".75"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="6"/><feOffset dx="4" dy="6"/><feComposite in2="SourceAlpha" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="l"/><feMergeNode in="s"/></feMerge></filter></svg>
+<main id="contenido">
+  <i class="ancla" id="inicio"></i>
+  <section id="hero" class="cargando" data-accent="nata" aria-labelledby="titulo">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nube" x="-45%" y="-20%" width="190%" height="155%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="13" result="b"/><feComposite in="b" in2="n" operator="arithmetic" k2="1" k3=".07" result="bn"/>
+  <feFlood style="flood-color:var(--accent-masa)"/><feComposite in2="SourceAlpha" operator="in" result="base"/>
+  <feOffset in="SourceAlpha" dy="-15" dx="-5"/><feGaussianBlur stdDeviation="11" result="o1"/><feFlood style="flood-color:var(--accent-masa-borde);flood-opacity:var(--accent-canto,.7)"/><feComposite in2="o1" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="sh"/>
+  <feOffset in="SourceAlpha" dy="11" dx="5"/><feGaussianBlur stdDeviation="8" result="o2"/><feFlood style="flood-color:var(--accent-masa-luz);flood-opacity:.85"/><feComposite in2="o2" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="li"/>
+  <feSpecularLighting in="bn" surfaceScale="11" specularConstant=".95" specularExponent="26" style="lighting-color:var(--accent-masa-luz)" result="sp0"><feDistantLight azimuth="240" elevation="52"/></feSpecularLighting><feComposite in="sp0" in2="SourceAlpha" operator="in" result="sp"/>
+  <feOffset in="SourceAlpha" dy="17"/><feGaussianBlur stdDeviation="13" result="d0"/><feFlood style="flood-color:var(--accent-sombra);flood-opacity:.45"/><feComposite in2="d0" operator="in" result="dr"/>
+  <feMerge><feMergeNode in="dr"/><feMergeNode in="base"/><feMergeNode in="sh"/><feMergeNode in="li"/><feMergeNode in="sp"/></feMerge></filter></svg>
+    <div class="escena">
+      <p class="palabra" id="palabra" aria-hidden="true"></p>
+      <canvas id="lienzo" role="img" tabindex="0" aria-label="Roscón de Reyes en 3D"></canvas>
+      <div class="carga" id="carga" role="status">
+        <svg viewBox="-50 -50 100 100" preserveAspectRatio="none" aria-hidden="true"><circle r="44"/><circle class="avance" r="44"/></svg>
+        <span class="ec-hidden">Cargando el roscón</span>
+      </div>
+      <div class="info">
+        <h1 class="ec-h2" id="titulo">Roscón <span id="nombre">de nata</span></h1>
+        <p class="ec-body" id="detalle" aria-live="polite"></p>
+        <p class="ec-price" id="precio"><small>desde</small>35&nbsp;€</p>
+      </div>
+      <fieldset class="ec-tabs ec-tabs--light" id="rellenos"></fieldset>
+      <div class="tamanos">
+        <h2 class="ec-h2">Dos tamaños</h2>
+        <p class="ec-body" id="con">Con nata</p>
+        <dl id="medidas"></dl>
+      </div>
+    </div>
+    <i class="parada" id="tamanos"></i>
+  </section>
+
+  <!-- Las hojas de dulces salen de dulces.js -->
+  <div id="oferta"><noscript><p class="ec-card">Para ver la carta hace falta JavaScript.</p></noscript></div>
+
+  <i class="ancla sube" id="esther"></i>
+  <section class="hoja alma" data-accent="crema" aria-labelledby="t-alma">
+    <div class="alma__retrato"><div class="dibujo d-10" data-dibujo="10-alma" aria-hidden="true"></div></div>
+    <div class="alma__texto">
+      <h2 class="ec-display" id="t-alma">Aquí hornea Esther</h2>
+      <p class="ec-lead">Una repostería de casa, en Madrid, con una sola persona en la cocina.</p>
+      <p class="ec-body">Esther hace la masa desde cero, monta la nata y corta la fruta ella misma. No tiene vitrina ni stock: cada dulce empieza cuando alguien lo encarga. Coco, su bichón maltés, supervisa desde el suelo por si cae algo.</p>
+      <ul class="ec-tags"><li class="ec-tag">Masa casera</li><li class="ec-tag">Nata 100&nbsp;% láctea</li><li class="ec-tag">Fruta natural</li></ul>
+      <p class="ec-note">Sin prisa y a mano.</p>
+    </div>
+    <ol class="pasos" aria-label="Cómo se encarga">
+      <li><h3 class="ec-h2">Tú escribes</h3><p class="ec-body">Cuéntale qué dulce te apetece y para qué día.</p></li>
+      <li><h3 class="ec-h2">Esther confirma</h3><p class="ec-body">Cerráis el detalle, el precio y el punto de recogida o entrega en Madrid.</p></li>
+      <li><h3 class="ec-h2">Se elabora</h3><p class="ec-body">Se monta cerca de la fecha, para que la nata y la fruta lleguen en su punto.</p></li>
+    </ol>
+  </section>
+
+  <i class="ancla" id="encargo"></i>
+  <section class="hoja encargo" data-accent="nata" aria-labelledby="t-encargo">
+    <form id="nota" novalidate>
+      <div class="ec-card encargo__campos">
+        <h2 class="ec-h1" id="t-encargo">Haz tu encargo</h2>
+        <div class="ec-field"><label for="producto">¿Qué te apetece?</label><span class="ec-field__box"><select id="producto" name="producto"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div>
+        <div id="opciones" class="opciones"></div>
+        <div class="dos">
+          <div class="ec-field"><label for="fecha">¿Para qué día?</label><span class="ec-field__box"><input id="fecha" name="fecha" type="date" required data-message="Elige un día para poder prepararlo."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v13H5zM5 10.5h14M9 4v4M15 4v4"/></svg></span></div>
+          <div class="ec-field"><label for="quien">¿Cómo te llamas?</label><span class="ec-field__box"><input id="quien" name="nombre" autocomplete="name" required pattern=".*\S.*" data-message="Escribe tu nombre."></span></div>
+        </div>
+        <div class="ec-field"><label for="detalle-nota">¿Algún detalle?</label><span class="ec-field__box"><textarea id="detalle-nota" name="detalle" aria-describedby="a-detalle"></textarea></span><p class="ec-field__help" id="a-detalle">Dedicatoria, fruta o lo que Esther deba saber. Puedes dejarlo en blanco.</p></div>
+      </div>
+      <aside class="ec-card resumen" aria-labelledby="t-resumen">
+        <div class="resumen__foto" id="foto"></div>
+        <div class="resumen__titulo"><h3 class="ec-h2" id="t-resumen">Tu encargo</h3><p class="ec-price" id="total"></p></div>
+        <p class="ec-body" id="resumen" aria-live="polite"></p>
+        <button class="ec-button ec-button--block" type="submit">Enviar por WhatsApp</button>
+        <a class="ec-link" id="correo" href="mailto:">Prefiero el correo</a>
+        <p class="ec-caption" id="aviso" role="status">Se abre WhatsApp con el mensaje escrito. Esther te confirma el precio y el hueco.</p>
+      </aside>
+      <div class="dibujo d-6" data-dibujo="6-nota" aria-hidden="true"></div>
+    </form>
+  </section>
+</main>
+<footer class="hoja pie" data-theme="on-brand"><div class="ec-footer">
+  <div><p class="ec-h1">Hecho en casa, por encargo</p><ul><li><a class="ec-link" href="#inicio">Roscón</a></li><li><a class="ec-link" href="#merienda">Merienda</a></li><li><a class="ec-link" href="#velas">Cumpleaños</a></li><li><a class="ec-link" href="#gran-tarta">Gran Tarta</a></li><li><a class="ec-link" href="#encargo">Encargar</a></li></ul></div>
+  <img class="sello" src="img/sello-blanco.svg" width="240" height="240" alt="Sello de Esther &amp; Coco">
+</div></footer>
+<script src="config.js"></script>
+<script type="module" src="pagina.js"></script>
+<script type="module" src="hero/app.js"></script>
+</body>
+</html>

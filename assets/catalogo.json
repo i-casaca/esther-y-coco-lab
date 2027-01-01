@@ -1,0 +1,3960 @@
+[
+{
+"archivo": "escenas/empuja-tartaleta.svg",
+"familia": "escenas",
+"nombre": "empuja-tartaleta",
+"ancho": 420.0,
+"alto": 480.0,
+"uso": "Esther empuja un dulce grande hacia la derecha",
+"web": "1-tartaleta"
+},
+{
+"archivo": "escenas/empuja-tartaleta--oscuro.svg",
+"familia": "escenas",
+"nombre": "empuja-tartaleta--oscuro",
+"ancho": 420.0,
+"alto": 480.0,
+"uso": "Esther empuja un dulce grande hacia la derecha. Para fondo oscuro"
+},
+{
+"archivo": "escenas/coco-asoma-hueco.svg",
+"familia": "escenas",
+"nombre": "coco-asoma-hueco",
+"ancho": 200.0,
+"alto": 182.0,
+"uso": "Coco asoma por un hueco: la corona, una caja, un borde",
+"web": "2-corona"
+},
+{
+"archivo": "escenas/coco-asoma-hueco--oscuro.svg",
+"familia": "escenas",
+"nombre": "coco-asoma-hueco--oscuro",
+"ancho": 200.0,
+"alto": 182.0,
+"uso": "Coco asoma por un hueco: la corona, una caja, un borde. Para fondo oscuro"
+},
+{
+"archivo": "escenas/levanta-hojaldre.svg",
+"familia": "escenas",
+"nombre": "levanta-hojaldre",
+"ancho": 300.0,
+"alto": 520.0,
+"uso": "Esther sostiene algo grande en alto",
+"web": "3-hojaldre"
+},
+{
+"archivo": "escenas/levanta-hojaldre--oscuro.svg",
+"familia": "escenas",
+"nombre": "levanta-hojaldre--oscuro",
+"ancho": 300.0,
+"alto": 520.0,
+"uso": "Esther sostiene algo grande en alto. Para fondo oscuro"
+},
+{
+"archivo": "escenas/soplan-velas.svg",
+"familia": "escenas",
+"nombre": "soplan-velas",
+"ancho": 460.0,
+"alto": 480.0,
+"uso": "Esther y Coco soplan hacia la derecha",
+"web": "4-soplan"
+},
+{
+"archivo": "escenas/soplan-velas--oscuro.svg",
+"familia": "escenas",
+"nombre": "soplan-velas--oscuro",
+"ancho": 460.0,
+"alto": 480.0,
+"uso": "Esther y Coco soplan hacia la derecha. Para fondo oscuro"
+},
+{
+"archivo": "escenas/escalera-fresa.svg",
+"familia": "escenas",
+"nombre": "escalera-fresa",
+"ancho": 360.0,
+"alto": 640.0,
+"uso": "Esther en la escalera pone la fresa",
+"web": "5-gran-tarta"
+},
+{
+"archivo": "escenas/escalera-fresa--oscuro.svg",
+"familia": "escenas",
+"nombre": "escalera-fresa--oscuro",
+"ancho": 360.0,
+"alto": 640.0,
+"uso": "Esther en la escalera pone la fresa. Para fondo oscuro"
+},
+{
+"archivo": "escenas/coco-trae-nota.svg",
+"familia": "escenas",
+"nombre": "coco-trae-nota",
+"ancho": 300.0,
+"alto": 360.0,
+"uso": "Coco trae el sobre: encargo enviado, contacto",
+"web": "6-nota"
+},
+{
+"archivo": "escenas/coco-trae-nota--oscuro.svg",
+"familia": "escenas",
+"nombre": "coco-trae-nota--oscuro",
+"ancho": 300.0,
+"alto": 360.0,
+"uso": "Coco trae el sobre: encargo enviado, contacto. Para fondo oscuro"
+},
+{
+"archivo": "escenas/lleva-bombon.svg",
+"familia": "escenas",
+"nombre": "lleva-bombon",
+"ancho": 340.0,
+"alto": 520.0,
+"uso": "Esther lleva un bombón hacia la izquierda",
+"web": "7-ferrero"
+},
+{
+"archivo": "escenas/lleva-bombon--oscuro.svg",
+"familia": "escenas",
+"nombre": "lleva-bombon--oscuro",
+"ancho": 340.0,
+"alto": 520.0,
+"uso": "Esther lleva un bombón hacia la izquierda. Para fondo oscuro"
+},
+{
+"archivo": "escenas/coco-huele-lima.svg",
+"familia": "escenas",
+"nombre": "coco-huele-lima",
+"ancho": 300.0,
+"alto": 210.0,
+"uso": "Coco prueba el ácido",
+"web": "8-lima"
+},
+{
+"archivo": "escenas/coco-huele-lima--oscuro.svg",
+"familia": "escenas",
+"nombre": "coco-huele-lima--oscuro",
+"ancho": 300.0,
+"alto": 210.0,
+"uso": "Coco prueba el ácido. Para fondo oscuro"
+},
+{
+"archivo": "escenas/coco-corre-frambuesa.svg",
+"familia": "escenas",
+"nombre": "coco-corre-frambuesa",
+"ancho": 300.0,
+"alto": 190.0,
+"uso": "Coco corre con la frambuesa, hacia la izquierda",
+"web": "9-bosque"
+},
+{
+"archivo": "escenas/coco-corre-frambuesa--oscuro.svg",
+"familia": "escenas",
+"nombre": "coco-corre-frambuesa--oscuro",
+"ancho": 300.0,
+"alto": 190.0,
+"uso": "Coco corre con la frambuesa, hacia la izquierda. Para fondo oscuro"
+},
+{
+"archivo": "escenas/esther-amasa.svg",
+"familia": "escenas",
+"nombre": "esther-amasa",
+"ancho": 720.0,
+"alto": 640.0,
+"uso": "Imagen principal de quién es Esther",
+"web": "10-alma"
+},
+{
+"archivo": "escenas/esther-amasa--oscuro.svg",
+"familia": "escenas",
+"nombre": "esther-amasa--oscuro",
+"ancho": 720.0,
+"alto": 640.0,
+"uso": "Imagen principal de quién es Esther. Para fondo oscuro"
+},
+{
+"archivo": "esther/saluda.svg",
+"familia": "esther",
+"nombre": "saluda",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "esther/saluda--oscuro.svg",
+"familia": "esther",
+"nombre": "saluda--oscuro",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/bandeja.svg",
+"familia": "esther",
+"nombre": "bandeja",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "esther/bandeja--oscuro.svg",
+"familia": "esther",
+"nombre": "bandeja--oscuro",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/bate.svg",
+"familia": "esther",
+"nombre": "bate",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "esther/bate--oscuro.svg",
+"familia": "esther",
+"nombre": "bate--oscuro",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/abraza-coco.svg",
+"familia": "esther",
+"nombre": "abraza-coco",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "esther/abraza-coco--oscuro.svg",
+"familia": "esther",
+"nombre": "abraza-coco--oscuro",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/telefono.svg",
+"familia": "esther",
+"nombre": "telefono",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "esther/telefono--oscuro.svg",
+"familia": "esther",
+"nombre": "telefono--oscuro",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/reyes.svg",
+"familia": "esther",
+"nombre": "reyes",
+"ancho": 300.0,
+"alto": 520.0,
+"uso": ""
+},
+{
+"archivo": "esther/reyes--oscuro.svg",
+"familia": "esther",
+"nombre": "reyes--oscuro",
+"ancho": 300.0,
+"alto": 520.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/regalo.svg",
+"familia": "esther",
+"nombre": "regalo",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "esther/regalo--oscuro.svg",
+"familia": "esther",
+"nombre": "regalo--oscuro",
+"ancho": 300.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/retrato.svg",
+"familia": "esther",
+"nombre": "retrato",
+"ancho": 180.0,
+"alto": 190.0,
+"uso": ""
+},
+{
+"archivo": "esther/retrato--oscuro.svg",
+"familia": "esther",
+"nombre": "retrato--oscuro",
+"ancho": 180.0,
+"alto": 190.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/retrato-perfil.svg",
+"familia": "esther",
+"nombre": "retrato-perfil",
+"ancho": 160.0,
+"alto": 190.0,
+"uso": ""
+},
+{
+"archivo": "esther/retrato-perfil--oscuro.svg",
+"familia": "esther",
+"nombre": "retrato-perfil--oscuro",
+"ancho": 160.0,
+"alto": 190.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/perfil-entrega.svg",
+"familia": "esther",
+"nombre": "perfil-entrega",
+"ancho": 380.0,
+"alto": 520.0,
+"uso": ""
+},
+{
+"archivo": "esther/perfil-entrega--oscuro.svg",
+"familia": "esther",
+"nombre": "perfil-entrega--oscuro",
+"ancho": 380.0,
+"alto": 520.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/perfil-manga.svg",
+"familia": "esther",
+"nombre": "perfil-manga",
+"ancho": 380.0,
+"alto": 520.0,
+"uso": ""
+},
+{
+"archivo": "esther/perfil-manga--oscuro.svg",
+"familia": "esther",
+"nombre": "perfil-manga--oscuro",
+"ancho": 380.0,
+"alto": 520.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/paseo.svg",
+"familia": "esther",
+"nombre": "paseo",
+"ancho": 470.0,
+"alto": 520.0,
+"uso": ""
+},
+{
+"archivo": "esther/paseo--oscuro.svg",
+"familia": "esther",
+"nombre": "paseo--oscuro",
+"ancho": 470.0,
+"alto": 520.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "esther/perfil-horno.svg",
+"familia": "esther",
+"nombre": "perfil-horno",
+"ancho": 420.0,
+"alto": 520.0,
+"uso": ""
+},
+{
+"archivo": "esther/perfil-horno--oscuro.svg",
+"familia": "esther",
+"nombre": "perfil-horno--oscuro",
+"ancho": 420.0,
+"alto": 520.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/sentado.svg",
+"familia": "coco",
+"nombre": "sentado",
+"ancho": 170.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "coco/sentado--oscuro.svg",
+"familia": "coco",
+"nombre": "sentado--oscuro",
+"ancho": 170.0,
+"alto": 160.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/sentado-lengua.svg",
+"familia": "coco",
+"nombre": "sentado-lengua",
+"ancho": 170.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "coco/sentado-lengua--oscuro.svg",
+"familia": "coco",
+"nombre": "sentado-lengua--oscuro",
+"ancho": 170.0,
+"alto": 160.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/corre.svg",
+"familia": "coco",
+"nombre": "corre",
+"ancho": 260.0,
+"alto": 180.0,
+"uso": ""
+},
+{
+"archivo": "coco/corre--oscuro.svg",
+"familia": "coco",
+"nombre": "corre--oscuro",
+"ancho": 260.0,
+"alto": 180.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/salta.svg",
+"familia": "coco",
+"nombre": "salta",
+"ancho": 260.0,
+"alto": 210.0,
+"uso": ""
+},
+{
+"archivo": "coco/salta--oscuro.svg",
+"familia": "coco",
+"nombre": "salta--oscuro",
+"ancho": 260.0,
+"alto": 210.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/pasea.svg",
+"familia": "coco",
+"nombre": "pasea",
+"ancho": 240.0,
+"alto": 180.0,
+"uso": ""
+},
+{
+"archivo": "coco/pasea--oscuro.svg",
+"familia": "coco",
+"nombre": "pasea--oscuro",
+"ancho": 240.0,
+"alto": 180.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/husmea.svg",
+"familia": "coco",
+"nombre": "husmea",
+"ancho": 260.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "coco/husmea--oscuro.svg",
+"familia": "coco",
+"nombre": "husmea--oscuro",
+"ancho": 260.0,
+"alto": 160.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/con-fresa.svg",
+"familia": "coco",
+"nombre": "con-fresa",
+"ancho": 260.0,
+"alto": 180.0,
+"uso": ""
+},
+{
+"archivo": "coco/con-fresa--oscuro.svg",
+"familia": "coco",
+"nombre": "con-fresa--oscuro",
+"ancho": 260.0,
+"alto": 180.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/con-globo.svg",
+"familia": "coco",
+"nombre": "con-globo",
+"ancho": 240.0,
+"alto": 330.0,
+"uso": ""
+},
+{
+"archivo": "coco/con-globo--oscuro.svg",
+"familia": "coco",
+"nombre": "con-globo--oscuro",
+"ancho": 240.0,
+"alto": 330.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/con-gorro.svg",
+"familia": "coco",
+"nombre": "con-gorro",
+"ancho": 170.0,
+"alto": 210.0,
+"uso": ""
+},
+{
+"archivo": "coco/con-gorro--oscuro.svg",
+"familia": "coco",
+"nombre": "con-gorro--oscuro",
+"ancho": 170.0,
+"alto": 210.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/con-corona.svg",
+"familia": "coco",
+"nombre": "con-corona",
+"ancho": 170.0,
+"alto": 200.0,
+"uso": ""
+},
+{
+"archivo": "coco/con-corona--oscuro.svg",
+"familia": "coco",
+"nombre": "con-corona--oscuro",
+"ancho": 170.0,
+"alto": 200.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/duerme.svg",
+"familia": "coco",
+"nombre": "duerme",
+"ancho": 246.0,
+"alto": 136.0,
+"uso": ""
+},
+{
+"archivo": "coco/duerme--oscuro.svg",
+"familia": "coco",
+"nombre": "duerme--oscuro",
+"ancho": 246.0,
+"alto": 136.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/cara-punto.svg",
+"familia": "coco",
+"nombre": "cara-punto",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "coco/cara-punto--oscuro.svg",
+"familia": "coco",
+"nombre": "cara-punto--oscuro",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/cara-feliz.svg",
+"familia": "coco",
+"nombre": "cara-feliz",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "coco/cara-feliz--oscuro.svg",
+"familia": "coco",
+"nombre": "cara-feliz--oscuro",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/cara-dormido.svg",
+"familia": "coco",
+"nombre": "cara-dormido",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "coco/cara-dormido--oscuro.svg",
+"familia": "coco",
+"nombre": "cara-dormido--oscuro",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/cara-guino.svg",
+"familia": "coco",
+"nombre": "cara-guino",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "coco/cara-guino--oscuro.svg",
+"familia": "coco",
+"nombre": "cara-guino--oscuro",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/cara-amor.svg",
+"familia": "coco",
+"nombre": "cara-amor",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "coco/cara-amor--oscuro.svg",
+"familia": "coco",
+"nombre": "cara-amor--oscuro",
+"ancho": 110.0,
+"alto": 100.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/asoma.svg",
+"familia": "coco",
+"nombre": "asoma",
+"ancho": 200.0,
+"alto": 182.0,
+"uso": ""
+},
+{
+"archivo": "coco/asoma--oscuro.svg",
+"familia": "coco",
+"nombre": "asoma--oscuro",
+"ancho": 200.0,
+"alto": 182.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/huella.svg",
+"familia": "coco",
+"nombre": "huella",
+"ancho": 80.0,
+"alto": 80.0,
+"uso": ""
+},
+{
+"archivo": "coco/huella--oscuro.svg",
+"familia": "coco",
+"nombre": "huella--oscuro",
+"ancho": 80.0,
+"alto": 80.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "coco/hueso.svg",
+"familia": "coco",
+"nombre": "hueso",
+"ancho": 110.0,
+"alto": 60.0,
+"uso": ""
+},
+{
+"archivo": "coco/hueso--oscuro.svg",
+"familia": "coco",
+"nombre": "hueso--oscuro",
+"ancho": 110.0,
+"alto": 60.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "juntos/los-dos.svg",
+"familia": "juntos",
+"nombre": "los-dos",
+"ancho": 430.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "juntos/los-dos--oscuro.svg",
+"familia": "juntos",
+"nombre": "los-dos--oscuro",
+"ancho": 430.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "juntos/premio.svg",
+"familia": "juntos",
+"nombre": "premio",
+"ancho": 470.0,
+"alto": 510.0,
+"uso": ""
+},
+{
+"archivo": "juntos/premio--oscuro.svg",
+"familia": "juntos",
+"nombre": "premio--oscuro",
+"ancho": 470.0,
+"alto": 510.0,
+"uso": "Para fondo oscuro"
+},
+{
+"archivo": "ingredientes/fresa.svg",
+"familia": "ingredientes",
+"nombre": "fresa",
+"ancho": 100.0,
+"alto": 108.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/fresa-cortada.svg",
+"familia": "ingredientes",
+"nombre": "fresa-cortada",
+"ancho": 100.0,
+"alto": 104.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/frambuesa.svg",
+"familia": "ingredientes",
+"nombre": "frambuesa",
+"ancho": 100.0,
+"alto": 102.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/limon-rodaja.svg",
+"familia": "ingredientes",
+"nombre": "limon-rodaja",
+"ancho": 100.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/lima-rodaja.svg",
+"familia": "ingredientes",
+"nombre": "lima-rodaja",
+"ancho": 100.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/naranja-rodaja.svg",
+"familia": "ingredientes",
+"nombre": "naranja-rodaja",
+"ancho": 100.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/limon.svg",
+"familia": "ingredientes",
+"nombre": "limon",
+"ancho": 118.0,
+"alto": 92.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/kiwi-rodaja.svg",
+"familia": "ingredientes",
+"nombre": "kiwi-rodaja",
+"ancho": 100.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/pina-rodaja.svg",
+"familia": "ingredientes",
+"nombre": "pina-rodaja",
+"ancho": 100.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/guinda.svg",
+"familia": "ingredientes",
+"nombre": "guinda",
+"ancho": 76.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/arandano.svg",
+"familia": "ingredientes",
+"nombre": "arandano",
+"ancho": 70.0,
+"alto": 70.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/almendra.svg",
+"familia": "ingredientes",
+"nombre": "almendra",
+"ancho": 70.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/almendra-laminada.svg",
+"familia": "ingredientes",
+"nombre": "almendra-laminada",
+"ancho": 86.0,
+"alto": 66.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/avellana.svg",
+"familia": "ingredientes",
+"nombre": "avellana",
+"ancho": 84.0,
+"alto": 92.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/huevo.svg",
+"familia": "ingredientes",
+"nombre": "huevo",
+"ancho": 78.0,
+"alto": 98.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/huevo-abierto.svg",
+"familia": "ingredientes",
+"nombre": "huevo-abierto",
+"ancho": 130.0,
+"alto": 104.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/huevera.svg",
+"familia": "ingredientes",
+"nombre": "huevera",
+"ancho": 170.0,
+"alto": 84.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/harina.svg",
+"familia": "ingredientes",
+"nombre": "harina",
+"ancho": 100.0,
+"alto": 130.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/azucar.svg",
+"familia": "ingredientes",
+"nombre": "azucar",
+"ancho": 104.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/leche.svg",
+"familia": "ingredientes",
+"nombre": "leche",
+"ancho": 74.0,
+"alto": 140.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/mantequilla.svg",
+"familia": "ingredientes",
+"nombre": "mantequilla",
+"ancho": 140.0,
+"alto": 84.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/chocolate.svg",
+"familia": "ingredientes",
+"nombre": "chocolate",
+"ancho": 110.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/cacao.svg",
+"familia": "ingredientes",
+"nombre": "cacao",
+"ancho": 104.0,
+"alto": 112.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/nata.svg",
+"familia": "ingredientes",
+"nombre": "nata",
+"ancho": 110.0,
+"alto": 104.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/canela.svg",
+"familia": "ingredientes",
+"nombre": "canela",
+"ancho": 124.0,
+"alto": 70.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/vainilla.svg",
+"familia": "ingredientes",
+"nombre": "vainilla",
+"ancho": 110.0,
+"alto": 110.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/azahar.svg",
+"familia": "ingredientes",
+"nombre": "azahar",
+"ancho": 100.0,
+"alto": 100.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/naranja-escarchada.svg",
+"familia": "ingredientes",
+"nombre": "naranja-escarchada",
+"ancho": 110.0,
+"alto": 70.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/fruta-escarchada.svg",
+"familia": "ingredientes",
+"nombre": "fruta-escarchada",
+"ancho": 124.0,
+"alto": 64.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/bombon.svg",
+"familia": "ingredientes",
+"nombre": "bombon",
+"ancho": 90.0,
+"alto": 92.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/nubes-dulces.svg",
+"familia": "ingredientes",
+"nombre": "nubes-dulces",
+"ancho": 116.0,
+"alto": 80.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/barquillo.svg",
+"familia": "ingredientes",
+"nombre": "barquillo",
+"ancho": 66.0,
+"alto": 112.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/huevito.svg",
+"familia": "ingredientes",
+"nombre": "huevito",
+"ancho": 60.0,
+"alto": 74.0,
+"uso": ""
+},
+{
+"archivo": "ingredientes/haba.svg",
+"familia": "ingredientes",
+"nombre": "haba",
+"ancho": 74.0,
+"alto": 62.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/bol.svg",
+"familia": "utensilios",
+"nombre": "bol",
+"ancho": 150.0,
+"alto": 92.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/bol-vichy.svg",
+"familia": "utensilios",
+"nombre": "bol-vichy",
+"ancho": 150.0,
+"alto": 92.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/varillas.svg",
+"familia": "utensilios",
+"nombre": "varillas",
+"ancho": 70.0,
+"alto": 136.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/bol-varillas.svg",
+"familia": "utensilios",
+"nombre": "bol-varillas",
+"ancho": 170.0,
+"alto": 140.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/rodillo.svg",
+"familia": "utensilios",
+"nombre": "rodillo",
+"ancho": 190.0,
+"alto": 66.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/cuchara-madera.svg",
+"familia": "utensilios",
+"nombre": "cuchara-madera",
+"ancho": 60.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/espatula.svg",
+"familia": "utensilios",
+"nombre": "espatula",
+"ancho": 56.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/espatula-metal.svg",
+"familia": "utensilios",
+"nombre": "espatula-metal",
+"ancho": 50.0,
+"alto": 164.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/manga.svg",
+"familia": "utensilios",
+"nombre": "manga",
+"ancho": 90.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/batidora.svg",
+"familia": "utensilios",
+"nombre": "batidora",
+"ancho": 170.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/balanza.svg",
+"familia": "utensilios",
+"nombre": "balanza",
+"ancho": 130.0,
+"alto": 130.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/horno.svg",
+"familia": "utensilios",
+"nombre": "horno",
+"ancho": 140.0,
+"alto": 140.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/guante.svg",
+"familia": "utensilios",
+"nombre": "guante",
+"ancho": 96.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/colador.svg",
+"familia": "utensilios",
+"nombre": "colador",
+"ancho": 150.0,
+"alto": 110.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/molde.svg",
+"familia": "utensilios",
+"nombre": "molde",
+"ancho": 160.0,
+"alto": 76.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/molde-corona.svg",
+"familia": "utensilios",
+"nombre": "molde-corona",
+"ancho": 140.0,
+"alto": 90.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/cortapastas.svg",
+"familia": "utensilios",
+"nombre": "cortapastas",
+"ancho": 90.0,
+"alto": 90.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/pincel.svg",
+"familia": "utensilios",
+"nombre": "pincel",
+"ancho": 56.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/jarra-medidora.svg",
+"familia": "utensilios",
+"nombre": "jarra-medidora",
+"ancho": 116.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/tarro.svg",
+"familia": "utensilios",
+"nombre": "tarro",
+"ancho": 90.0,
+"alto": 116.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/tarro-cucharas.svg",
+"familia": "utensilios",
+"nombre": "tarro-cucharas",
+"ancho": 90.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/temporizador.svg",
+"familia": "utensilios",
+"nombre": "temporizador",
+"ancho": 96.0,
+"alto": 106.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/soporte-tarta.svg",
+"familia": "utensilios",
+"nombre": "soporte-tarta",
+"ancho": 170.0,
+"alto": 80.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/campana.svg",
+"familia": "utensilios",
+"nombre": "campana",
+"ancho": 150.0,
+"alto": 130.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/pala-madera.svg",
+"familia": "utensilios",
+"nombre": "pala-madera",
+"ancho": 90.0,
+"alto": 170.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/delantal.svg",
+"familia": "utensilios",
+"nombre": "delantal",
+"ancho": 120.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/pano.svg",
+"familia": "utensilios",
+"nombre": "pano",
+"ancho": 110.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/bandeja.svg",
+"familia": "utensilios",
+"nombre": "bandeja",
+"ancho": 190.0,
+"alto": 54.0,
+"uso": ""
+},
+{
+"archivo": "utensilios/papel-horno.svg",
+"familia": "utensilios",
+"nombre": "papel-horno",
+"ancho": 150.0,
+"alto": 74.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/vela.svg",
+"familia": "celebracion",
+"nombre": "vela",
+"ancho": 50.0,
+"alto": 110.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/velas.svg",
+"familia": "celebracion",
+"nombre": "velas",
+"ancho": 150.0,
+"alto": 116.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/globo.svg",
+"familia": "celebracion",
+"nombre": "globo",
+"ancho": 86.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/globos.svg",
+"familia": "celebracion",
+"nombre": "globos",
+"ancho": 150.0,
+"alto": 170.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/banderines.svg",
+"familia": "celebracion",
+"nombre": "banderines",
+"ancho": 260.0,
+"alto": 80.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/confeti.svg",
+"familia": "celebracion",
+"nombre": "confeti",
+"ancho": 160.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/regalo.svg",
+"familia": "celebracion",
+"nombre": "regalo",
+"ancho": 120.0,
+"alto": 124.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/corona-reyes.svg",
+"familia": "celebracion",
+"nombre": "corona-reyes",
+"ancho": 140.0,
+"alto": 96.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/gorro-fiesta.svg",
+"familia": "celebracion",
+"nombre": "gorro-fiesta",
+"ancho": 90.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/caja-tarta.svg",
+"familia": "celebracion",
+"nombre": "caja-tarta",
+"ancho": 150.0,
+"alto": 124.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/bolsa.svg",
+"familia": "celebracion",
+"nombre": "bolsa",
+"ancho": 104.0,
+"alto": 140.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/lazo.svg",
+"familia": "celebracion",
+"nombre": "lazo",
+"ancho": 130.0,
+"alto": 80.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/sobre.svg",
+"familia": "celebracion",
+"nombre": "sobre",
+"ancho": 120.0,
+"alto": 86.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/corazon.svg",
+"familia": "celebracion",
+"nombre": "corazon",
+"ancho": 100.0,
+"alto": 92.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/estrella.svg",
+"familia": "celebracion",
+"nombre": "estrella",
+"ancho": 100.0,
+"alto": 98.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/figurita-rey.svg",
+"familia": "celebracion",
+"nombre": "figurita-rey",
+"ancho": 80.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/tarjeta.svg",
+"familia": "celebracion",
+"nombre": "tarjeta",
+"ancho": 110.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "celebracion/etiqueta-redonda.svg",
+"familia": "celebracion",
+"nombre": "etiqueta-redonda",
+"ancho": 90.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "dulces/roscon.svg",
+"familia": "dulces",
+"nombre": "roscon",
+"ancho": 220.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "dulces/tartaleta.svg",
+"familia": "dulces",
+"nombre": "tartaleta",
+"ancho": 200.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "dulces/corona-almudena.svg",
+"familia": "dulces",
+"nombre": "corona-almudena",
+"ancho": 190.0,
+"alto": 140.0,
+"uso": ""
+},
+{
+"archivo": "dulces/hojaldre.svg",
+"familia": "dulces",
+"nombre": "hojaldre",
+"ancho": 172.0,
+"alto": 146.0,
+"uso": ""
+},
+{
+"archivo": "dulces/tarta-fresas.svg",
+"familia": "dulces",
+"nombre": "tarta-fresas",
+"ancho": 190.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "dulces/tarta-bosque.svg",
+"familia": "dulces",
+"nombre": "tarta-bosque",
+"ancho": 190.0,
+"alto": 150.0,
+"uso": ""
+},
+{
+"archivo": "dulces/tarta-lima.svg",
+"familia": "dulces",
+"nombre": "tarta-lima",
+"ancho": 190.0,
+"alto": 136.0,
+"uso": ""
+},
+{
+"archivo": "dulces/tarta-bombones.svg",
+"familia": "dulces",
+"nombre": "tarta-bombones",
+"ancho": 190.0,
+"alto": 136.0,
+"uso": ""
+},
+{
+"archivo": "dulces/porcion.svg",
+"familia": "dulces",
+"nombre": "porcion",
+"ancho": 150.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "dulces/bollo.svg",
+"familia": "dulces",
+"nombre": "bollo",
+"ancho": 120.0,
+"alto": 84.0,
+"uso": ""
+},
+{
+"archivo": "formas/nube--plana.svg",
+"familia": "formas",
+"nombre": "nube--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/nube--desfase.svg",
+"familia": "formas",
+"nombre": "nube--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/nube--vichy.svg",
+"familia": "formas",
+"nombre": "nube--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/nube-grande--plana.svg",
+"familia": "formas",
+"nombre": "nube-grande--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/nube-grande--desfase.svg",
+"familia": "formas",
+"nombre": "nube-grande--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/nube-grande--vichy.svg",
+"familia": "formas",
+"nombre": "nube-grande--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/galleta--plana.svg",
+"familia": "formas",
+"nombre": "galleta--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/galleta--desfase.svg",
+"familia": "formas",
+"nombre": "galleta--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/galleta--vichy.svg",
+"familia": "formas",
+"nombre": "galleta--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/sol--plana.svg",
+"familia": "formas",
+"nombre": "sol--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/sol--desfase.svg",
+"familia": "formas",
+"nombre": "sol--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/sol--vichy.svg",
+"familia": "formas",
+"nombre": "sol--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/estallido--plana.svg",
+"familia": "formas",
+"nombre": "estallido--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/estallido--desfase.svg",
+"familia": "formas",
+"nombre": "estallido--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/estallido--vichy.svg",
+"familia": "formas",
+"nombre": "estallido--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/estrella-suave--plana.svg",
+"familia": "formas",
+"nombre": "estrella-suave--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/estrella-suave--desfase.svg",
+"familia": "formas",
+"nombre": "estrella-suave--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/estrella-suave--vichy.svg",
+"familia": "formas",
+"nombre": "estrella-suave--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/flor--plana.svg",
+"familia": "formas",
+"nombre": "flor--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/flor--desfase.svg",
+"familia": "formas",
+"nombre": "flor--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/flor--vichy.svg",
+"familia": "formas",
+"nombre": "flor--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/margarita--plana.svg",
+"familia": "formas",
+"nombre": "margarita--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/margarita--desfase.svg",
+"familia": "formas",
+"nombre": "margarita--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/margarita--vichy.svg",
+"familia": "formas",
+"nombre": "margarita--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/trebol--plana.svg",
+"familia": "formas",
+"nombre": "trebol--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/trebol--desfase.svg",
+"familia": "formas",
+"nombre": "trebol--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/trebol--vichy.svg",
+"familia": "formas",
+"nombre": "trebol--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/disco--plana.svg",
+"familia": "formas",
+"nombre": "disco--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/disco--desfase.svg",
+"familia": "formas",
+"nombre": "disco--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/disco--vichy.svg",
+"familia": "formas",
+"nombre": "disco--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/ovalo--plana.svg",
+"familia": "formas",
+"nombre": "ovalo--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/ovalo--desfase.svg",
+"familia": "formas",
+"nombre": "ovalo--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/ovalo--vichy.svg",
+"familia": "formas",
+"nombre": "ovalo--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/corazon--plana.svg",
+"familia": "formas",
+"nombre": "corazon--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/corazon--desfase.svg",
+"familia": "formas",
+"nombre": "corazon--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/corazon--vichy.svg",
+"familia": "formas",
+"nombre": "corazon--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-1--plana.svg",
+"familia": "formas",
+"nombre": "mancha-1--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-1--desfase.svg",
+"familia": "formas",
+"nombre": "mancha-1--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-1--vichy.svg",
+"familia": "formas",
+"nombre": "mancha-1--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-2--plana.svg",
+"familia": "formas",
+"nombre": "mancha-2--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-2--desfase.svg",
+"familia": "formas",
+"nombre": "mancha-2--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-2--vichy.svg",
+"familia": "formas",
+"nombre": "mancha-2--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-3--plana.svg",
+"familia": "formas",
+"nombre": "mancha-3--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-3--desfase.svg",
+"familia": "formas",
+"nombre": "mancha-3--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mancha-3--vichy.svg",
+"familia": "formas",
+"nombre": "mancha-3--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/puerta--plana.svg",
+"familia": "formas",
+"nombre": "puerta--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/puerta--desfase.svg",
+"familia": "formas",
+"nombre": "puerta--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/puerta--vichy.svg",
+"familia": "formas",
+"nombre": "puerta--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mantel--plana.svg",
+"familia": "formas",
+"nombre": "mantel--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mantel--desfase.svg",
+"familia": "formas",
+"nombre": "mantel--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/mantel--vichy.svg",
+"familia": "formas",
+"nombre": "mantel--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/rombo--plana.svg",
+"familia": "formas",
+"nombre": "rombo--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/rombo--desfase.svg",
+"familia": "formas",
+"nombre": "rombo--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/rombo--vichy.svg",
+"familia": "formas",
+"nombre": "rombo--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/gota--plana.svg",
+"familia": "formas",
+"nombre": "gota--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/gota--desfase.svg",
+"familia": "formas",
+"nombre": "gota--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/gota--vichy.svg",
+"familia": "formas",
+"nombre": "gota--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/media-luna--plana.svg",
+"familia": "formas",
+"nombre": "media-luna--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/media-luna--desfase.svg",
+"familia": "formas",
+"nombre": "media-luna--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/media-luna--vichy.svg",
+"familia": "formas",
+"nombre": "media-luna--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/roscon--plana.svg",
+"familia": "formas",
+"nombre": "roscon--plana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/roscon--desfase.svg",
+"familia": "formas",
+"nombre": "roscon--desfase",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/roscon--vichy.svg",
+"familia": "formas",
+"nombre": "roscon--vichy",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/arcos.svg",
+"familia": "formas",
+"nombre": "arcos",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/rayos.svg",
+"familia": "formas",
+"nombre": "rayos",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/rayos-sueltos.svg",
+"familia": "formas",
+"nombre": "rayos-sueltos",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/puntos.svg",
+"familia": "formas",
+"nombre": "puntos",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/anillos.svg",
+"familia": "formas",
+"nombre": "anillos",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/disco-rayado.svg",
+"familia": "formas",
+"nombre": "disco-rayado",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/confeti.svg",
+"familia": "formas",
+"nombre": "confeti",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/vapor.svg",
+"familia": "formas",
+"nombre": "vapor",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/piping.svg",
+"familia": "formas",
+"nombre": "piping",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/pincelada.svg",
+"familia": "formas",
+"nombre": "pincelada",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/peana.svg",
+"familia": "formas",
+"nombre": "peana",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "formas/sombra.svg",
+"familia": "formas",
+"nombre": "sombra",
+"ancho": 600.0,
+"alto": 140.0,
+"uso": "Color con currentColor"
+},
+{
+"archivo": "patrones/vichy-s.svg",
+"familia": "patrones",
+"nombre": "vichy-s",
+"ancho": 16.0,
+"alto": 16.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/vichy-m.svg",
+"familia": "patrones",
+"nombre": "vichy-m",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/vichy-l.svg",
+"familia": "patrones",
+"nombre": "vichy-l",
+"ancho": 96.0,
+"alto": 96.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/vichy-suave.svg",
+"familia": "patrones",
+"nombre": "vichy-suave",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/vichy-crema.svg",
+"familia": "patrones",
+"nombre": "vichy-crema",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/vichy-lima.svg",
+"familia": "patrones",
+"nombre": "vichy-lima",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/vichy-cacao.svg",
+"familia": "patrones",
+"nombre": "vichy-cacao",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/mantel-hilo.svg",
+"familia": "patrones",
+"nombre": "mantel-hilo",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/rayas.svg",
+"familia": "patrones",
+"nombre": "rayas",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/rayas-finas.svg",
+"familia": "patrones",
+"nombre": "rayas-finas",
+"ancho": 16.0,
+"alto": 16.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/toldo.svg",
+"familia": "patrones",
+"nombre": "toldo",
+"ancho": 60.0,
+"alto": 60.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/lunares.svg",
+"familia": "patrones",
+"nombre": "lunares",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/lunares-finos.svg",
+"familia": "patrones",
+"nombre": "lunares-finos",
+"ancho": 20.0,
+"alto": 20.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/ondas.svg",
+"familia": "patrones",
+"nombre": "ondas",
+"ancho": 60.0,
+"alto": 60.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/rejilla-hojaldre.svg",
+"familia": "patrones",
+"nombre": "rejilla-hojaldre",
+"ancho": 64.0,
+"alto": 64.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/espiga.svg",
+"familia": "patrones",
+"nombre": "espiga",
+"ancho": 40.0,
+"alto": 40.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/fresas.svg",
+"familia": "patrones",
+"nombre": "fresas",
+"ancho": 160.0,
+"alto": 160.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/fresas-sueltas.svg",
+"familia": "patrones",
+"nombre": "fresas-sueltas",
+"ancho": 120.0,
+"alto": 120.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/citricos.svg",
+"familia": "patrones",
+"nombre": "citricos",
+"ancho": 180.0,
+"alto": 180.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/almendras.svg",
+"familia": "patrones",
+"nombre": "almendras",
+"ancho": 140.0,
+"alto": 140.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/frambuesas.svg",
+"familia": "patrones",
+"nombre": "frambuesas",
+"ancho": 140.0,
+"alto": 140.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/huellas.svg",
+"familia": "patrones",
+"nombre": "huellas",
+"ancho": 120.0,
+"alto": 120.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/cocos.svg",
+"familia": "patrones",
+"nombre": "cocos",
+"ancho": 190.0,
+"alto": 190.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/utensilios.svg",
+"familia": "patrones",
+"nombre": "utensilios",
+"ancho": 260.0,
+"alto": 260.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/despensa.svg",
+"familia": "patrones",
+"nombre": "despensa",
+"ancho": 260.0,
+"alto": 260.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/dulces.svg",
+"familia": "patrones",
+"nombre": "dulces",
+"ancho": 300.0,
+"alto": 300.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/reyes.svg",
+"familia": "patrones",
+"nombre": "reyes",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/cumple.svg",
+"familia": "patrones",
+"nombre": "cumple",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/corazones.svg",
+"familia": "patrones",
+"nombre": "corazones",
+"ancho": 80.0,
+"alto": 80.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/bombones.svg",
+"familia": "patrones",
+"nombre": "bombones",
+"ancho": 130.0,
+"alto": 130.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/confeti.svg",
+"familia": "patrones",
+"nombre": "confeti",
+"ancho": 160.0,
+"alto": 160.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/grajeas.svg",
+"familia": "patrones",
+"nombre": "grajeas",
+"ancho": 120.0,
+"alto": 120.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "patrones/nubes.svg",
+"familia": "patrones",
+"nombre": "nubes",
+"ancho": 120.0,
+"alto": 80.0,
+"uso": "Baldosa: se repite en las dos direcciones"
+},
+{
+"archivo": "marcos/ondas.svg",
+"familia": "marcos",
+"nombre": "ondas",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/ondas-doble.svg",
+"familia": "marcos",
+"nombre": "ondas-doble",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/vichy.svg",
+"familia": "marcos",
+"nombre": "vichy",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/mantel.svg",
+"familia": "marcos",
+"nombre": "mantel",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/linea-doble.svg",
+"familia": "marcos",
+"nombre": "linea-doble",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/esquinas-rizo.svg",
+"familia": "marcos",
+"nombre": "esquinas-rizo",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/esquinas-dentro.svg",
+"familia": "marcos",
+"nombre": "esquinas-dentro",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/circulo-ondas.svg",
+"familia": "marcos",
+"nombre": "circulo-ondas",
+"ancho": 360.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/blonda.svg",
+"familia": "marcos",
+"nombre": "blonda",
+"ancho": 360.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/bocadillo.svg",
+"familia": "marcos",
+"nombre": "bocadillo",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/bocadillo-nube.svg",
+"familia": "marcos",
+"nombre": "bocadillo-nube",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/cinta.svg",
+"familia": "marcos",
+"nombre": "cinta",
+"ancho": 480.0,
+"alto": 140.0,
+"uso": ""
+},
+{
+"archivo": "marcos/cinta-recta.svg",
+"familia": "marcos",
+"nombre": "cinta-recta",
+"ancho": 480.0,
+"alto": 104.0,
+"uso": ""
+},
+{
+"archivo": "marcos/cartela.svg",
+"familia": "marcos",
+"nombre": "cartela",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/foto.svg",
+"familia": "marcos",
+"nombre": "foto",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/sello-postal.svg",
+"familia": "marcos",
+"nombre": "sello-postal",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "marcos/receta.svg",
+"familia": "marcos",
+"nombre": "receta",
+"ancho": 480.0,
+"alto": 360.0,
+"uso": ""
+},
+{
+"archivo": "separadores/onda.svg",
+"familia": "separadores",
+"nombre": "onda",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/onda-doble.svg",
+"familia": "separadores",
+"nombre": "onda-doble",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/piping.svg",
+"familia": "separadores",
+"nombre": "piping",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/feston.svg",
+"familia": "separadores",
+"nombre": "feston",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/vichy.svg",
+"familia": "separadores",
+"nombre": "vichy",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/puntos.svg",
+"familia": "separadores",
+"nombre": "puntos",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/hilo.svg",
+"familia": "separadores",
+"nombre": "hilo",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/puntada.svg",
+"familia": "separadores",
+"nombre": "puntada",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/fresa.svg",
+"familia": "separadores",
+"nombre": "fresa",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/corazon.svg",
+"familia": "separadores",
+"nombre": "corazon",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/rodillo.svg",
+"familia": "separadores",
+"nombre": "rodillo",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/huella.svg",
+"familia": "separadores",
+"nombre": "huella",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/coco.svg",
+"familia": "separadores",
+"nombre": "coco",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/roscon.svg",
+"familia": "separadores",
+"nombre": "roscon",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/lazo.svg",
+"familia": "separadores",
+"nombre": "lazo",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/fila-fresas.svg",
+"familia": "separadores",
+"nombre": "fila-fresas",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/fila-almendras.svg",
+"familia": "separadores",
+"nombre": "fila-almendras",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/fila-huellas.svg",
+"familia": "separadores",
+"nombre": "fila-huellas",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/fila-fruta.svg",
+"familia": "separadores",
+"nombre": "fila-fruta",
+"ancho": 600.0,
+"alto": 40.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-ondas.svg",
+"familia": "separadores",
+"nombre": "borde-ondas",
+"ancho": 1200.0,
+"alto": 60.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-ondas-linea.svg",
+"familia": "separadores",
+"nombre": "borde-ondas-linea",
+"ancho": 1200.0,
+"alto": 62.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-glaseado.svg",
+"familia": "separadores",
+"nombre": "borde-glaseado",
+"ancho": 1200.0,
+"alto": 90.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-nata.svg",
+"familia": "separadores",
+"nombre": "borde-nata",
+"ancho": 1200.0,
+"alto": 62.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-mantel.svg",
+"familia": "separadores",
+"nombre": "borde-mantel",
+"ancho": 1200.0,
+"alto": 60.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-toldo.svg",
+"familia": "separadores",
+"nombre": "borde-toldo",
+"ancho": 1200.0,
+"alto": 62.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "separadores/borde-rasgado.svg",
+"familia": "separadores",
+"nombre": "borde-rasgado",
+"ancho": 1200.0,
+"alto": 44.0,
+"uso": "Se repite en horizontal"
+},
+{
+"archivo": "sellos/hecho-en-casa--rojo.svg",
+"familia": "sellos",
+"nombre": "hecho-en-casa--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/hecho-en-casa--tinta.svg",
+"familia": "sellos",
+"nombre": "hecho-en-casa--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/hecho-en-casa--blanco.svg",
+"familia": "sellos",
+"nombre": "hecho-en-casa--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/recien-hecho--rojo.svg",
+"familia": "sellos",
+"nombre": "recien-hecho--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/recien-hecho--tinta.svg",
+"familia": "sellos",
+"nombre": "recien-hecho--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/recien-hecho--blanco.svg",
+"familia": "sellos",
+"nombre": "recien-hecho--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/por-encargo--rojo.svg",
+"familia": "sellos",
+"nombre": "por-encargo--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/por-encargo--tinta.svg",
+"familia": "sellos",
+"nombre": "por-encargo--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/por-encargo--blanco.svg",
+"familia": "sellos",
+"nombre": "por-encargo--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/aprobado-por-coco--rojo.svg",
+"familia": "sellos",
+"nombre": "aprobado-por-coco--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/aprobado-por-coco--tinta.svg",
+"familia": "sellos",
+"nombre": "aprobado-por-coco--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/aprobado-por-coco--blanco.svg",
+"familia": "sellos",
+"nombre": "aprobado-por-coco--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/feliz-cumple--rojo.svg",
+"familia": "sellos",
+"nombre": "feliz-cumple--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/feliz-cumple--tinta.svg",
+"familia": "sellos",
+"nombre": "feliz-cumple--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/feliz-cumple--blanco.svg",
+"familia": "sellos",
+"nombre": "feliz-cumple--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/gracias--rojo.svg",
+"familia": "sellos",
+"nombre": "gracias--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/gracias--tinta.svg",
+"familia": "sellos",
+"nombre": "gracias--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/gracias--blanco.svg",
+"familia": "sellos",
+"nombre": "gracias--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/de-temporada--rojo.svg",
+"familia": "sellos",
+"nombre": "de-temporada--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/de-temporada--tinta.svg",
+"familia": "sellos",
+"nombre": "de-temporada--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/de-temporada--blanco.svg",
+"familia": "sellos",
+"nombre": "de-temporada--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/roscon-de-reyes--rojo.svg",
+"familia": "sellos",
+"nombre": "roscon-de-reyes--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/roscon-de-reyes--tinta.svg",
+"familia": "sellos",
+"nombre": "roscon-de-reyes--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/roscon-de-reyes--blanco.svg",
+"familia": "sellos",
+"nombre": "roscon-de-reyes--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/esther-y-coco--rojo.svg",
+"familia": "sellos",
+"nombre": "esther-y-coco--rojo",
+"ancho": 240.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "sellos/esther-y-coco--tinta.svg",
+"familia": "sellos",
+"nombre": "esther-y-coco--tinta",
+"ancho": 240.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "sellos/esther-y-coco--blanco.svg",
+"familia": "sellos",
+"nombre": "esther-y-coco--blanco",
+"ancho": 240.0,
+"alto": 160.0,
+"uso": ""
+},
+{
+"archivo": "sellos/con-amor-etiqueta--rojo.svg",
+"familia": "sellos",
+"nombre": "con-amor-etiqueta--rojo",
+"ancho": 240.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "sellos/con-amor-etiqueta--tinta.svg",
+"familia": "sellos",
+"nombre": "con-amor-etiqueta--tinta",
+"ancho": 240.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "sellos/con-amor-etiqueta--blanco.svg",
+"familia": "sellos",
+"nombre": "con-amor-etiqueta--blanco",
+"ancho": 240.0,
+"alto": 120.0,
+"uso": ""
+},
+{
+"archivo": "sellos/monograma--rojo.svg",
+"familia": "sellos",
+"nombre": "monograma--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/monograma--tinta.svg",
+"familia": "sellos",
+"nombre": "monograma--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/monograma--blanco.svg",
+"familia": "sellos",
+"nombre": "monograma--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/muy-rico--rojo.svg",
+"familia": "sellos",
+"nombre": "muy-rico--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/muy-rico--tinta.svg",
+"familia": "sellos",
+"nombre": "muy-rico--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/muy-rico--blanco.svg",
+"familia": "sellos",
+"nombre": "muy-rico--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/nuevo--rojo.svg",
+"familia": "sellos",
+"nombre": "nuevo--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/nuevo--tinta.svg",
+"familia": "sellos",
+"nombre": "nuevo--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/nuevo--blanco.svg",
+"familia": "sellos",
+"nombre": "nuevo--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/favorito--rojo.svg",
+"familia": "sellos",
+"nombre": "favorito--rojo",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/favorito--tinta.svg",
+"familia": "sellos",
+"nombre": "favorito--tinta",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "sellos/favorito--blanco.svg",
+"familia": "sellos",
+"nombre": "favorito--blanco",
+"ancho": 240.0,
+"alto": 240.0,
+"uso": ""
+},
+{
+"archivo": "pictogramas/raciones.svg",
+"familia": "pictogramas",
+"nombre": "raciones",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/tamano.svg",
+"familia": "pictogramas",
+"nombre": "tamano",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/peso.svg",
+"familia": "pictogramas",
+"nombre": "peso",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/relleno.svg",
+"familia": "pictogramas",
+"nombre": "relleno",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/horno.svg",
+"familia": "pictogramas",
+"nombre": "horno",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/reposo.svg",
+"familia": "pictogramas",
+"nombre": "reposo",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/a-mano.svg",
+"familia": "pictogramas",
+"nombre": "a-mano",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/encargar.svg",
+"familia": "pictogramas",
+"nombre": "encargar",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/hablar.svg",
+"familia": "pictogramas",
+"nombre": "hablar",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/fecha.svg",
+"familia": "pictogramas",
+"nombre": "fecha",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/recoger.svg",
+"familia": "pictogramas",
+"nombre": "recoger",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/caja.svg",
+"familia": "pictogramas",
+"nombre": "caja",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/en-casa.svg",
+"familia": "pictogramas",
+"nombre": "en-casa",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/recien-hecho.svg",
+"familia": "pictogramas",
+"nombre": "recien-hecho",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/fruta.svg",
+"familia": "pictogramas",
+"nombre": "fruta",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/chocolate.svg",
+"familia": "pictogramas",
+"nombre": "chocolate",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/fruto-seco.svg",
+"familia": "pictogramas",
+"nombre": "fruto-seco",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/nata.svg",
+"familia": "pictogramas",
+"nombre": "nata",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/roscon.svg",
+"familia": "pictogramas",
+"nombre": "roscon",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/tarta.svg",
+"familia": "pictogramas",
+"nombre": "tarta",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/tartaleta.svg",
+"familia": "pictogramas",
+"nombre": "tartaleta",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/corona.svg",
+"familia": "pictogramas",
+"nombre": "corona",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/hojaldre.svg",
+"familia": "pictogramas",
+"nombre": "hojaldre",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/velas.svg",
+"familia": "pictogramas",
+"nombre": "velas",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/reyes.svg",
+"familia": "pictogramas",
+"nombre": "reyes",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/haba.svg",
+"familia": "pictogramas",
+"nombre": "haba",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/coco.svg",
+"familia": "pictogramas",
+"nombre": "coco",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/huella.svg",
+"familia": "pictogramas",
+"nombre": "huella",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/delantal.svg",
+"familia": "pictogramas",
+"nombre": "delantal",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/varillas.svg",
+"familia": "pictogramas",
+"nombre": "varillas",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/rodillo.svg",
+"familia": "pictogramas",
+"nombre": "rodillo",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/frio.svg",
+"familia": "pictogramas",
+"nombre": "frio",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/regalo.svg",
+"familia": "pictogramas",
+"nombre": "regalo",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "pictogramas/compartir-mesa.svg",
+"familia": "pictogramas",
+"nombre": "compartir-mesa",
+"ancho": 48.0,
+"alto": 48.0,
+"uso": "Lienzo 48, línea 2"
+},
+{
+"archivo": "tramas/migas.svg",
+"familia": "tramas",
+"nombre": "migas",
+"ancho": 600.0,
+"alto": 400.0,
+"uso": "Detalle encima o alrededor del producto"
+},
+{
+"archivo": "tramas/azucar-glas.svg",
+"familia": "tramas",
+"nombre": "azucar-glas",
+"ancho": 600.0,
+"alto": 400.0,
+"uso": "Detalle encima o alrededor del producto"
+},
+{
+"archivo": "tramas/almendra-caida.svg",
+"familia": "tramas",
+"nombre": "almendra-caida",
+"ancho": 600.0,
+"alto": 400.0,
+"uso": "Detalle encima o alrededor del producto"
+},
+{
+"archivo": "tramas/medio-tono.svg",
+"familia": "tramas",
+"nombre": "medio-tono",
+"ancho": 600.0,
+"alto": 400.0,
+"uso": "Detalle encima o alrededor del producto"
+},
+{
+"archivo": "tramas/lineas-mano.svg",
+"familia": "tramas",
+"nombre": "lineas-mano",
+"ancho": 600.0,
+"alto": 400.0,
+"uso": "Detalle encima o alrededor del producto"
+},
+{
+"archivo": "tramas/salpicadura.svg",
+"familia": "tramas",
+"nombre": "salpicadura",
+"ancho": 600.0,
+"alto": 400.0,
+"uso": "Detalle encima o alrededor del producto"
+},
+{
+"archivo": "fotos/bosque.webp",
+"familia": "fotos",
+"nombre": "bosque",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/corona.webp",
+"familia": "fotos",
+"nombre": "corona",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/ferrero.webp",
+"familia": "fotos",
+"nombre": "ferrero",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/gran.webp",
+"familia": "fotos",
+"nombre": "gran",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/hojaldre.webp",
+"familia": "fotos",
+"nombre": "hojaldre",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/huesitos.webp",
+"familia": "fotos",
+"nombre": "huesitos",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/lima.webp",
+"familia": "fotos",
+"nombre": "lima",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/roscon-solo.webp",
+"familia": "fotos",
+"nombre": "roscon-solo",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/roscon.webp",
+"familia": "fotos",
+"nombre": "roscon",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "fotos/tartaleta.webp",
+"familia": "fotos",
+"nombre": "tartaleta",
+"uso": "Foto recortada, fondo transparente"
+},
+{
+"archivo": "texturas/grano.webp",
+"familia": "texturas",
+"nombre": "grano",
+"uso": "Capa que se repite sin corte, encima del color, con mezcla normal"
+},
+{
+"archivo": "texturas/harina.webp",
+"familia": "texturas",
+"nombre": "harina",
+"uso": "Capa que se repite sin corte, encima del color, con mezcla normal"
+},
+{
+"archivo": "texturas/papel.webp",
+"familia": "texturas",
+"nombre": "papel",
+"uso": "Capa que se repite sin corte, encima del color, con mezcla normal"
+},
+{
+"archivo": "texturas/tela.webp",
+"familia": "texturas",
+"nombre": "tela",
+"uso": "Capa que se repite sin corte, encima del color, con mezcla normal"
+},
+{
+"archivo": "blandas/nube.svg",
+"familia": "blandas",
+"nombre": "nube",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Detrás de una foto, o como base de un texto corto"
+},
+{
+"archivo": "blandas/nube-larga.svg",
+"familia": "blandas",
+"nombre": "nube-larga",
+"ancho": 800.0,
+"alto": 260.0,
+"uso": "Detrás de una palabra o un botón grande"
+},
+{
+"archivo": "blandas/nube-doble.svg",
+"familia": "blandas",
+"nombre": "nube-doble",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Dos tonos del mismo sabor"
+},
+{
+"archivo": "blandas/bollo.svg",
+"familia": "blandas",
+"nombre": "bollo",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "La forma redonda de base, detrás de una foto"
+},
+{
+"archivo": "blandas/flor.svg",
+"familia": "blandas",
+"nombre": "flor",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/margarita.svg",
+"familia": "blandas",
+"nombre": "margarita",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/corazon.svg",
+"familia": "blandas",
+"nombre": "corazon",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/corazones.svg",
+"familia": "blandas",
+"nombre": "corazones",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/estrella.svg",
+"familia": "blandas",
+"nombre": "estrella",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/destello.svg",
+"familia": "blandas",
+"nombre": "destello",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Acento: brillo, novedad"
+},
+{
+"archivo": "blandas/destellos.svg",
+"familia": "blandas",
+"nombre": "destellos",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/sol.svg",
+"familia": "blandas",
+"nombre": "sol",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Detrás de una foto o con un precio dentro"
+},
+{
+"archivo": "blandas/pastilla.svg",
+"familia": "blandas",
+"nombre": "pastilla",
+"ancho": 800.0,
+"alto": 220.0,
+"uso": "Base de botón, etiqueta o titular"
+},
+{
+"archivo": "blandas/gota.svg",
+"familia": "blandas",
+"nombre": "gota",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/mancha.svg",
+"familia": "blandas",
+"nombre": "mancha",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Detrás de una foto, más libre"
+},
+{
+"archivo": "blandas/puerta.svg",
+"familia": "blandas",
+"nombre": "puerta",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/roscon.svg",
+"familia": "blandas",
+"nombre": "roscon",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/roscon-fruta.svg",
+"familia": "blandas",
+"nombre": "roscon-fruta",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/fresa.svg",
+"familia": "blandas",
+"nombre": "fresa",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/cerezas.svg",
+"familia": "blandas",
+"nombre": "cerezas",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/nata.svg",
+"familia": "blandas",
+"nombre": "nata",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Copete de nata"
+},
+{
+"archivo": "blandas/huella.svg",
+"familia": "blandas",
+"nombre": "huella",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "La pisada de Coco"
+},
+{
+"archivo": "blandas/hueso.svg",
+"familia": "blandas",
+"nombre": "hueso",
+"ancho": 600.0,
+"alto": 340.0,
+"uso": ""
+},
+{
+"archivo": "blandas/corona.svg",
+"familia": "blandas",
+"nombre": "corona",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/bocadillo.svg",
+"familia": "blandas",
+"nombre": "bocadillo",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Coco opina"
+},
+{
+"archivo": "blandas/lazo.svg",
+"familia": "blandas",
+"nombre": "lazo",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/globo.svg",
+"familia": "blandas",
+"nombre": "globo",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/vela.svg",
+"familia": "blandas",
+"nombre": "vela",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/burbujas.svg",
+"familia": "blandas",
+"nombre": "burbujas",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/grajeas.svg",
+"familia": "blandas",
+"nombre": "grajeas",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": ""
+},
+{
+"archivo": "blandas/marco-nube.svg",
+"familia": "blandas",
+"nombre": "marco-nube",
+"ancho": 840.0,
+"alto": 600.0,
+"uso": "Marco para foto o texto"
+},
+{
+"archivo": "blandas/borde-nube.svg",
+"familia": "blandas",
+"nombre": "borde-nube",
+"ancho": 1224.0,
+"alto": 170.0,
+"uso": "Borde entre secciones: la nube tapa la de abajo. Se repite cada 153"
+},
+{
+"archivo": "blandas/numero-0.svg",
+"familia": "blandas",
+"nombre": "numero-0",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-1.svg",
+"familia": "blandas",
+"nombre": "numero-1",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-2.svg",
+"familia": "blandas",
+"nombre": "numero-2",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-3.svg",
+"familia": "blandas",
+"nombre": "numero-3",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-4.svg",
+"familia": "blandas",
+"nombre": "numero-4",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-5.svg",
+"familia": "blandas",
+"nombre": "numero-5",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-6.svg",
+"familia": "blandas",
+"nombre": "numero-6",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-7.svg",
+"familia": "blandas",
+"nombre": "numero-7",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-8.svg",
+"familia": "blandas",
+"nombre": "numero-8",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "blandas/numero-9.svg",
+"familia": "blandas",
+"nombre": "numero-9",
+"ancho": 600.0,
+"alto": 600.0,
+"uso": "Para cumpleaños y raciones"
+},
+{
+"archivo": "letra-nube/nata.svg",
+"familia": "letra-nube",
+"nombre": "nata",
+"ancho": 740.0,
+"alto": 346.0,
+"uso": "Palabra del hero, en el color de su sabor"
+},
+{
+"archivo": "letra-nube/crema.svg",
+"familia": "letra-nube",
+"nombre": "crema",
+"ancho": 954.0,
+"alto": 346.0,
+"uso": "Palabra del hero, en el color de su sabor"
+},
+{
+"archivo": "letra-nube/trufa.svg",
+"familia": "letra-nube",
+"nombre": "trufa",
+"ancho": 855.0,
+"alto": 346.0,
+"uso": "Palabra del hero, en el color de su sabor"
+},
+{
+"archivo": "letra-nube/solo.svg",
+"familia": "letra-nube",
+"nombre": "solo",
+"ancho": 647.0,
+"alto": 346.0,
+"uso": "Palabra del hero, en el color de su sabor"
+},
+{
+"archivo": "letra-nube/roscon.svg",
+"familia": "letra-nube",
+"nombre": "roscon",
+"ancho": 1053.0,
+"alto": 346.0,
+"uso": "Palabra del hero, en el color de su sabor"
+},
+{
+"archivo": "pegatinas/figura-coco-asoma.svg",
+"familia": "pegatinas",
+"nombre": "figura-coco-asoma",
+"ancho": 63.4,
+"alto": 70.636,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-coco-corona.svg",
+"familia": "pegatinas",
+"nombre": "figura-coco-corona",
+"ancho": 59.4,
+"alto": 71.643,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-coco-corre.svg",
+"familia": "pegatinas",
+"nombre": "figura-coco-corre",
+"ancho": 77.4,
+"alto": 55.757,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-coco-duerme.svg",
+"familia": "pegatinas",
+"nombre": "figura-coco-duerme",
+"ancho": 73.4,
+"alto": 50.008,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-coco-globo.svg",
+"familia": "pegatinas",
+"nombre": "figura-coco-globo",
+"ancho": 49.75,
+"alto": 81.4,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-coco-rico.svg",
+"familia": "pegatinas",
+"nombre": "figura-coco-rico",
+"ancho": 57.4,
+"alto": 58.545,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-esther-abraza.svg",
+"familia": "pegatinas",
+"nombre": "figura-esther-abraza",
+"ancho": 34.828,
+"alto": 81.4,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-esther-horno.svg",
+"familia": "pegatinas",
+"nombre": "figura-esther-horno",
+"ancho": 70.763,
+"alto": 81.4,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-esther.svg",
+"familia": "pegatinas",
+"nombre": "figura-esther",
+"ancho": 63.4,
+"alto": 73.938,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-porcion.svg",
+"familia": "pegatinas",
+"nombre": "figura-porcion",
+"ancho": 63.4,
+"alto": 55.576,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-roscon.svg",
+"familia": "pegatinas",
+"nombre": "figura-roscon",
+"ancho": 73.4,
+"alto": 50.013,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/figura-tarta.svg",
+"familia": "pegatinas",
+"nombre": "figura-tarta",
+"ancho": 65.4,
+"alto": 51.225,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-abreme-ya.svg",
+"familia": "pegatinas",
+"nombre": "redonda-abreme-ya",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-aprobado-por-coco.svg",
+"familia": "pegatinas",
+"nombre": "redonda-aprobado-por-coco",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-coco.svg",
+"familia": "pegatinas",
+"nombre": "redonda-coco",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-felices-reyes.svg",
+"familia": "pegatinas",
+"nombre": "redonda-felices-reyes",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-feliz-cumple.svg",
+"familia": "pegatinas",
+"nombre": "redonda-feliz-cumple",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-gracias.svg",
+"familia": "pegatinas",
+"nombre": "redonda-gracias",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-guardame-un-trozo.svg",
+"familia": "pegatinas",
+"nombre": "redonda-guardame-un-trozo",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-hecho-en-casa.svg",
+"familia": "pegatinas",
+"nombre": "redonda-hecho-en-casa",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-hecho-para-ti.svg",
+"familia": "pegatinas",
+"nombre": "redonda-hecho-para-ti",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-que-rico.svg",
+"familia": "pegatinas",
+"nombre": "redonda-que-rico",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-recien-hecho.svg",
+"familia": "pegatinas",
+"nombre": "redonda-recien-hecho",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+},
+{
+"archivo": "pegatinas/redonda-sello.svg",
+"familia": "pegatinas",
+"nombre": "redonda-sello",
+"ancho": 61.0,
+"alto": 61.0,
+"uso": "Pegatina, compuesta en el hilo de piezas físicas"
+}
+]
