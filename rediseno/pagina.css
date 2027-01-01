@@ -62,7 +62,7 @@ h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}p{text-wrap:pretty}a{color:in
 @keyframes sopla{0%{translate:-16px 0;opacity:0}30%,70%{opacity:1}100%{translate:26px 0;opacity:0}}
 .d-1{width:46%;left:-41%;bottom:3%}
 /* Coco asoma por el hueco cuando la corona deja de rodar */
-.d-2{width:25%;left:37.5%;top:15%;border-radius:0 0 50% 50%/0 0 38% 38%;overflow:hidden}.d-2 svg{translate:0 calc(var(--a)*420%)}
+.d-2{width:25%;left:37.5%;top:15.5%;overflow:hidden}.d-2 svg{translate:0 calc(var(--a)*420%)}
 .d-3{width:54%;left:22%;top:88%}
 .d-4{width:min(23vw,50svh);left:38vw;bottom:13svh;scale:-1 1}
 .d-5{height:86svh;aspect-ratio:360/640;left:33vw;bottom:-3svh;z-index:1;--crema:#FFF1EC;filter:drop-shadow(1.2px 0 var(--crema)) drop-shadow(-1.2px 0 var(--crema)) drop-shadow(0 1.2px var(--crema)) drop-shadow(0 -1.2px var(--crema))}.d-5 [data-p=escalera]{color:var(--crema);stroke-width:.5}
