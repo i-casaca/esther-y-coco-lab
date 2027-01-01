@@ -76,7 +76,7 @@ sel.innerHTML = `<option value="roscon">${ROSCON.nombre}</option>` + MOMENTOS.ma
 const opcion = (n, v, t, s = '') => `<label class="ec-choice"><input type="radio" name="${n}" value="${v}" ${E[n] === v ? 'checked' : ''}>${t}<small data-de="${v}">${s}</small></label>`;
 $('#opciones').innerHTML = `<fieldset class="ec-fieldset"><legend>Relleno</legend><div class="ec-choices">${ROSCON.rellenos.map(([v, t]) => opcion('relleno', v, t)).join('')}</div></fieldset><fieldset class="ec-fieldset"><legend>Tamaño</legend><div class="ec-choices">${ROSCON.tamanos.map(([v, t]) => opcion('tamano', v, t)).join('')}</div></fieldset>`;
 $$('#opciones small[data-de]').forEach(s => { if (!ROSCON.peso[s.dataset.de]) s.remove(); });
-const todo = [ROSCON, ...DULCES]; $('#foto').innerHTML = todo.map(d => `<figure class="pieza" data-accent="${d.acento}" data-id="${d.id}" hidden>${figura(d.figura).replaceAll('f-mantel', 'f-mantel-2')}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="" loading="lazy" style="width:${d.ancho}%"></figure>`).join('');
+const todo = [ROSCON, ...DULCES]; $('#foto').innerHTML = [...todo, { ...ROSCON, ...ROSCON.solo }].map(d => `<figure class="pieza" data-accent="${d.acento}" data-id="${d.id}" hidden>${figura(d.figura).replaceAll('f-mantel', 'f-mantel-2')}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="" loading="lazy" style="width:${d.ancho}%"></figure>`).join('');
 let visto = '';
 function pinta() {
   const d = todo.find(x => x.id === sel.value), R = d === ROSCON; $('#opciones').hidden = !R; E.relleno = f.relleno.value; E.tamano = f.tamano.value;
@@ -85,7 +85,7 @@ function pinta() {
   E.que = R ? `${ROSCON.nombre} ${ROSCON.rellenos.find(r => r[0] === E.relleno)[2]}, ${E.tamano}` : d.nombre;
   E.dia = f.fecha.value ? new Date(f.fecha.value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
   $('#resumen').textContent = `${E.que}${E.dia ? `, para el ${E.dia}` : ''}.${p ? '' : ' El precio de este relleno te lo confirma Esther.'}`;
-  $$('#foto figure').forEach(g => g.hidden = g.dataset.id !== d.id);
+  $$('#foto figure').forEach(g => g.hidden = g.dataset.id !== (R && !con ? ROSCON.solo.id : d.id));
   const c = $('#total'); c.hidden = !p; if (p && visto !== p) { visto = p; c.innerHTML = `<span class="ec-hidden">Precio: </span>${p}&nbsp;€`; c.classList.remove('ec-price--swing'); void c.offsetWidth; c.classList.add('ec-price--swing'); }
   E.texto = `Hola, Esther. Me gustaría encargar: ${E.que}${E.dia ? `, para el ${E.dia}` : ''}.${f.detalle.value.trim() ? ` ${f.detalle.value.trim().replace(/([^.!?])$/, '$1.')}` : ''}${f.nombre.value.trim() ? ` Soy ${f.nombre.value.trim()}.` : ''}`;
   $('#correo').href = `mailto:${window.SITE.email}?subject=${encodeURIComponent('Encargo: ' + E.que)}&body=${encodeURIComponent(E.texto)}`;

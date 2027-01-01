@@ -8,7 +8,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 [hidden] { display: none !important; }
 
 #cabecera { position: fixed; z-index: 30; top: 14px; left: var(--margin); right: var(--margin); transition: translate .6s var(--sale), background-color .3s, box-shadow .3s; }
-#cabecera.fuera:not(:focus-within) { translate: 0 -130%; }
+#cabecera.fuera:not(:focus-within) { translate: 0 calc(-100% - 20px); box-shadow: none; }
 @media (max-width: 1080px) { #cabecera nav { display: none; } #cabecera .ec-menu-open { display: inline-grid; width: 44px; height: 44px; } #cabecera > div { display: flex; gap: 8px; } }
 @media (max-width: 430px) { #cabecera { padding-left: 14px; gap: 6px; } #cabecera .ec-brand { font-size: 17px; gap: 7px; } #cabecera .ec-brand img { width: 28px; height: 28px; } #cabecera .ec-button { padding-inline: 14px; } }
 @media (max-width: 374px) { #cabecera .ec-brand img { display: none; } }

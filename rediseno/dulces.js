@@ -29,13 +29,14 @@ export const DULCES = [
   { id: 'bosque', momento: 'velas', acento: 'fresa', figura: 'nubes', dibujo: '9-bosque', ancho: 84, foto: [917, 709], corto: 'Bosque', nombre: 'Bosque rojo y nubes', precio: 85,
     frase: 'Fruta roja, nata y nubes.', texto: 'Bizcocho casero con mucha nata fresca artesanal y cobertura de chocolate. Encima, fresas y frambuesas naturales con nubes esponjosas, y alrededor un borde de Huesitos clásicos y blancos.',
     datos: [['Para', '15 raciones'], ['Relleno', 'Nata fresca']], boton: 'Encargar esta tarta', alt: 'Tarta con frambuesas, fresas, nubes y borde de Huesitos blancos y negros' },
-  { id: 'gran', momento: 'gran-tarta', acento: 'fresa', figura: 'estallido', dibujo: '5-gran-tarta', ancho: 88, foto: [1067, 979], corto: 'Gran Tarta', nombre: 'La Gran Tarta de Esther', precio: 150,
+  { id: 'gran', momento: 'gran-tarta', acento: 'fresa', figura: 'estallido', dibujo: '5-gran-tarta', ancho: 88, foto: [1067, 977], corto: 'Gran Tarta', nombre: 'La Gran Tarta de Esther', precio: 150,
     frase: 'Cinco kilos de tarta, y no sobra.', texto: 'Doble bizcocho casero, kilo y medio de nata fresca montada al momento, 1,7 kilos de fresas naturales y cobertura de chocolate. Todo dentro de una corona de Kit Kat.',
     datos: [['Para', '30 raciones'], ['Tamaño', '30 cm'], ['Peso', '5 kg']], boton: 'Encargar la Gran Tarta', alt: 'Tarta enorme con corona de Kit Kat, fresas, nubes y huevos de chocolate' },
 ];
 // El roscón se elige por relleno y tamaño. Sin precio publicado para la crema y la trufa.
 export const ROSCON = {
   id: 'roscon', acento: 'crema', figura: 'sol', ancho: 96, foto: [1264, 779], nombre: 'Roscón de Reyes',
+  solo: { id: 'roscon-solo', ancho: 82, foto: [1212, 1022] },
   rellenos: [['nata', 'Nata', 'de nata'], ['pastelera', 'Crema pastelera', 'de crema pastelera'], ['trufa', 'Trufa', 'de trufa'], ['solo', 'Sin relleno', 'sin relleno']],
   tamanos: [['mediano', 'Mediano'], ['grande', 'Grande']],
   peso: { mediano: ['500 g', '800 g'], grande: ['1 kg', '1,6 kg'] },
