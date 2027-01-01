@@ -44,7 +44,7 @@ GEO='espiga grajeas lunares lunares-finos mantel-hilo ondas rayas rayas-finas to
 LIN='feston onda onda-doble piping puntada puntos hilo vichy corazon lazo huella rodillo coco fila-huellas borde-mantel borde-toldo'.split()
 def cambia(s,m):return re.sub('#[0-9A-Fa-f]{6}',lambda q:m.get(q[0].upper(),q[0]),s)
 def delantal(s,T):return re.sub(r'<pattern.*?</pattern>',lambda q:q[0].replace('#B5202E',T['viva']),s,flags=re.S)
-NUB='/mnt/project-files/brand-3d/letra-nube/';NUB=NUB if os.path.isdir(NUB) else f'{DES}/letra-nube-origen/'
+NUB=f'{AQ}/origen/letra-nube/'
 def palabra(w,T,S):
     s=open(f'{NUB}{w}.svg').read();vb=[float(v) for v in re.search(r'viewBox="([^"]+)"',s)[1].split()];ls=re.findall(r'<path class="letra"[^>]*?/>',s)
     t=tonos(T,S);x=''.join(l.replace('class="letra" ','').replace('#fff',t['figura'][0]).replace('/>',' filter="url(#n)"/>') for l in ls)

@@ -6,7 +6,7 @@ for a in A:
         for i in set(re.findall(r'id="([^"]+)"',s)):s=s.replace(f'id="{i}"',f'id="{k}{i}"').replace(f'url(#{i})',f'url(#{k}{i})')
         a['svg']=s.replace('<svg ','<svg aria-hidden="true" ',1)
 import ast;_e=open(T+'exporta.py').read();GEO=re.search(r"GEO='([^']+)'",_e)[1].split();LIN=re.search(r"LIN='([^']+)'",_e)[1].split()
-C=json.load(open(sys.argv[1] if len(sys.argv)>1 else '/mnt/project-files/design-system/esquemas/accent.json'))
+C=json.load(open(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'origen','accent.json')))
 q=lambda k,z='figura':C[k][z]
 COMB=[
  dict(f=q('crema','fondo'),t='Blandas y línea: nube de crema, Esther y destellos',p=[['blandas/nube-larga.svg',4,44,92,0,'','crema'],['blandas/destellos.svg',58,8,34,0,'','crema'],['juntos/los-dos.svg',16,8,62,0,'','crema']]),

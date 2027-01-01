@@ -11,7 +11,8 @@ Por confirmar: quién aprueba marca y contenido (Isma, Esther o los dos).
 | Web nueva | `rediseno/`, explicada en `rediseno/LEEME.md` |
 | Tokens y componentes | `rediseno/sistema/`, explicados en `rediseno/sistema/LEEME.md` |
 | Roscón 3D | `rediseno/hero/` |
-| Dibujos, sello y logotipo | `rediseno/img/` |
+| Fotos y dibujos que usa la página | `rediseno/img/` |
+| Biblioteca gráfica completa | `assets/`, explicada en `assets/LEEME.md`. La página no la carga: lo que use se copia a `rediseno/img/` |
 | Web publicada hoy | La raíz: `index.html`, `styles.css`, `app.js`, `images/` |
 | Palabras del proyecto | `CONTEXT.md` |
 | Decisiones y tareas | [Mapa en Notion](https://app.notion.com/p/44834d50c21781deaae2ccd4441b45d8) |
@@ -19,8 +20,6 @@ Por confirmar: quién aprueba marca y contenido (Isma, Esther o los dos).
 | Fundaciones y componentes | Figma, [Main Library](https://www.figma.com/design/kwSBFj5Wj52R1Th9Vl6kYM) |
 | Piezas para documentar en Figma | Figma, [Resources](https://www.figma.com/design/bBPbiwWaKJG78s4NcWTSbE) |
 | Diseño de la página | Figma, [Web Design](https://www.figma.com/design/c1ErEjyOU38wyVStCvkTn5) |
-
-Mientras no se unan las ramas, la web nueva está en `claude/rediseno` (PR 1) y el sistema en la rama del PR 2.
 
 ## Reglas
 
@@ -56,12 +55,12 @@ Cada regla lleva su origen entre corchetes. «Isma» es una decisión suya, reco
 - El tema legal queda fuera. [Isma]
 - Los datos de contacto salen de `config.js`. [`README.md`]
 
-**Sodexo**
-- Es trabajo de cliente y solo se lee. Se reutiliza el método, nunca valores, textos ni archivos. [Isma]
+**Trabajo de otros clientes**
+- Solo se lee. Se reutiliza el método, nunca valores, textos ni archivos. [Isma]
 
 ## Accesibilidad
 
-El objetivo es WCAG 2.2 AA. [`rediseno/sistema/genera-tokens.py`] Lo que garantiza cada componente está en `rediseno/sistema/LEEME.md`. La página responde de lo demás:
+El objetivo es WCAG 2.2 AA. [`rediseno/sistema/tokens.py`] Lo que garantiza cada componente está en `rediseno/sistema/LEEME.md`. La página responde de lo demás:
 
 - El roscón 3D se maneja con teclado y tiene imagen fija si no hay WebGL. [`rediseno/LEEME.md`]
 - Con movimiento reducido, las escenas cambian sin animación. [`rediseno/LEEME.md`]
@@ -69,7 +68,7 @@ El objetivo es WCAG 2.2 AA. [`rediseno/sistema/genera-tokens.py`] Lo que garanti
 ## Comprobar el trabajo
 
 ```bash
-python3 rediseno/sistema/genera-tokens.py --check   # tokens al día y contraste AA
+python3 rediseno/sistema/tokens.py --check   # tokens al día y contraste AA
 python3 -m http.server                              # abrir /rediseno/ y /rediseno/sistema/
 ```
 
@@ -87,9 +86,8 @@ Mirar siempre a 1440 y a 390 px, con teclado y con movimiento reducido. No hay p
 | Antes de publicar | `design-system-ops:release-check` |
 | Añadir un trabajo grande al mapa | `matt-skills wayfinder` |
 
-`library-curation` y `sodexo-folder-sync` son del cliente anterior: aquí no se usan. [Isma, solo lectura en Sodexo]
+Las skills hechas para otros clientes no se usan aquí. [Isma]
 
 ## Propuesto, aún no es norma
 
-- Separar los dulces del HTML en un archivo de datos, para que cambiar un precio no obligue a tocar la página.
 - Un token o componente nuevo se crea cuando hay un uso real, no para completar la tabla.

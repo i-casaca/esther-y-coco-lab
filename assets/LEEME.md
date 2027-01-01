@@ -26,10 +26,10 @@ Un archivo por asset. `catalogo.json` los lista todos con medidas y uso; `index.
 
 ## Color
 - Formas, patrones geométricos, separadores, sellos, pictogramas y tramas pintan con `currentColor`. En línea, `color: …` los cambia enteros. Con `<img>` salen con su color de serie.
-- Formas: el tono `figura` del acento de cada dulce (`design-system/esquemas/accent.json`).
+- Formas: el tono `figura` del acento de cada dulce (`taller/origen/accent.json`).
 - **Por sabor**: `sabores/<sabor>/<familia>/` trae formas blandas, formas, patrones, marcos, separadores, letra de nube y dibujos (cambia el vichy del delantal) ya coloreados. Sabores: fresa, crema, lima, mora, nata, avellana, naranja, menta y cacao. Roscón de nata usa nata; de crema, crema; de trufa, cacao; solo, letra naranja sobre fondo lima. `sabores/indice.json` dice qué hay y a qué dulce va cada uno.
 - No cambian de color: el sello (rojo, tinta o blanco), la lengua de Coco, la fruta y el resto de ingredientes.
-- Los colores se leen de `design-system/esquemas/accent.json`. Si cambian allí, se vuelve a exportar y ya está.
+- Los colores se leen de `taller/origen/accent.json`. Si cambian allí, se vuelve a exportar y ya está.
 - Dulce nuevo: elegir acento, una forma y dos ingredientes. No hace falta dibujar nada.
 
 ## Combinar

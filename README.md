@@ -4,6 +4,10 @@ Página estática para encargar tartas y roscones artesanales en Madrid.
 
 Contacto ya configurado en `config.js` (correo y WhatsApp de Esther).
 
+## Rediseño
+
+La web nueva está en `rediseno/` y todavía no se publica. La biblioteca gráfica está en `assets/`. Cómo se trabaja aquí: `AGENTS.md`.
+
 ## Ver en local
 
 ```bash
