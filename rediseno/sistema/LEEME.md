@@ -1,40 +1,58 @@
-# Componentes base
+# Sistema Esther & Coco v0.4
 
-Button, IconButton, Link, Tag, Notice, Field e Icon, con los nombres y valores de Main Library en Figma. HTML y CSS, sin compilación.
-
-Para ver la muestra: `python3 -m http.server` en la raíz del repositorio y abrir `/rediseno/sistema/`.
+Tokens y componentes de la web, con los nombres y valores de Main Library en Figma. HTML, CSS y JS, sin compilación.
+Para ver la muestra con todos los estados: `python3 -m http.server` en la raíz del repositorio y abrir `/rediseno/sistema/`.
 
 | Archivo | Qué es | Lo carga la web |
 |---|---|---|
-| `tokens.json` | Los valores. Copia de la propuesta de tokens; Figma manda | No |
-| `genera-tokens.py` | Escribe `tokens.css` y comprueba el contraste AA. Con `--check` solo avisa | No |
-| `tokens.css` | Generado. No se edita | Sí |
-| `componentes.css` | Los componentes. El HTML de cada uno está en su comentario | Sí |
-| `campo.js` | `ponError` y `revisa`, para los errores de un formulario | Si hay formulario |
-| `index.html`, `muestra.css`, `muestra.js` | Página de muestra con todos los estados | No |
+| `tokens.json` | **Fuente única** de los valores. Se edita aquí | No |
+| `tokens.py` | Escribe `tokens.css` y comprueba el contraste AA. Con `--check` solo avisa | No |
+| `tokens.css` | Generado. No se edita | Sí, primero |
+| `sistema.css` | Los componentes | Sí, después |
+| `sistema.js` | Módulo: `prepareTabs`, `prepareMenu`, `spinner`, `setBusy`, `setFieldError`, `checkForm`, `clearErrors` | Lo que haga falta |
+| `etiqueta.svg` | Silueta de la etiqueta para imprenta. Se estira entre x=46 y x=144 | No |
+| `index.html`, `muestra.js`, `img/` | La muestra | No |
 
-## Cómo se usan
+La web carga también las letras: Caprasimo, Kiwi Maru 300, 400 y 500, y Playwrite ES 300.
 
-- La propiedad `kind` de Figma es `data-kind` en HTML.
-- Pasar, pulsar, foco y desactivado son estados de CSS. No se escriben.
-- Sobre fondo fresa, el contenedor lleva `data-mode="on-brand"` y todo lo de dentro cambia de color.
+## Reglas
+
+- **Nube:** nube fresa, letra blanca; nube blanca, letra de tinta. Un solo primario por bloque.
+- **Link** siempre subrayado y nunca con forma de botón. **Button** nunca subrayado.
+- **PriceTag:** el precio solo va en la etiqueta, una por producto.
+- **Card:** todo texto sobre foto, color fuerte o cuadros va en caja. Los formularios, siempre.
+- **ec-gingham:** fondo de sección plano, nunca detrás de texto sin caja.
+
+## Color
+
 - Un token se llama igual que en Figma, con guiones: `text/link/default` es `--text-link-default`.
+- `data-accent="lima"` en la sección pone el color de un dulce. `data-theme="on-brand"`, la franja fresa.
+- Dentro de una caja blanca (Card, Header, Menu, Sidebar, Choice y Field) los tokens vuelven solos al tema claro.
+- **Dulce nuevo:** una línea en `accent` de `tokens.json` con matiz, claridad y croma, y ejecutar `python3 rediseno/sistema/tokens.py`. De ahí salen fondo, figuras, tinta y sombra, y se comprueba el contraste. No hay que tocar `sistema.css`.
 
-## Cambiar el aspecto
+## Clases
 
-Cada componente empieza con su bloque de variables (`--fill`, `--radius`, `--duration`…). Se cambia ahí, o en `tokens.json` si el cambio es de toda la web. Después: `python3 rediseno/sistema/genera-tokens.py`.
+| Componente | Clase | Variantes |
+|---|---|---|
+| Button | `ec-button` | `--secondary`, `--quiet`, `--sm`, `--block` |
+| IconButton | `ec-icon-button` | |
+| Link | `ec-link` | |
+| PriceTag | `ec-price` | `--sm`, `--lg`, `--hang`, `--swing` |
+| Tag | `ec-tag`, lista `ec-tags` | |
+| Card | `ec-card`, datos `ec-facts` | `--flat`, `--accent` |
+| Tabs | `ec-tabs`, es un `<fieldset>` con radios | |
+| Choice | `ec-choice`, dentro de `ec-fieldset` y `ec-choices` | |
+| Field | `ec-field`, caja `ec-field__box`, ayuda `ec-field__help` | |
+| Notice | `ec-notice` | `--success`, `--danger` |
+| Header, Menu, Sidebar, Footer | `ec-header`, `ec-nav`, `ec-menu`, `ec-sidebar`, `ec-footer` | |
+| Product | `ec-product`, foto `ec-product__stage`, acciones `ec-actions` | |
+| Spinner | `ec-spinner` | |
+| Texto | `ec-display`, `ec-h1`, `ec-h2`, `ec-h3`, `ec-lead`, `ec-body`, `ec-caption`, `ec-note` | |
 
 ## Accesibilidad
 
-- Botones y campos miden 52 px de alto; IconButton, 44, y siempre lleva `aria-label`. El foco es un anillo de 3 px con separación.
-- El error de un campo se dice con texto, se enlaza con `aria-describedby` y marca `aria-invalid`. Al enviar, el foco va al primer fallo.
-- Un Notice que aparece después de cargar la página va dentro de un contenedor con `role="status"` que ya existía.
-- Con movimiento reducido no hay transiciones. En contraste alto del sistema, los bordes se dibujan.
-
-## Diferencias con Figma, por decidir allí
-
-| Qué | Aquí |
-|---|---|
-| Tag neutral sobre fresa usa `text/on-status` y queda en 1,98:1 | Usa `text/on-surface` |
-| Field sobre fresa escribe en crema sobre blanco, 1,05:1 | Lo escrito y el ejemplo usan `text/on-status` |
-| Alto de control, grosor de foco y borde de 1,5 px no tienen variable | Están en `provisional`, dentro de `tokens.json` |
+- IconButton lleva siempre `aria-label`. Zonas de toque de 44 px o más.
+- El error de un campo se pone con `setFieldError` o `checkForm`: cambia la ayuda por el mensaje, marca `aria-invalid` y lleva el foco al primer fallo. El formulario lleva `novalidate` y cada control su `data-message`.
+- Un Notice que aparece después de cargar va dentro de un contenedor con `role="status"` que ya existía.
+- Menu es un `<dialog>` preparado con `prepareMenu`: se cierra con Escape y devuelve el foco.
+- Con movimiento reducido no hay transiciones. En contraste alto del sistema se dibujan los bordes.
