@@ -345,7 +345,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
   const corteU = (CORTE[0] + CORTE[1]) / 2, cerca = (a, b) => b + Math.round((a - b) / TAU) * TAU;
   // Dos encuadres: la presentación y, al bajar, la pieza vista desde arriba que se sale por un lado
   let antesBaja = 0, paseo = 0;
-  const vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: 0.02, zoom: 0.16 }, a: { alto: 74, zoom: 1.34, x: -0.34, y: 0 } } : { de: { x: 0.06, y: 0, zoom: 0.02 }, a: { alto: 74, zoom: 1.02, x: -0.16, y: 2.9 } };
+  const vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 }, a: { alto: 74, zoom: 1.34, x: -0.34, y: 0 } } : { de: { x: 0.06, y: 0, zoom: 0.02 }, a: { alto: 74, zoom: 1.02, x: -0.16, y: 2.9 } };
   function avanza(dt) {
     let vivo = false; reloj += dt;
     const cambia = mom.relleno !== actual, hay = !!actual;

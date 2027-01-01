@@ -1,4 +1,5 @@
 import { MOMENTOS } from './datos.js';
+import { NUBE } from './nube.js';
 const $ = id => document.getElementById(id), hero = $('hero'), caja = $('rellenos'), lienzo = $('lienzo');
 const calma = matchMedia('(prefers-reduced-motion: reduce)');
 const vistas = { nata: 'entero', pastelera: 'con un trozo cortado', trufa: 'abierto', solo: 'visto desde arriba' };
@@ -13,8 +14,8 @@ etiquetas.forEach((l, i) => { l.onpointerenter = e => { if (e.pointerType === 'm
 function pinta() {
   const m = MOMENTOS[actual];
   hero.style.setProperty('--tono', m.tono); mide();
-  $('palabra').style.setProperty('--n', m.nombre.length);
-  $('palabra').innerHTML = [...m.nombre].map((l, k) => `<span><i style="--k:${k}">${l}</i></span>`).join('');
+  const n = NUBE[m.id]; $('palabra').style.setProperty('--n', n.w);
+  $('palabra').innerHTML = n.l.map(([x, d], k) => `<svg viewBox="0 0 1 1" style="--l:${x};--k:${k}"><path d="${d}" filter="url(#nube)"/></svg>`).join('');
   $('nombre').innerHTML = `<i>${m.titulo}</i>`; $('detalle').innerHTML = `<i>${m.texto}</i>`; $('precio').innerHTML = m.precio ? `<i>${m.precio}</i>` : ''; $('precio').hidden = !m.precio;
   lienzo.setAttribute('aria-label', `Roscón de Reyes ${vistas[m.id]}, ${m.relleno ? 'relleno de ' + m.titulo.slice(3) : 'sin relleno'}, con almendra laminada, azúcar y fruta escarchada. Con las flechas izquierda y derecha se gira.`);
   if (roscon) roscon.momento(actual); else if ($('fija')) { $('fija').src = `hero/img/${m.id}.webp`; $('fija').alt = lienzo.getAttribute('aria-label').replace(/ Con las.*/, ''); }

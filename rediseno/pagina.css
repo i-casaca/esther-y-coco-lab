@@ -1,17 +1,17 @@
 /* Tipografía y espacio de la marca: los valores vienen de design-system/tipografia-y-espacio.md */
 :root{color-scheme:light;
-  --display:"Caprasimo","Cooper Black",serif;--text:Figtree,system-ui,sans-serif;
-  --display-section:clamp(44px,5.9vw,88px);--display-name:clamp(28px,2.4vw,36px);--body:17px;--small:14px;
+  --display:"Caprasimo","Cooper Black",serif;--text:"Kiwi Maru",Georgia,serif;
+  --display-section:clamp(44px,5.9vw,88px);--display-name:clamp(28px,2.4vw,36px);--body:16px;--small:14px;
   --margin:clamp(20px,4.45vw,64px);--section:clamp(112px,15vw,216px);
   --ink:#3A0F16;--ink-soft:#72464B;--red:#B5202E;
   --tono:#FFF;--claro:#FFF;--sale:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--tono);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--tono);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;font-synthesis:none}
 h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
-.logo,.titulo,.nombre,.manifiesto{font-family:var(--display);font-weight:400;font-synthesis:none}
+.logo,.titulo,.manifiesto{font-family:var(--display);font-weight:400;font-synthesis:none}
 .titulo,.manifiesto{font-size:var(--display-section);line-height:.95;text-wrap:balance;letter-spacing:-.02em}
-.nombre{font-size:var(--display-name);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.nombre{font-weight:300;font-size:var(--display-name);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
 .oculto,.frase span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .salta{position:fixed;z-index:30;left:12px;top:-80px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}.salta:focus{top:12px}
@@ -40,7 +40,7 @@ h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}p{text-wrap:pretty}a{color:in
 /* Ficha: la misma columna en toda la página. Titular, frase, dato, precio y botón */
 .ficha{align-self:center;width:min(27rem,31vw);display:grid;justify-items:start}
 .ficha .titulo{margin-bottom:24px}.ficha p{max-width:26rem}.ficha .meta{margin-top:10px;font-size:var(--small);color:var(--ink-soft)}
-.compra{display:flex;align-items:center;gap:24px;margin-top:32px}.precio{font:400 var(--display-name)/1 var(--display);letter-spacing:-.01em}
+.compra{display:flex;align-items:center;gap:24px;margin-top:32px}.precio{font:300 var(--display-name)/1 var(--text);letter-spacing:-.015em}
 
 /* Los dulces son fotos reales recortadas, sin relieve ni efectos. El 3D es solo del roscón y de Coco */
 .pieza{margin:0}.pieza img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgb(58 15 22/.16))}
@@ -109,13 +109,13 @@ h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}p{text-wrap:pretty}a{color:in
 .nota{position:relative;z-index:2;display:grid;gap:32px}
 .regalo{position:relative;display:grid;place-items:center;min-height:420px}.regalo>*{grid-area:1/1}.regalo .pieza:not([hidden]){animation:rueda .9s var(--sale)}
 .regalo .pieza{width:min(46vw,640px)}
-.frase{font-size:clamp(22px,2.500vw,36px);font-weight:500;line-height:1.95;letter-spacing:-.01em}
+.frase{font-size:clamp(22px,2.500vw,36px);font-weight:300;line-height:1.95;letter-spacing:-.01em}
 .frase label{display:inline-block;max-width:100%}
-.frase :is(input,select){font:inherit;letter-spacing:inherit;font-weight:600;line-height:1.3;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;padding:4px 2px;min-height:48px;max-width:100%}
+.frase :is(input,select){font:inherit;letter-spacing:inherit;font-weight:500;line-height:1.3;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;padding:4px 2px;min-height:48px;max-width:100%}
 #personas{width:2.4em}#quien{width:6.5em}#quien::placeholder{color:#FBE3E1;font-weight:500;opacity:1}
 .frase :is(input,select)[aria-invalid=true]{box-shadow:0 3px 0 currentColor}
-.error{font-weight:600}.error:empty{display:none}
-.acciones{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}.acciones .boton{min-height:56px;padding:0 32px;font-size:var(--body)}.acciones a{font-weight:600;padding:12px 0;text-underline-offset:6px}
+.error{font-weight:500}.error:empty{display:none}
+.acciones{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}.acciones .boton{min-height:56px;padding:0 32px;font-size:var(--body)}.acciones a{font-weight:500;padding:12px 0;text-underline-offset:6px}
 .aviso{max-width:42ch}.encargo .boton{background:#fff;color:var(--ink)}.frase option{color:var(--ink)}#fecha{color-scheme:dark}
 .regalo .pieza img{filter:drop-shadow(0 16px 18px rgb(58 15 22/.3))}
 
