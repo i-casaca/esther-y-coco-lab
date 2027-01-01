@@ -4,18 +4,25 @@ HTML, CSS y JavaScript sin compilación. Se abre con cualquier servidor estátic
 
 | Archivo | Qué contiene |
 |---|---|
-| `index.html` | Todos los textos, precios y dulces, en el orden de la página |
-| `pagina.css` | Color, tipografía y espacio en `:root`; después, un bloque por sección |
-| `pagina.js` | Paso de dulce en dulce con el scroll, pestañas, tono de fondo, menú móvil y nota de encargo |
-| `config.js` | Contacto de Esther (WhatsApp y correo) |
-| `hero/` | El roscón 3D con su carga y sus rellenos. Textos, tonos y vistas en `hero/datos.js` |
-| `img/` | Fotos recortadas de Esther, Coco y las piezas de marca |
+| `dulces.js` | **Toda la oferta**: nombre, descripción, precio, datos, color, figura y dibujo de cada dulce. De aquí salen las hojas, las pestañas y el formulario |
+| `figuras.js` | Las formas de detrás de las fotos |
+| `index.html` | El resto de textos: menú, Esther, pasos, formulario y pie |
+| `pagina.css` | Composición y movimiento. Botones, fichas, etiquetas y campos vienen de `sistema/` |
+| `pagina.js` | Paso de dulce en dulce con el scroll, dibujos, sello y encargo |
+| `config.js` | Contacto de Esther |
+| `hero/` | El roscón 3D. Textos y vistas en `hero/datos.js` |
+| `sistema/` | Tokens y componentes. No se edita aquí |
 
-- El 3D es solo del roscón y de Coco. El resto son fotos reales, sin efectos.
-- El color de fondo de cada dulce está en `TONOS`, al principio de `pagina.js`.
-- Los precios son los de la web actual. Crema y trufa no tienen precio todavía.
+## Añadir un dulce
+
+1. Foto recortada en `img/<id>.webp`.
+2. Una entrada en `dulces.js`, con su momento, un acento del sistema y una figura. La pestaña, la ficha y el formulario aparecen solos.
+
+## Cómo se mueve
+
+- Cada sección es una hoja de color que sube y tapa a la anterior. En la merienda los dulces ruedan; en cumpleaños las tartas bajan y suben.
+- En móvil y en ventanas bajas cada dulce es una hoja de altura natural, con el mismo gesto.
 - Con movimiento reducido, las escenas cambian sin animación. Sin WebGL, el roscón es una imagen fija.
+- `img/dibujos/` viene de la marca, con grupos `data-p`. Solo se animan a la vista, a saltos, como un dibujo animado.
 
-## Dibujos de línea
-
-`img/dibujos/` guarda las escenas de Esther y Coco, hechas en la marca (`brand-3d/dibujos/`) y limpias para convivir en una página: sin `<style>`, con `data-p` en lugar de `id`. `pagina.js` las carga en cada `[data-dibujo]` y solo se mueven cuando se ven. Se animan a saltos (`steps()`, unos 8 dibujos por segundo); las fotos y el scroll van suaves. Con movimiento reducido quedan quietas.
+Los precios son los de la web actual. La crema y la trufa no tienen precio todavía.

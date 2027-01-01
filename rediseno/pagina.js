@@ -1,88 +1,94 @@
+import { MOMENTOS, DULCES, ROSCON } from './dulces.js';
+import { figura } from './figuras.js';
+import { prepareTabs, prepareMenu, setBusy, isBusy, checkForm, clearErrors } from './sistema/sistema.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const quieto = matchMedia('(prefers-reduced-motion: reduce)'), entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), blando = x => x * x * (3 - 2 * x);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)'), fijo = matchMedia('(min-width: 861px) and (min-height: 680px)');
+const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), blando = x => x * x * (3 - 2 * x), frena = x => 1 - (1 - x) ** 3;
+const wa = t => `https://wa.me/${window.SITE.whatsapp}?text=${encodeURIComponent(t)}`, etiqueta = (p, c = '') => `<p class="ec-price ${c}"><span class="ec-hidden">Precio: </span>${p}&nbsp;€</p>`;
 
-// Nota de encargo: los nombres salen de los propios botones de la página
-const LISTA = ['Roscón de Reyes', ...new Set($$('[data-pedir]').map(a => a.dataset.pedir))], sel = $('#producto'), f = $('#nota');
-sel.innerHTML = LISTA.map(n => `<option>${n}</option>`).join('');
-// El dulce elegido acompaña a la nota
-const IDS = ['roscon', ...$$('[data-pedir]').map(a => $('[data-pieza]', a.closest('article,.marco')).dataset.pieza)];
-$('.regalo').insertAdjacentHTML('beforeend', IDS.map((id, i) => `<figure class="pieza" data-pieza="${id}" ${i ? 'hidden' : ''}><img src="img/${id}.webp" alt="" loading="lazy" width="${$(`[data-pieza=${id}] img`)?.width || 1264}" height="${$(`[data-pieza=${id}] img`)?.height || 779}"></figure>`).join(''));
+/* ---------- Hojas de dulces ---------- */
+const escena = m => (d, k) => `<i class="ancla" id="${d.id}"></i>
+<article class="escena ${m.mantel ? 'ec-gingham' : ''}" data-accent="${d.acento}" data-dulce="${d.id}" style="--k:${k}">
+  <div class="ec-card ficha"><h3 class="ec-h1">${d.nombre}</h3><p class="ec-lead">${d.frase}</p><p class="ec-body">${d.texto}</p>
+    <dl class="ec-facts">${d.datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    <div class="ec-actions"><a class="ec-button" href="#encargo" data-pedir="${d.id}">${d.boton}</a><a class="ec-link" href="${wa(`Hola, Esther. Tengo una duda sobre: ${d.nombre}.`)}" target="_blank" rel="noopener">Preguntar a Esther</a></div></div>
+  <figure class="pieza">${figura(d.figura)}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="${d.alt}" style="width:${d.ancho}%" ${k ? 'loading="lazy"' : ''}>${etiqueta(d.precio, 'ec-price--lg ec-price--hang')}<div class="dibujo d-${d.dibujo.split('-')[0]}" data-dibujo="${d.dibujo}" aria-hidden="true"></div></figure>
+</article>`;
+$('#oferta').innerHTML = MOMENTOS.map(m => { const L = DULCES.filter(d => d.momento === m.id);
+  return `<i class="ancla sube" id="${m.id}"></i><section class="hoja serie serie--${m.id} ${m.mantel ? 'ec-gingham' : ''}" data-accent="${L[0].acento}" style="--n:${L.length}" aria-labelledby="t-${m.id}"><div class="marco ${m.mantel ? 'ec-gingham' : ''}">
+  <div class="titular ${m.mantel ? 'ec-gingham' : ''}"><h2 class="ec-h1" id="t-${m.id}">${m.titulo}</h2>${L.length > 1 ? `<fieldset class="ec-tabs"><legend class="ec-hidden">Ir a un dulce</legend>${L.map((d, i) => `<label><input type="radio" name="p-${m.id}" value="${i}" ${i ? '' : 'checked'}>${d.corto}</label>`).join('')}</fieldset>` : ''}</div>
+  ${L.map(escena(m)).join('')}</div></section>`; }).join('');
 
-// Tono de fondo por dulce: [borde, centro]
-const NEUTRO = ['#FFFFFF', '#FFFFFF'], fresa = ['#F6C3C4', '#FBDEDD'], crema = ['#F9DC9C', '#FDEFCB'], pistacho = ['#CFE0B4', '#E6F0D6'], mora = ['#DCC6DE', '#EFE3F0'];
-const TONOS = { neutro: NEUTRO, tartaleta: fresa, corona: crema, hojaldre: pistacho, lima: pistacho, ferrero: crema, huesitos: fresa, bosque: mora };
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), raiz = document.documentElement.style; let tono = NEUTRO.map(hex), toneta = tono;
-// La línea de las pestañas se coloca bajo la activa
-const linea = (caja, b) => caja.style.cssText = `--x:${b.offsetLeft}px;--w:${b.offsetWidth}px`;
-
-
-// Escaparate: el scroll pasa de dulce en dulce, con parada en cada uno
-const esc = $('.escaparate'), marco = $('.marco', esc), escenas = $$('.escena', esc), botones = $$('.pestanas button', esc), n = escenas.length;
-let s = 0, activa = -1;
-const meta = () => { const r = esc.getBoundingClientRect(), t = entre(-r.top / (r.height - innerHeight)) * (n - 1), i = Math.min(n - 2, Math.floor(t)), x = entre((t - i - .24) / .52); return i + (quieto.matches ? Math.round(x) : x); };
-function coloca() {
-  const i = Math.min(n - 2, Math.floor(s)), x = s - i, e = i + blando(x);
-  escenas.forEach((el, k) => { const d = e - k, a = Math.min(1, Math.abs(d)); el.style.setProperty('--d', d.toFixed(4)); el.style.setProperty('--a', a.toFixed(4)); el.classList.toggle('lejos', a > .3); });
-  const k = Math.round(e); if (k !== activa) { activa = k; linea($('.pestanas', esc), botones[k]); botones.forEach((b, j) => j === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
+const rgb = el => getComputedStyle(el).getPropertyValue('--accent-fondo').trim().match(/[\da-f]{2}/gi).map(h => parseInt(h, 16));
+const series = $$('.serie').map(el => { const escenas = $$('.escena', el), tabs = $('.ec-tabs', el); if (tabs) prepareTabs(tabs);
+  return { el, escenas, tabs, radios: $$('.ec-tabs input', el), tonos: escenas.map(rgb), n: escenas.length, s: 0, activa: 0 }; });
+const suave = () => quieto.matches ? 'auto' : 'smooth';
+// Cada serie mide: su pantalla, el recorrido entre dulces y una pantalla más mientras la tapa la hoja siguiente
+function lleva(S, k, behavior = suave()) {
+  if (!fijo.matches) return S.escenas[k].previousElementSibling.scrollIntoView({ behavior });
+  const r = S.el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - 2 * innerHeight) * (S.n > 1 ? k / (S.n - 1) : 0), behavior });
 }
-const ve = k => { const r = esc.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * k / (n - 1), behavior: quieto.matches ? 'auto' : 'smooth' }); };
-botones.forEach((b, k) => b.onclick = () => ve(k));
-escenas.forEach((el, k) => el.addEventListener('focusin', () => { if (Math.abs(s - k) > .4) ve(k); }));
+function coloca(S, top, alto, vh, dt) {
+  const t = entre(-top / (alto - 2 * vh)) * (S.n - 1), i = Math.max(0, Math.min(S.n - 2, Math.floor(t))), x = S.n > 1 ? entre((t - i - .24) / .52) : 0, m = i + (quieto.matches ? Math.round(x) : x);
+  S.s = quieto.matches || Math.abs(m - S.s) < .0008 || Math.abs(m - S.s) > 1.2 ? m : S.s + (m - S.s) * (1 - Math.exp(-dt * 11));
+  const b = Math.floor(S.s), f = blando(S.s - b), e = b + f; S.escenas.forEach((el, k) => el.style.setProperty('--d', (e - k).toFixed(4)));
+  S.el.style.setProperty('--e', quieto.matches ? 1 : frena(entre((vh * .9 - top) / (vh * 1.05))).toFixed(4));
+  const A = S.tonos[b], B = S.tonos[Math.min(S.n - 1, b + 1)]; S.el.style.setProperty('--hoja', `rgb(${A.map((v, q) => Math.round(v + (B[q] - v) * f))})`);
+  const k = Math.round(e); if (k !== S.activa) { S.activa = k; S.el.dataset.accent = S.escenas[k].dataset.accent; if (S.radios[k]) { S.radios[k].checked = true; S.tabs.dispatchEvent(new Event('change')); } }
+  return m !== S.s;
+}
+for (const S of series) {
+  S.tabs?.addEventListener('change', e => { if (e.target.value) lleva(S, +e.target.value); });
+  S.escenas.forEach((el, k) => el.addEventListener('focusin', () => { if (fijo.matches && Math.abs(S.s - k) > .3) lleva(S, k, 'auto'); }));
+}
+// Sin escena fija, cada hoja se queda quieta al llegar a su final y la siguiente sube por encima
+const mide = new ResizeObserver(v => v.forEach(e => e.target.style.setProperty('--h', e.target.offsetHeight + 'px'))); $$('.escena').forEach(e => mide.observe(e));
 
-// Dibujos de línea: se cargan aparte y solo se mueven a la vista
-for (const d of $$('[data-dibujo]')) fetch(`img/dibujos/${d.dataset.dibujo}.svg`).then(r => r.ok ? r.text() : '').then(t => { d.innerHTML = t; });
+/* ---------- Dibujos: se cargan aparte y solo se mueven a la vista ---------- */
 const mira = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('vivo', e.isIntersecting)), { threshold: .2 });
-$$('[data-dibujo]').forEach(d => mira.observe(d));
+for (const d of $$('[data-dibujo]')) fetch(`img/dibujos/${d.dataset.dibujo}.svg`).then(r => r.ok ? r.text() : '').then(t => { d.innerHTML = t; mira.observe(d); });
 
-// Manifiesto
-const man = $('.manifiesto'); man.innerHTML = man.textContent.split(/ /).map(w => `<span>${w}</span>`).join(' '); const pal = $$('span', man);
-
-const velas = $('.celebrar .marco'), tartas = $$('.tarta'), radios = $$('.celebrar input'); let actual = 0;
-const gran = $('.gran'), cab = $('#cabecera'), hojas = $$('.hoja');
-const par = $$('[data-par]'), menu = $$('#cabecera nav a'), anclas = menu.map(a => $(a.hash)); let y0 = 0, pedido = 0, antes = 0, cap = -1;
+/* ---------- Scroll ---------- */
+const cab = $('#cabecera'), nav = $$('.ec-nav a'), anclas = [...nav.map(a => $(a.hash)), $('#encargo')], sello = $('.sello'); let pedido = 0, antes = 0, y0 = 0, cap = -1;
 function cuadro(t) {
-  pedido = 0; const dt = Math.min(.05, (t - antes) / 1000); antes = t; const vh = innerHeight, y = scrollY;
-  const m = meta(); s = quieto.matches || Math.abs(m - s) < .0008 || Math.abs(m - s) > 1.2 ? m : s + (m - s) * (1 - Math.exp(-dt * 11)); coloca();
-  const g = gran.getBoundingClientRect(); if (g.top < vh && g.bottom > 0) gran.style.setProperty('--e', quieto.matches ? 1 : (1 - (1 - entre((vh * .75 - g.top) / (vh * 1.35))) ** 3).toFixed(4));
-  const c = man.getBoundingClientRect(), q = quieto.matches ? 1 : entre((vh * .82 - c.top) / (c.height + vh * .22)); pal.forEach((w, i) => w.classList.toggle('si', q * pal.length > i));
-  // Parallax: titulares y piezas se mueven a distinta velocidad que la página
-  if (!quieto.matches) for (const el of par) { const b = el.parentElement.getBoundingClientRect(); if (b.top < vh && b.bottom > 0) el.style.setProperty('--p', (entre((b.top + Math.min(b.height, vh) / 2 - vh / 2) / vh, -1, 1) * el.dataset.par).toFixed(1)); }
-  // El fondo toma el tono del dulce que ocupa el centro de la pantalla
-  const centro = hojas.find(x => { const b = x.getBoundingClientRect(); return b.top <= vh * .5 && b.bottom > vh * .5; });
-  const id = centro === esc ? $('.pieza', escenas[Math.round(s)]).dataset.pieza : centro?.matches('.celebrar') ? $('.pieza', tartas[actual]).dataset.pieza : 'neutro';
-  toneta = TONOS[id].map(hex); let cambia = false; const kt = quieto.matches ? 1 : 1 - Math.exp(-dt * 5);
-  tono = tono.map((c, i) => c.map((v, q) => { const d = toneta[i][q] - v; if (Math.abs(d) > .6) { cambia = true; return v + d * kt; } return toneta[i][q]; }));
-  ['--tono', '--claro'].forEach((v, i) => raiz.setProperty(v, `rgb(${tono[i].map(Math.round)})`));
-  // La cabecera se aclara sobre el rojo y se aparta al bajar, salvo en las escenas fijas
-  const baja = hojas.findLast(x => x.getBoundingClientRect().top < 36), fija = baja === esc || baja === gran && g.bottom > vh || baja?.matches('.celebrar');
-  cab.classList.toggle('sobre-rojo', baja === gran || !!baja?.matches('.encargo,footer'));
-  $('.sello').style.setProperty('--giro', (y * .12).toFixed(1));
-  const nuevo = anclas.findLastIndex(a => a.getBoundingClientRect().top < vh * .4); if (nuevo !== cap) { cap = nuevo; menu.forEach((a, i) => i === cap ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-  if (Math.abs(y - y0) > 5) { cab.classList.toggle('fuera', y > y0 && y > vh * .4 && !fija); y0 = y; }
-  if (s !== m || cambia) pide();
+  pedido = 0; const dt = Math.min(.05, (t - antes) / 1000), vh = innerHeight, y = scrollY; antes = t; let sigue = false;
+  if (fijo.matches) for (const S of series) { const r = S.el.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) sigue = coloca(S, r.top, r.height, vh, dt) || sigue; }
+  // El sello rueda con la página y termina recto justo al llegar al final
+  sello.style.rotate = quieto.matches ? '' : `${(Math.max(0, document.documentElement.scrollHeight - vh - y) * .12).toFixed(2)}deg`;
+  const k = anclas.findLastIndex(a => a.getBoundingClientRect().top < vh * .4); if (k !== cap) { cap = k; nav.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+  if (Math.abs(y - y0) > 5) { cab.classList.toggle('fuera', !fijo.matches && y > y0 && y > vh * .4); y0 = y; }
+  if (sigue) pide();
 }
 const pide = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
-addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); pide();
+addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); fijo.addEventListener('change', pide); pide();
 
-// Tartas de celebración: cambian a la vez el dulce, el nombre y la frase
-function pon_tarta(i, dir = i > actual ? 1 : -1) { i = (i + tartas.length) % tartas.length; if (i === actual) return; actual = i; radios[i].checked = true; linea($('.celebrar .pestanas'), radios[i].parentElement); pide();
-  tartas.forEach((t, k) => { t.hidden = k !== i; }); velas.style.setProperty('--dir', dir); }
-$('.celebrar .pestanas').onchange = e => pon_tarta(+e.target.value);
-{ let x0 = null; velas.style.touchAction = 'pan-y'; velas.ondragstart = e => e.preventDefault(); velas.onpointerdown = e => { x0 = e.target.closest('a,label') ? null : e.clientX; }; velas.onpointerup = e => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 45) pon_tarta(actual + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); x0 = null; }; velas.onpointercancel = () => x0 = null; }
+prepareMenu($('#menu'), $('.ec-menu-open'));
 
-const lineas = () => { linea($('.pestanas', esc), botones[Math.max(0, activa)]); linea($('.celebrar .pestanas'), radios[actual].parentElement); };
-addEventListener('resize', lineas); document.fonts.ready.then(lineas); lineas();
-
-// Menú en móvil
-const menuM = $('#menu'); $('.abre-menu').onclick = () => menuM.showModal(); $('.cierra-menu').onclick = () => menuM.close(); menuM.onclick = e => { if (e.target.closest('a')) menuM.close(); };
-
-const regalo = () => { pide(); const i = LISTA.indexOf(sel.value); $$('.regalo .pieza').forEach((g, k) => g.hidden = k !== i); };
-document.addEventListener('click', e => { const a = e.target.closest('[data-pedir],#hero a'); if (a) { sel.value = a.dataset.pedir || LISTA[0]; regalo(); pon(); } });
-sel.addEventListener('change', regalo);
-const texto = () => { const d = f.fecha.value && new Date(f.fecha.value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-  return `Hola, Esther. Me gustaría encargar: ${sel.value}${d ? `, para el ${d}` : ''}. Seremos ${f.personas.value || '…'}${f.nombre.value ? ` y me llamo ${f.nombre.value.trim()}` : ''}.`; };
-const pon = () => $('#correo').href = `mailto:${window.SITE.email}?subject=${encodeURIComponent('Encargo: ' + sel.value)}&body=${encodeURIComponent(texto())}`;
-f.noValidate = true; f.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('#error').textContent = ''; pon(); }); pon();
-f.onsubmit = e => { e.preventDefault(); const mal = [[f.fecha, 'la fecha'], [f.personas, 'cuántos seréis'], [f.nombre, 'tu nombre']].filter(([c]) => !c.checkValidity() || !c.value.trim());
-  mal.forEach(([c]) => c.setAttribute('aria-invalid', 'true')); if (mal.length) { $('#error').textContent = 'Falta ' + mal.map(m => m[1]).join(' y ').replace(/ y (?=.* y )/g, ', ') + '.'; mal[0][0].focus(); return; }
-  const a = document.createElement('a'); a.href = `https://wa.me/${window.SITE.whatsapp}?text=${encodeURIComponent(texto())}`; a.target = '_blank'; a.rel = 'noopener'; a.click(); };
+/* ---------- Encargo ---------- */
+const f = $('#nota'), sel = f.producto, E = { relleno: 'nata', tamano: 'mediano' };
+sel.innerHTML = `<option value="roscon">${ROSCON.nombre}</option>` + MOMENTOS.map(m => `<optgroup label="${m.titulo}">${DULCES.filter(d => d.momento === m.id).map(d => `<option value="${d.id}">${d.nombre}</option>`).join('')}</optgroup>`).join('');
+const opcion = (n, v, t, s = '') => `<label class="ec-choice"><input type="radio" name="${n}" value="${v}" ${E[n] === v ? 'checked' : ''}>${t}<small data-de="${v}">${s}</small></label>`;
+$('#opciones').innerHTML = `<fieldset class="ec-fieldset"><legend>Relleno</legend><div class="ec-choices">${ROSCON.rellenos.map(([v, t]) => opcion('relleno', v, t)).join('')}</div></fieldset><fieldset class="ec-fieldset"><legend>Tamaño</legend><div class="ec-choices">${ROSCON.tamanos.map(([v, t]) => opcion('tamano', v, t)).join('')}</div></fieldset>`;
+$$('#opciones small[data-de]').forEach(s => { if (!ROSCON.peso[s.dataset.de]) s.remove(); });
+const todo = [ROSCON, ...DULCES]; $('#foto').innerHTML = todo.map(d => `<figure class="pieza" data-accent="${d.acento}" data-id="${d.id}" hidden>${figura(d.figura).replaceAll('f-mantel', 'f-mantel-2')}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="" loading="lazy" style="width:${d.ancho}%"></figure>`).join('') + '<p class="ec-price ec-price--lg" id="total"></p>';
+let visto = '';
+function pinta() {
+  const d = todo.find(x => x.id === sel.value), R = d === ROSCON; $('#opciones').hidden = !R; E.relleno = f.relleno.value; E.tamano = f.tamano.value;
+  const con = E.relleno !== 'solo', p = R ? ROSCON.precio[E.relleno]?.[E.tamano] : d.precio;
+  ROSCON.tamanos.forEach(([v]) => $(`[data-de=${v}]`).textContent = ROSCON.peso[v][+con]);
+  E.que = R ? `${ROSCON.nombre} ${ROSCON.rellenos.find(r => r[0] === E.relleno)[2]}, ${E.tamano}` : d.nombre;
+  E.dia = f.fecha.value ? new Date(f.fecha.value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+  $('#resumen').textContent = `${E.que}${E.dia ? `, para el ${E.dia}` : ''}.${p ? '' : ' El precio de este relleno te lo confirma Esther.'}`;
+  $$('#foto figure').forEach(g => g.hidden = g.dataset.id !== d.id);
+  const c = $('#total'); c.hidden = !p; if (p && visto !== p) { visto = p; c.innerHTML = `<span class="ec-hidden">Precio: </span>${p}&nbsp;€`; c.classList.remove('ec-price--swing'); void c.offsetWidth; c.classList.add('ec-price--swing'); }
+  E.texto = `Hola, Esther. Me gustaría encargar: ${E.que}${E.dia ? `, para el ${E.dia}` : ''}.${f.detalle.value.trim() ? ` ${f.detalle.value.trim().replace(/([^.!?])$/, '$1.')}` : ''}${f.nombre.value.trim() ? ` Soy ${f.nombre.value.trim()}.` : ''}`;
+  $('#correo').href = `mailto:${window.SITE.email}?subject=${encodeURIComponent('Encargo: ' + E.que)}&body=${encodeURIComponent(E.texto)}`;
+}
+{ const h = new Date(), iso = new Date(h - h.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); f.fecha.min = iso; }
+clearErrors(f); f.addEventListener('input', pinta); f.addEventListener('change', pinta); pinta();
+document.addEventListener('click', e => { const a = e.target.closest('[data-pedir],#hero a'); if (!a) return; sel.value = a.dataset.pedir; if (!sel.value) sel.value = 'roscon';
+  if (sel.value === 'roscon') { const r = a.dataset.relleno || ROSCON.rellenos[+($('#hero [name=relleno]:checked')?.value || 0)][0]; f.relleno.value = r; if (a.dataset.tamano) f.tamano.value = a.dataset.tamano; } pinta(); });
+f.onsubmit = e => { e.preventDefault(); const b = $('button[type=submit]', f); if (isBusy(b)) return;
+  f.fecha.dataset.message = f.fecha.validity.rangeUnderflow ? 'Ese día ya ha pasado. Elige otro.' : 'Elige un día para poder prepararlo.'; if (!checkForm(f)) return;
+  setBusy(b, true); setTimeout(() => setBusy(b, false), 1200);
+  const a = document.createElement('a'); a.href = wa(E.texto); a.target = '_blank'; a.rel = 'noopener'; a.click(); };

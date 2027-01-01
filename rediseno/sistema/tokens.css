@@ -1,0 +1,335 @@
+/* Generado por tokens.py desde tokens.json. No editar a mano. */
+
+:root {
+  --berry-50: #fdeeeb;
+  --berry-100: #fbe0da;
+  --berry-200: #f8cec8;
+  --berry-300: #e98d88;
+  --berry-400: #cf4b50;
+  --berry-500: #b5202e;
+  --berry-600: #981826;
+  --berry-700: #7a111d;
+  --berry-800: #580e18;
+  --berry-900: #3a0f16;
+  --milk-0: #ffffff;
+  --milk-50: #faf7f7;
+  --milk-100: #f1edec;
+  --milk-200: #e3dbda;
+  --milk-300: #c9aeae;
+  --milk-500: #8c6568;
+  --milk-600: #72464b;
+  --butter-100: #fff0cc;
+  --butter-300: #ffd98a;
+  --butter-600: #8a5a00;
+  --ember-100: #ffe6d6;
+  --ember-600: #a23a00;
+  --pistachio-100: #e3f0dc;
+  --pistachio-600: #2f6b3a;
+  --cream-50: #fff8f4;
+  --filling-cream: #fff1e0;
+  --filling-custard: #f3d283;
+  --filling-truffle: #5a3120;
+  --filling-none: #c98a45;
+  --berry-550: #a61c29;
+  --rose-ink: #5e3238;
+  --tag-50: #fff3d2;
+  --cream-accent: #fff1ec;
+  --rose-200: #f6c3c4;
+  --accent-fondo: #fbe0da;
+  --accent-figura: #e7c1b9;
+  --accent-figura-clara: #fef0ed;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #76382c;
+  --type-display-xl: 400 19rem/0.84 Caprasimo, 'Cooper Black', serif;
+  --type-display-lg: 400 5.5rem/1.02 Caprasimo, 'Cooper Black', serif;
+  --type-heading-lg: 400 3.5rem/1.06 Caprasimo, 'Cooper Black', serif;
+  --type-heading-md: 400 2rem/1.12 Caprasimo, 'Cooper Black', serif;
+  --type-heading-sm: 400 1.375rem/1.2 Caprasimo, 'Cooper Black', serif;
+  --type-body-lg: 300 1.5rem/1.45 'Kiwi Maru', Georgia, serif;
+  --type-body-md: 400 1.0625rem/1.6 'Kiwi Maru', Georgia, serif;
+  --type-body-strong: 500 1.0625rem/1.6 'Kiwi Maru', Georgia, serif;
+  --type-caption-regular: 400 0.9375rem/1.45 'Kiwi Maru', Georgia, serif;
+  --type-button-md: 500 1.125rem/1.3 'Kiwi Maru', Georgia, serif;
+  --type-link-md: 500 1.0625rem/1.5 'Kiwi Maru', Georgia, serif;
+  --type-price-md: 400 1.75rem/1 Caprasimo, 'Cooper Black', serif;
+  --type-note-md: 300 1.375rem/1.7 'Playwrite ES', cursive;
+  --size-control-md: 56px;
+  --size-control-sm: 44px;
+  --size-control-textarea: 128px;
+  --border-radius-link: 4px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 20px;
+  --border-radius-lg: 28px;
+  --border-radius-full: 999px;
+  --border-width-default: 1.5px;
+  --border-width-strong: 2.5px;
+  --border-width-focus: 3px;
+  --border-offset-focus: 3px;
+  --motion-duration-press: 110ms;
+  --motion-duration-fast: 200ms;
+  --motion-duration-moderate: 450ms;
+  --motion-duration-slow: 700ms;
+  --motion-easing-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --type-display-xl: 400 7.5rem/0.84 Caprasimo, 'Cooper Black', serif;
+    --type-display-lg: 400 3rem/1.02 Caprasimo, 'Cooper Black', serif;
+    --type-heading-lg: 400 2.375rem/1.06 Caprasimo, 'Cooper Black', serif;
+    --type-heading-md: 400 1.75rem/1.12 Caprasimo, 'Cooper Black', serif;
+    --type-heading-sm: 400 1.25rem/1.2 Caprasimo, 'Cooper Black', serif;
+    --type-body-lg: 300 1.3125rem/1.45 'Kiwi Maru', Georgia, serif;
+    --type-button-md: 500 1.0625rem/1.3 'Kiwi Maru', Georgia, serif;
+    --type-price-md: 400 1.625rem/1 Caprasimo, 'Cooper Black', serif;
+    --type-note-md: 300 1.25rem/1.7 'Playwrite ES', cursive;
+  }
+}
+
+/* Franja fresa: data-theme="on-brand" en la sección */
+[data-theme="on-brand"] {
+  --background-surface-default: var(--berry-500);
+  --background-surface-strong-default: var(--milk-0);
+  --background-surface-subtle-default: var(--berry-600);
+  --background-brand-default: var(--berry-500);
+  --background-accent-default: var(--butter-300);
+  --background-action-strong-default: var(--milk-0);
+  --background-action-strong-hover: var(--berry-50);
+  --background-action-strong-pressed: var(--berry-100);
+  --background-action-strong-disabled: var(--berry-600);
+  --background-action-subtle-hover: var(--berry-600);
+  --background-action-subtle-pressed: var(--berry-700);
+  --background-success-subtle-default: var(--pistachio-100);
+  --background-danger-subtle-default: var(--ember-100);
+  --background-info-subtle-default: var(--butter-100);
+  --text-on-surface-default: var(--cream-50);
+  --text-on-surface-subtle-default: var(--berry-100);
+  --text-on-surface-disabled: var(--berry-200);
+  --text-on-status-default: var(--berry-900);
+  --text-on-action-default: var(--berry-900);
+  --text-action-strong-default: var(--cream-50);
+  --text-brand-default: var(--cream-50);
+  --text-link-default: var(--milk-0);
+  --text-link-hover: var(--berry-100);
+  --text-danger-default: var(--cream-50);
+  --icon-on-surface-default: var(--cream-50);
+  --icon-success-default: var(--pistachio-600);
+  --icon-danger-default: var(--ember-600);
+  --icon-info-default: var(--butter-600);
+  --border-surface-default: var(--berry-400);
+  --border-surface-strong-default: var(--berry-200);
+  --border-action-strong-default: var(--cream-50);
+  --border-action-strong-focus: var(--milk-0);
+  --border-danger-default: var(--berry-200);
+  --background-filling-none: var(--filling-none);
+  --background-filling-cream: var(--filling-cream);
+  --background-filling-custard: var(--filling-custard);
+  --background-filling-truffle: var(--filling-truffle);
+  --background-stage-default: var(--milk-0);
+  --background-stage-glow: var(--milk-100);
+  --background-selected-default: var(--milk-0);
+  --text-on-selected-default: var(--berry-900);
+  --background-action-soft-default: var(--berry-700);
+  --background-action-soft-hover: var(--berry-800);
+  --background-action-soft-pressed: var(--berry-900);
+  --text-on-action-soft-default: var(--milk-0);
+  --background-mark-default: var(--milk-0);
+  --icon-mark-default: var(--berry-500);
+  --background-price-default: var(--tag-50);
+  --text-price-default: var(--berry-500);
+  --background-selected-subtle-default: var(--rose-200);
+  --border-surface-disabled: var(--milk-300);
+  --cloud-strong-low: rgb(181 32 46 / .5);
+  --cloud-strong-high: #fff;
+  --cloud-soft-low: rgb(40 5 10 / .5);
+  --cloud-soft-high: rgb(255 255 255 / .18);
+  --accent-sombra: var(--berry-900);
+}
+
+/* Tema claro: la página y todas las cajas blancas */
+:root, .ec-card, .ec-header, .ec-menu, .ec-sidebar, .ec-choice, .ec-field__box {
+  --background-surface-default: var(--milk-0);
+  --background-surface-strong-default: var(--milk-0);
+  --background-surface-subtle-default: var(--milk-100);
+  --background-brand-default: var(--berry-500);
+  --background-accent-default: var(--butter-300);
+  --background-action-strong-default: var(--berry-500);
+  --background-action-strong-hover: var(--berry-550);
+  --background-action-strong-pressed: var(--berry-700);
+  --background-action-strong-disabled: var(--milk-200);
+  --background-action-subtle-hover: var(--berry-100);
+  --background-action-subtle-pressed: var(--berry-200);
+  --background-success-subtle-default: var(--pistachio-100);
+  --background-danger-subtle-default: var(--ember-100);
+  --background-info-subtle-default: var(--butter-100);
+  --text-on-surface-default: var(--berry-900);
+  --text-on-surface-subtle-default: var(--milk-600);
+  --text-on-surface-disabled: var(--milk-500);
+  --text-on-status-default: var(--berry-900);
+  --text-on-action-default: var(--milk-0);
+  --text-action-strong-default: var(--berry-900);
+  --text-brand-default: var(--berry-500);
+  --text-link-default: var(--berry-500);
+  --text-link-hover: var(--berry-900);
+  --text-danger-default: var(--ember-600);
+  --icon-on-surface-default: var(--berry-900);
+  --icon-success-default: var(--pistachio-600);
+  --icon-danger-default: var(--ember-600);
+  --icon-info-default: var(--butter-600);
+  --border-surface-default: var(--milk-200);
+  --border-surface-strong-default: var(--milk-500);
+  --border-action-strong-default: var(--berry-900);
+  --border-action-strong-focus: var(--berry-900);
+  --border-danger-default: var(--ember-600);
+  --background-filling-none: var(--filling-none);
+  --background-filling-cream: var(--filling-cream);
+  --background-filling-custard: var(--filling-custard);
+  --background-filling-truffle: var(--filling-truffle);
+  --background-stage-default: var(--milk-0);
+  --background-stage-glow: var(--milk-100);
+  --background-selected-default: var(--berry-900);
+  --text-on-selected-default: var(--milk-0);
+  --background-action-soft-default: var(--milk-0);
+  --background-action-soft-hover: var(--berry-50);
+  --background-action-soft-pressed: var(--berry-100);
+  --text-on-action-soft-default: var(--berry-900);
+  --background-mark-default: var(--berry-500);
+  --icon-mark-default: var(--milk-0);
+  --background-price-default: var(--tag-50);
+  --text-price-default: var(--berry-500);
+  --background-selected-subtle-default: var(--rose-200);
+  --border-surface-disabled: var(--milk-300);
+  --cloud-strong-low: rgb(88 10 22 / .5);
+  --cloud-strong-high: rgb(255 255 255 / .42);
+  --cloud-soft-low: initial;
+  --cloud-soft-high: #fff;
+}
+
+/* Un color por dulce: data-accent en la sección */
+[data-accent="nata"] {
+  --accent-fondo: #fbe0da;
+  --accent-figura: #e7c1b9;
+  --accent-figura-clara: #fef0ed;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #76382c;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="fresa"] {
+  --accent-fondo: #f6c3c4;
+  --accent-figura: #e7a1a3;
+  --accent-figura-clara: #f9dfdf;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #76363b;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="crema"] {
+  --accent-fondo: #f9dc9c;
+  --accent-figura: #e8be5b;
+  --accent-figura-clara: #fef2d9;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #624900;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="lima"] {
+  --accent-fondo: #cfe0b4;
+  --accent-figura: #b0c888;
+  --accent-figura-clara: #e8f1db;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #425517;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="mora"] {
+  --accent-fondo: #dcc6de;
+  --accent-figura: #c6a7ca;
+  --accent-figura-clara: #eadeeb;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #643b69;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="avellana"] {
+  --accent-fondo: #e2c69f;
+  --accent-figura: #d0a870;
+  --accent-figura-clara: #ebdcc9;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #694500;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="naranja"] {
+  --accent-fondo: #fdc89b;
+  --accent-figura: #f1a661;
+  --accent-figura-clara: #fee3cc;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #6f400c;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="menta"] {
+  --accent-fondo: #bae7d2;
+  --accent-figura: #8ed0b3;
+  --accent-figura-clara: #dff5eb;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-sombra: #065b41;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --border-action-strong-focus: #3a0f16;
+}
+[data-accent="cacao"] {
+  --accent-fondo: #4a2418;
+  --accent-figura: #743b29;
+  --accent-figura-clara: #955542;
+  --accent-tinta: #fff1ec;
+  --accent-tinta-suave: #f8cec8;
+  --accent-sombra: #230802;
+  --text-on-surface-default: #fff1ec;
+  --text-on-surface-subtle-default: #f8cec8;
+  --text-link-default: #fff1ec;
+  --text-link-hover: #ffffff;
+  --text-danger-default: #fff1ec;
+  --border-action-strong-focus: #fff1ec;
+}

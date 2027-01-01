@@ -345,11 +345,12 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
   const corteU = (CORTE[0] + CORTE[1]) / 2, cerca = (a, b) => b + Math.round((a - b) / TAU) * TAU;
   // Dos encuadres: la presentación y, al bajar, la pieza vista desde arriba que se sale por un lado
   let antesBaja = 0, paseo = 0;
-  const vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 }, a: { alto: 74, zoom: 1.34, x: -0.34, y: 0 } } : { de: { x: 0.06, y: 0, zoom: 0.02 }, a: { alto: 74, zoom: 1.02, x: -0.16, y: 2.9 } };
+  const vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 }, a: { alto: 74, zoom: 1.34, x: -0.34, y: 0 } } : { de: { x: 0.02, y: 0.19, zoom: -0.06 }, a: { alto: 74, zoom: 1.02, x: -0.16, y: 2.9 } };
   function avanza(dt) {
     let vivo = false; reloj += dt;
     const cambia = mom.relleno !== actual, hay = !!actual;
-    if (intro >= 0) { intro += dt; traza = paso(0.1, 1.75, intro); luz = mix(0.05, 1, paso(1.1, 2.9, intro)); lluvia(clamp((intro - 2.05) / 1.25)); if (intro > 3.5) { intro = -1; lluvia(1); luz = 1; traza = 1; } vivo = true; }
+    if (intro >= 0) { intro += baja > 0.02 ? dt * 5 : dt;   // si ya se baja, el montaje termina deprisa
+      traza = paso(0.1, 1.75, intro); luz = mix(0.05, 1, paso(1.1, 2.9, intro)); lluvia(clamp((intro - 2.05) / 1.25)); if (intro > 3.5) { intro = -1; lluvia(1); luz = 1; traza = 1; } vivo = true; }
     else if (cambia) { if (quieto || !hay || traza <= 0) { pon(mom.relleno); traza = quieto ? 1 : 0; } else if (M.alza.x > 0.3) traza = max(0, traza - dt * 3.4); vivo = true; }
     else if (traza < 1) { traza = min(1, traza + dt * 1.25); vivo = true; }
     const abierta = intro >= 0 && intro < 1.55 ? 5 : cambia || traza < 0.93 && hay ? 0.72 : 0;
