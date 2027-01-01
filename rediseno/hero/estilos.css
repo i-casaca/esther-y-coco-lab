@@ -17,8 +17,6 @@
 #hero .escena::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: calc(var(--q) * .34); pointer-events: none; }
 
 /* El esquema de cada relleno (fondo, masa de la letra, selector) sale de data-accent. «Solo» va sobre lima para que la corteza destaque, con letra de masa dorada */
-#hero[data-accent="nata"] { --nube-borde: .38; } #hero[data-accent="crema"] { --nube-borde: .95; }
-#hero[data-accent="lima"] { --accent-masa: #e18931; --accent-masa-luz: #feebd9; --accent-masa-borde: #743700; --accent-masa-texto: #3a0f16; }
 
 /* El relleno en letra de nube, con la sombra por dentro en el tono de la escena */
 #hero .palabra { --u: min(.088vw, .138svh, 90vw / var(--n, 700)); position: absolute; left: calc(var(--margin) - 8 * var(--u)); top: 45.5%; margin: 0; width: calc(var(--n) * var(--u)); translate: calc(var(--p) * -14vw) calc(var(--p) * -30svh); opacity: calc(1 - var(--p) * 1.6); }
@@ -34,11 +32,11 @@
 #hero { height: 325vh; height: 325svh; }
 #hero .parada { position: absolute; top: 100vh; top: 100svh; }
 #hero :is(.info, .tamanos) { position: absolute; color: var(--accent-tinta); pointer-events: none; }
-#hero .info { left: var(--margin); top: 52%; width: min(23rem, 29vw); display: grid; justify-items: start; gap: 12px; }
+#hero .info { left: var(--margin); top: 52%; width: min(23rem, 31vw); display: grid; justify-items: start; gap: 12px; }
 #hero .info { opacity: calc(1 - var(--p) * 6); } #hero :is(.info, .ec-tabs) { transition: opacity .9s var(--sale), translate .9s var(--sale); }
 #hero.cargando :is(.info, .ec-tabs) { opacity: 0; translate: 0 20px; }
 #hero h1 { font-size: clamp(27px, 2.8vw, 44px); } #hero h1 span { display: block; } #hero #detalle { color: var(--accent-tinta-suave); }
-#hero #precio { margin: 8px 0 0 -4px; }
+#hero #precio { margin: 18px 0 0 -4px; }
 #hero .info i { display: block; font-style: normal; animation: sube .7s var(--sale) backwards; }
 @keyframes sube { from { translate: 0 14px; opacity: 0; } }
 /* Selector ligero: solo palabras, y una nube pequeña en la elegida */
@@ -73,7 +71,8 @@
   #hero .tamanos { left: 24px; right: 24px; top: auto; bottom: 84px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; translate: 0 calc((1 - var(--p)) * 30px); }
   #hero #con { margin: 0; } #hero dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; } #hero dd + dd { margin-top: 10px; } #hero dl .ec-price { --h: 48px; }
 }
-@media (max-height: 660px) and (min-aspect-ratio: 1/1) { #hero #detalle { display: none; } }
+@media (max-height: 780px) and (min-aspect-ratio: 1/1) { #hero .info { top: 50%; } }
+@media (max-height: 720px) and (min-aspect-ratio: 1/1) { #hero #detalle { display: none; } }
 @media (max-height: 620px) and (max-aspect-ratio: 1/1) { #hero #detalle { display: none; } }
 @media (prefers-reduced-motion: reduce) { #hero, #hero *, #hero *::before { transition-duration: .01s !important; transition-delay: 0s !important; animation-duration: .01s !important; animation-delay: 0s !important; } #hero .carga svg { animation-duration: 3s !important; } }
 

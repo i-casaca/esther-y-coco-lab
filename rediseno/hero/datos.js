@@ -7,7 +7,7 @@ export const MOMENTOS = [
   { id: 'nata', nombre: 'Nata', titulo: 'de nata', precio: '35 €', acento: 'nata', texto: 'Brioche abierto y relleno de nata montada, puesta a manga. Encima, almendra laminada, azúcar y fruta escarchada.', relleno: 'nata', alto: 26, zoom: 0.79, giro: null, abrir: 0, porcion: 0, x: 0, y: -0.06 },
   { id: 'pastelera', nombre: 'Crema', titulo: 'de crema pastelera', acento: 'crema', texto: 'Crema pastelera con vainilla, espesa y en cantidad, para que llegue hasta el último trozo.', relleno: 'pastelera', alto: 25, zoom: 0.72, giro: 0.5, abrir: 0, porcion: 0.72, x: 0, y: -0.04 },
   { id: 'trufa', nombre: 'Trufa', titulo: 'de trufa', acento: 'cacao', texto: 'Nata y chocolate montados juntos hasta que queda una trufa suave, en vueltas gruesas de manga.', relleno: 'trufa', alto: 17, zoom: 0.77, giro: null, abrir: 0.5, porcion: 0, x: 0, y: -0.06 },
-  { id: 'solo', nombre: 'Solo', titulo: 'sin relleno', precio: '25 €', acento: 'lima', texto: 'Sin nada dentro: solo la masa de brioche, con su almendra, su azúcar y su fruta escarchada.', relleno: null, alto: 34, zoom: 0.77, giro: null, abrir: 0, porcion: 0, x: 0, y: -0.06 },
+  { id: 'solo', nombre: 'Solo', titulo: 'sin relleno', precio: '25 €', acento: 'solo', texto: 'Sin nada dentro: solo la masa de brioche, con su almendra, su azúcar y su fruta escarchada.', relleno: null, alto: 34, zoom: 0.77, giro: null, abrir: 0, porcion: 0, x: 0, y: -0.06 },
 ];
 // Color de cada crema y su sombra en los surcos
 export const CREMAS = {

@@ -278,6 +278,36 @@
   --text-brand-default: #b5202e;
   --border-action-strong-focus: #3a0f16;
 }
+[data-accent="solo"] {
+  --accent-fondo: #cfe0b4;
+  --accent-figura: #b0c888;
+  --accent-figura-clara: #e8f1db;
+  --accent-tinta: #3a0f16;
+  --accent-tinta-suave: #5e3238;
+  --accent-marca: #b5202e;
+  --accent-sombra: #425517;
+  --accent-viva: #dd7a26;
+  --accent-masa: #e18931;
+  --accent-masa-luz: #feebd9;
+  --accent-masa-borde: #743700;
+  --accent-masa-texto: #3a0f16;
+  --accent-accion: #4b6512;
+  --accent-accion-pasar: #425b01;
+  --accent-accion-pulsar: #2f4200;
+  --accent-accion-texto: #ffffff;
+  --accent-papel: #4b6512;
+  --accent-papel-pasar: #425b01;
+  --accent-papel-pulsar: #2f4200;
+  --accent-papel-texto: #ffffff;
+  --accent-canto: 0.7;
+  --text-on-surface-default: #3a0f16;
+  --text-on-surface-subtle-default: #5e3238;
+  --text-link-default: #7a111d;
+  --text-link-hover: #3a0f16;
+  --text-danger-default: #7a111d;
+  --text-brand-default: #b5202e;
+  --border-action-strong-focus: #3a0f16;
+}
 [data-accent="mora"] {
   --accent-fondo: #dcc6de;
   --accent-figura: #c6a7ca;

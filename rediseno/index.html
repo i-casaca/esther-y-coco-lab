@@ -16,7 +16,7 @@
 </head>
 <body class="ec">
 <a class="salta ec-button ec-button--sm" href="#contenido">Saltar al contenido</a>
-<header class="ec-header ec-header--light portada" id="cabecera" data-accent="nata">
+<header class="ec-header ec-header--light" id="cabecera" data-accent="nata">
   <a class="ec-brand" href="#inicio"><img src="img/coco-marca.svg" width="34" height="34" alt="">Esther &amp; Coco</a>
   <nav aria-label="Principal"><ul class="ec-nav"><li><a href="#inicio">Roscón</a></li><li><a href="#merienda">Merienda</a></li><li><a href="#velas">Cumpleaños</a></li><li><a href="#gran-tarta">Gran Tarta</a></li><li><a href="#esther">Esther</a></li></ul></nav>
   <div><a class="ec-button ec-button--sm" href="#encargo">Encargar</a><button class="ec-icon-button ec-menu-open" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
@@ -34,7 +34,7 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nube" x="-45%" y="-20%" width="190%" height="155%" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="13" result="b"/><feComposite in="b" in2="n" operator="arithmetic" k2="1" k3=".07" result="bn"/>
   <feFlood style="flood-color:var(--accent-masa)"/><feComposite in2="SourceAlpha" operator="in" result="base"/>
-  <feOffset in="SourceAlpha" dy="-15" dx="-5"/><feGaussianBlur stdDeviation="11" result="o1"/><feFlood style="flood-color:var(--accent-masa-borde);flood-opacity:var(--nube-borde,.7)"/><feComposite in2="o1" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="sh"/>
+  <feOffset in="SourceAlpha" dy="-15" dx="-5"/><feGaussianBlur stdDeviation="11" result="o1"/><feFlood style="flood-color:var(--accent-masa-borde);flood-opacity:var(--accent-canto,.7)"/><feComposite in2="o1" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="sh"/>
   <feOffset in="SourceAlpha" dy="11" dx="5"/><feGaussianBlur stdDeviation="8" result="o2"/><feFlood style="flood-color:var(--accent-masa-luz);flood-opacity:.85"/><feComposite in2="o2" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="li"/>
   <feSpecularLighting in="bn" surfaceScale="11" specularConstant=".95" specularExponent="26" style="lighting-color:var(--accent-masa-luz)" result="sp0"><feDistantLight azimuth="240" elevation="52"/></feSpecularLighting><feComposite in="sp0" in2="SourceAlpha" operator="in" result="sp"/>
   <feOffset in="SourceAlpha" dy="17"/><feGaussianBlur stdDeviation="13" result="d0"/><feFlood style="flood-color:var(--accent-sombra);flood-opacity:.45"/><feComposite in2="d0" operator="in" result="dr"/>

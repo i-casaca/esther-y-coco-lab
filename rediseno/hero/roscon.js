@@ -237,7 +237,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
   }
   else {
     // Suelo invisible: solo recibe la sombra. Debajo, el contacto
-    const sm = D(new THREE.ShadowMaterial({ color: '#2b0d08', opacity: 0.2 })), p = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), sm); p.rotation.x = -PI / 2; p.receiveShadow = true; escena.add(p);
+    const sm = D(new THREE.ShadowMaterial({ color: '#2b0d08', opacity: 0.2 })), p = new THREE.Mesh(new THREE.PlaneGeometry(40, 40, 20, 20), sm); p.rotation.x = -PI / 2; p.receiveShadow = true; escena.add(p);
     const t = lienzo(256, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, w * 0.1, w / 2, w / 2, w / 2); for (const [a, b] of [[0, 0.3], [0.45, 0.5], [0.58, 0.24], [0.74, 0.06], [1, 0]]) g.addColorStop(a, `rgba(43,20,16,${b})`); x.fillStyle = g; x.fillRect(0, 0, w, w); });
     const c = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 6.6), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false })); c.rotation.x = -PI / 2; c.position.y = 0.004; escena.add(c);
   }
@@ -346,7 +346,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
   // Dos encuadres: la presentación y, al bajar, la pieza vista desde arriba que se sale por un lado
   let antesBaja = 0, paseo = 0;
   // En vertical, la pieza cenital ocupa justo el hueco que dejan la cabecera (64) y los precios (290)
-  const hueco = () => altoPx - 354, vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 - clamp(1.62 - innerWidth / innerHeight, 0, 0.5) * 1.1 }, a: { alto: 74, zoom: 0.8, x: -0.21, y: -0.02 } } : { de: { x: 0, y: 0.19, zoom: -0.1 }, a: { alto: 74, zoom: 0.7 * min(1, hueco() / ancho / 0.95), x: 0, y: 10 * (0.5 - (64 + hueco() / 2) / altoPx) } };
+  const hueco = () => altoPx - 354, vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 - clamp(1.62 - innerWidth / innerHeight, 0, 0.5) * 1.1 }, a: { alto: 74, zoom: 0.8, x: -0.21, y: -0.02 } } : { de: { x: 0, y: 0.19 - clamp(innerWidth / innerHeight - 0.76, 0, 0.24) * 5, zoom: -0.1 - clamp(innerWidth / innerHeight - 0.76, 0, 0.24) * 0.7 }, a: { alto: 74, zoom: 0.7 * min(1, hueco() / ancho / 0.95), x: 0, y: 10 * (0.5 - (64 + hueco() / 2) / altoPx) } };
   function avanza(dt) {
     let vivo = false; reloj += dt;
     const cambia = mom.relleno !== actual, hay = !!actual;
@@ -399,7 +399,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
     const asp = ancho / altoPx, e = clamp(M.alto.x + M.el.x, 8, 84) * PI / 180, d = 11.1 / M.zoom.x * max(1, 0.76 / asp), az = M.az.x, y = 0.5 + min(M.alza.x, 1) * 0.36;
     camara.position.set(sin(az) * cos(e) * d, y + sin(e) * d, cos(az) * cos(e) * d); camara.lookAt(0, y, 0);
     if (escena.fog) { escena.fog.near = d + 2.5; escena.fog.far = d + 17; }
-    camara.setViewOffset(ancho, altoPx, -M.x.x * ancho, M.y.x * altoPx * (asp < 1 ? 0.1 : 1), ancho, altoPx);
+    camara.setViewOffset(ancho, altoPx, -M.x.x * ancho, M.y.x * altoPx * (asp <= 1 ? 0.1 : 1), ancho, altoPx);
     retrata(d);
   }
   const tope = () => min(devicePixelRatio || 1, 2);
