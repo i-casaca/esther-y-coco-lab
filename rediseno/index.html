@@ -16,7 +16,7 @@
 </head>
 <body class="ec">
 <a class="salta ec-button ec-button--sm" href="#contenido">Saltar al contenido</a>
-<header class="ec-header" id="cabecera">
+<header class="ec-header ec-header--light" id="cabecera" data-accent="nata">
   <a class="ec-brand" href="#inicio"><img src="img/coco-marca.svg" width="34" height="34" alt="">Esther &amp; Coco</a>
   <nav aria-label="Principal"><ul class="ec-nav"><li><a href="#inicio">Roscón</a></li><li><a href="#merienda">Merienda</a></li><li><a href="#velas">Cumpleaños</a></li><li><a href="#gran-tarta">Gran Tarta</a></li><li><a href="#esther">Esther</a></li></ul></nav>
   <div><a class="ec-button ec-button--sm" href="#encargo">Encargar</a><button class="ec-icon-button ec-menu-open" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
@@ -31,10 +31,14 @@
 <main id="contenido">
   <i class="ancla" id="inicio"></i>
   <section id="hero" class="cargando" data-accent="nata" aria-labelledby="titulo">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nube" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
-    <!-- Volumen de nube: la sombra va por dentro, abajo a la derecha, y la luz queda arriba -->
-    <feFlood flood-color="#e79c97" flood-opacity=".7" result="t"/><feComposite in="t" in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="10"/><feOffset dx="-7" dy="-9"/><feComposite in2="SourceAlpha" operator="in" result="s"/>
-    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nube" x="-45%" y="-20%" width="190%" height="155%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="13" result="b"/><feComposite in="b" in2="n" operator="arithmetic" k2="1" k3=".07" result="bn"/>
+  <feFlood style="flood-color:var(--accent-masa)"/><feComposite in2="SourceAlpha" operator="in" result="base"/>
+  <feOffset in="SourceAlpha" dy="-15" dx="-5"/><feGaussianBlur stdDeviation="11" result="o1"/><feFlood style="flood-color:var(--accent-masa-borde);flood-opacity:var(--nube-borde,.7)"/><feComposite in2="o1" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="sh"/>
+  <feOffset in="SourceAlpha" dy="11" dx="5"/><feGaussianBlur stdDeviation="8" result="o2"/><feFlood style="flood-color:var(--accent-masa-luz);flood-opacity:.85"/><feComposite in2="o2" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="li"/>
+  <feSpecularLighting in="bn" surfaceScale="11" specularConstant=".95" specularExponent="26" style="lighting-color:var(--accent-masa-luz)" result="sp0"><feDistantLight azimuth="240" elevation="52"/></feSpecularLighting><feComposite in="sp0" in2="SourceAlpha" operator="in" result="sp"/>
+  <feOffset in="SourceAlpha" dy="17"/><feGaussianBlur stdDeviation="13" result="d0"/><feFlood style="flood-color:var(--accent-sombra);flood-opacity:.45"/><feComposite in2="d0" operator="in" result="dr"/>
+  <feMerge><feMergeNode in="dr"/><feMergeNode in="base"/><feMergeNode in="sh"/><feMergeNode in="li"/><feMergeNode in="sp"/></feMerge></filter></svg>
     <div class="escena">
       <p class="palabra" id="palabra" aria-hidden="true"></p>
       <canvas id="lienzo" role="img" tabindex="0" aria-label="Roscón de Reyes en 3D"></canvas>
@@ -42,26 +46,19 @@
         <svg viewBox="-50 -50 100 100" preserveAspectRatio="none" aria-hidden="true"><circle r="44"/><circle class="avance" r="44"/></svg>
         <span class="ec-hidden">Cargando el roscón</span>
       </div>
-    </div>
-    <div class="presenta">
-      <div class="ec-card caja">
-        <p class="ec-price ec-price--hang" id="precio"><small>desde</small>35&nbsp;€</p>
+      <div class="info">
         <h1 class="ec-h2" id="titulo">Roscón <span id="nombre">de nata</span></h1>
         <p class="ec-body" id="detalle" aria-live="polite"></p>
-        <fieldset class="ec-fieldset"><legend>Elige el relleno</legend><div class="ec-tabs" id="rellenos"></div></fieldset>
-        <a class="ec-button ec-button--block" href="#encargo" data-pedir="Roscón de Reyes">Encargar roscón</a>
+        <p class="ec-price" id="precio"><small>desde</small>35&nbsp;€</p>
       </div>
-    </div>
-    <div class="tamanos" id="tamanos">
-      <div class="ec-card caja">
+      <fieldset class="ec-tabs ec-tabs--light" id="rellenos"></fieldset>
+      <div class="tamanos">
         <h2 class="ec-h2">Dos tamaños</h2>
-        <table><thead><tr><th scope="col"><span class="ec-hidden">Tamaño</span></th><th scope="col">Con nata</th><th scope="col">Sin relleno</th></tr></thead>
-          <tbody><tr><th scope="row">Mediano</th><td><span class="ec-price ec-price--sm">35&nbsp;€</span><small>800&nbsp;g</small></td><td><span class="ec-price ec-price--sm">25&nbsp;€</span><small>500&nbsp;g</small></td></tr>
-          <tr><th scope="row">Grande</th><td><span class="ec-price ec-price--sm">55&nbsp;€</span><small>1,6&nbsp;kg</small></td><td><span class="ec-price ec-price--sm">40&nbsp;€</span><small>1&nbsp;kg</small></td></tr></tbody></table>
-        <a class="ec-button ec-button--block" href="#encargo" data-pedir="Roscón de Reyes">Encargar roscón</a>
+        <p class="ec-body" id="con">Con nata</p>
+        <dl id="medidas"></dl>
       </div>
     </div>
-    <div class="salida" aria-hidden="true"></div>
+    <i class="parada" id="tamanos"></i>
   </section>
 
   <!-- Las hojas de dulces salen de dulces.js -->
@@ -70,14 +67,14 @@
   <i class="ancla sube" id="esther"></i>
   <section class="hoja alma" data-accent="crema" aria-labelledby="t-alma">
     <div class="alma__retrato"><div class="dibujo d-10" data-dibujo="10-alma" aria-hidden="true"></div></div>
-    <div class="ec-card alma__texto">
-      <h2 class="ec-h1" id="t-alma">Aquí hornea Esther</h2>
+    <div class="alma__texto">
+      <h2 class="ec-display" id="t-alma">Aquí hornea Esther</h2>
       <p class="ec-lead">Una repostería de casa, en Madrid, con una sola persona en la cocina.</p>
       <p class="ec-body">Esther hace la masa desde cero, monta la nata y corta la fruta ella misma. No tiene vitrina ni stock: cada dulce empieza cuando alguien lo encarga. Coco, su bichón maltés, supervisa desde el suelo por si cae algo.</p>
       <ul class="ec-tags"><li class="ec-tag">Masa casera</li><li class="ec-tag">Nata 100&nbsp;% láctea</li><li class="ec-tag">Fruta natural</li></ul>
       <p class="ec-note">Sin prisa y a mano.</p>
     </div>
-    <ol class="ec-card pasos" aria-label="Cómo se encarga">
+    <ol class="pasos" aria-label="Cómo se encarga">
       <li><h3 class="ec-h2">Tú escribes</h3><p class="ec-body">Cuéntale qué dulce te apetece y para qué día.</p></li>
       <li><h3 class="ec-h2">Esther confirma</h3><p class="ec-body">Cerráis el detalle, el precio y el punto de recogida o entrega en Madrid.</p></li>
       <li><h3 class="ec-h2">Se elabora</h3><p class="ec-body">Se monta cerca de la fecha, para que la nata y la fruta lleguen en su punto.</p></li>

@@ -77,3 +77,10 @@ export function clearErrors(form) {
     if (e.target.getAttribute('aria-invalid') && e.target.validity.valid) setFieldError(e.target, '');
   });
 }
+
+// Cabecera light arriba del todo; la cápsula blanca aparece al bajar.
+export function prepareHeader(cabecera, limite = 24) {
+  const mira = () => cabecera.classList.toggle('ec-header--light', scrollY < limite);
+  addEventListener('scroll', mira, { passive: true });
+  mira();
+}

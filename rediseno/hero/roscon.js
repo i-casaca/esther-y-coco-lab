@@ -309,7 +309,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
     pone(gA, mAlmendra, movil ? 6 : 9, 0.85, 1.35, () => new THREE.Color().setHSL(0.085, 0.35, 0.72 + azar() * 0.26));
     mPedazo = D(entraLuz(new S({ map: mc, normalMap: mn, color: '#e9b873', roughness: 1 }), '.4', '.28', '.15')); pone(gM, mPedazo, movil ? 16 : 30, 0.02, 0.12); pone(gG, mAzucar, movil ? 24 : 46, 0.008, 0.028); }
   function flota(t, p) { for (const { m, l } of aire) { l.forEach((s, i) => { const k = paso(s.d * 0.5, s.d * 0.5 + 0.5, p), e = 0.55 + 0.45 * k;
-      pos.set(s.x * e, (s.y + baja * (1 + s.d * 2.5)) * e + 0.07 * sin(t * s.w * 2.4 + s.f), s.z * e); q.setFromEuler(EU.set(s.a + t * s.w * 0.5, s.b + t * s.w * 0.35, s.f)); MT.compose(pos, q, esc.setScalar(max(1e-4, s.k * k))); m.setMatrixAt(i, MT); }); m.instanceMatrix.needsUpdate = true; } }
+      pos.set(s.x * e, (s.y + baja * (1 + s.d * 2.5)) * e + 0.07 * sin(t * s.w * 2.4 + s.f), s.z * e); q.setFromEuler(EU.set(s.a + t * s.w * 0.5, s.b + t * s.w * 0.35, s.f)); MT.compose(pos, q, esc.setScalar(max(1e-4, s.k * k * (1 - min(1, baja * 1.5))))); m.setMatrixAt(i, MT); }); m.instanceMatrix.needsUpdate = true; } }
   await respira(); avance(0.82);
   // La cobertura cae al entrar: p = 0 (en el aire) … 1 (puesta)
   let ultimaLluvia = -1;
@@ -345,7 +345,8 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
   const corteU = (CORTE[0] + CORTE[1]) / 2, cerca = (a, b) => b + Math.round((a - b) / TAU) * TAU;
   // Dos encuadres: la presentación y, al bajar, la pieza vista desde arriba que se sale por un lado
   let antesBaja = 0, paseo = 0;
-  const vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 }, a: { alto: 74, zoom: 1.34, x: -0.34, y: 0 } } : { de: { x: 0.02, y: 0.19, zoom: -0.06 }, a: { alto: 74, zoom: 1.02, x: -0.16, y: 2.9 } };
+  // En vertical, la pieza cenital ocupa justo el hueco que dejan la cabecera (64) y los precios (290)
+  const hueco = () => altoPx - 354, vista = () => innerWidth / innerHeight > 1 ? { de: { x: 0.15, y: -0.08, zoom: 0.15 - clamp(1.62 - innerWidth / innerHeight, 0, 0.5) * 1.1 }, a: { alto: 74, zoom: 0.8, x: -0.21, y: -0.02 } } : { de: { x: 0, y: 0.19, zoom: -0.1 }, a: { alto: 74, zoom: 0.7 * min(1, hueco() / ancho / 0.95), x: 0, y: 10 * (0.5 - (64 + hueco() / 2) / altoPx) } };
   function avanza(dt) {
     let vivo = false; reloj += dt;
     const cambia = mom.relleno !== actual, hay = !!actual;
@@ -354,7 +355,7 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
     else if (cambia) { if (quieto || !hay || traza <= 0) { pon(mom.relleno); traza = quieto ? 1 : 0; } else if (M.alza.x > 0.3) traza = max(0, traza - dt * 3.4); vivo = true; }
     else if (traza < 1) { traza = min(1, traza + dt * 1.25); vivo = true; }
     const abierta = intro >= 0 && intro < 1.55 ? 5 : cambia || traza < 0.93 && hay ? 0.72 : 0;
-    M.alza.a = max(mom.abrir * (1 - baja), abierta, asoma && mom.abrir < 0.2 ? 0.16 : 0); M.hueco.a = mom.relleno || (cambia && hay) ? ALTO : 0; M.porcion.a = intro >= 0 || cambia ? 0 : mom.porcion;
+    M.alza.a = max(mom.abrir * (1 - baja), abierta, asoma && mom.abrir < 0.2 ? 0.16 : 0); M.hueco.a = mom.relleno || (cambia && hay) ? ALTO : 0; M.porcion.a = intro >= 0 || cambia ? 0 : mom.porcion * (1 - baja);
     { const v = vista(), b = paso(0.05, 0.95, baja); for (const k of ['alto', 'zoom', 'x', 'y']) { M[k].a = mix(mom[k] + (v.de[k] || 0), v.a[k], b); if (baja !== antesBaja) { M[k].x = M[k].a; M[k].v = 0; } } antesBaja = baja; } if (arrastra?.raton) M.el.a = arrastra.dy;
     for (const m of Object.values(M)) { if (quieto) { m.x = m.a; m.v = 0; continue; }
       for (let i = 0; i < 4; i++) { const h = dt / 4; m.v += ((m.a - m.x) * m.k - m.v * m.c) * h; m.x += m.v * h; } if (abs(m.a - m.x) > 1e-3 || abs(m.v) > 1e-3) vivo = true; }
@@ -401,12 +402,15 @@ export async function creaRoscon(canvas, { quieto = false, mantel = false, movil
     camara.setViewOffset(ancho, altoPx, -M.x.x * ancho, M.y.x * altoPx * (asp < 1 ? 0.1 : 1), ancho, altoPx);
     retrata(d);
   }
-  const tope = () => min(devicePixelRatio || 1, movil ? 1.75 : 2);
+  const tope = () => min(devicePixelRatio || 1, 2);
+  const nitido = () => min(devicePixelRatio || 1, movil ? 2.5 : 2);   // quieto, el dibujo se repite a toda resolución
+  let posado = false;
   function mide(k) { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; if (typeof k !== 'number') dpr = min(dpr || 9, tope()); ancho = w; altoPx = h; gl.setPixelRatio(dpr); gl.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix(); sucio = true; }
   function cuadro(t) { const bruto = t - antes, dt = clamp(bruto / 1000, 0, 0.05); antes = t; const vivo = avanza(dt);
-    if (vivo || sucio) { sucio = vivo; dibuja(); }
+    if (vivo || sucio) { if (posado) { posado = false; mide(1); } sucio = vivo; dibuja(); }
+    else if (!posado) { posado = true; const d = dpr; dpr = nitido(); mide(1); dpr = d; sucio = false; dibuja(); }
     // Si el equipo no llega a ~45 fps, baja la resolución antes que la fluidez
-    if (vivo && bruto < 400) { lento += bruto > 23 ? 1 : 0; if (++adapta > 45) { if (lento > 28 && dpr > 0.9) { dpr = max(0.9, dpr * 0.82); mide(1); } adapta = lento = 0; } } }
+    if (vivo && bruto < 400) { lento += bruto > 23 ? 1 : 0; if (++adapta > 45) { if (lento > 28 && dpr > 1.3) { dpr = max(1.3, dpr * 0.85); mide(1); } adapta = lento = 0; } } }
   const late = () => gl.setAnimationLoop(visible && !document.hidden && !fijo ? cuadro : null);
   dpr = tope(); new ResizeObserver(mide).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; late(); }).observe(canvas);

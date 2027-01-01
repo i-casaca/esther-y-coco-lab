@@ -1,9 +1,12 @@
-/* Esther & Coco · sistema v0.4. Necesita tokens.css antes. Las clases y los valores son los de Main Library.
-   Regla de la nube: nube fresa, letra blanca; nube blanca, letra de tinta. Un solo primario por bloque. */
+/* Esther & Coco · sistema v0.5. Necesita tokens.css antes. Las clases y los valores son los de Main Library.
+   La nube lleva el color del dulce (data-accent); sobre la franja fresa es blanca. Un solo primario por bloque. */
 .ec { color: var(--text-on-surface-default); font: var(--type-body-md); -webkit-font-smoothing: antialiased; }
 [data-accent] { background: var(--accent-fondo); color: var(--text-on-surface-default); }
 [data-theme="on-brand"] { background: var(--background-brand-default); color: var(--text-on-surface-default); }
 .ec-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Header y Card que dejan de ser caja blanca y recuperan el color del dulce */
+:is(.ec-card--accent, .ec-header--light) { --text-on-surface-default: var(--accent-tinta); --text-on-surface-subtle-default: var(--accent-tinta-suave); --text-link-default: var(--accent-tinta); --text-link-hover: var(--accent-tinta-suave); --border-action-strong-focus: var(--accent-tinta); --background-action-strong-default: var(--accent-accion); --background-action-strong-hover: var(--accent-accion-pasar); --background-action-strong-pressed: var(--accent-accion-pulsar); --text-on-action-default: var(--accent-accion-texto); }
 
 /* ---------- Jerarquía de texto ---------- */
 .ec-display { font: var(--type-display-lg); letter-spacing: -.015em; margin: 0; text-wrap: balance; }
@@ -55,12 +58,16 @@
 .ec-icon-button:not(:disabled, [aria-disabled=true]):active { scale: .92; transition-duration: var(--motion-duration-press); }
 
 /* ---------- PriceTag: etiqueta de tienda ---------- */
-.ec-price { --h: 56px; position: relative; display: inline-flex; align-items: center; gap: .3em; box-sizing: border-box; height: var(--h); border-style: solid; border-color: transparent; border-width: 0 calc(var(--h) * .285) 0 calc(var(--h) * .76);
-  border-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 56%22 width=%22160%22 height=%2256%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M17 1.5H150.5A8 8 0 0 1 158.5 9.5V46.5A8 8 0 0 1 150.5 54.5H17L1.5 39V17ZM21 22.5A5.5 5.5 0 1 0 21 33.5A5.5 5.5 0 1 0 21 22.5Z%22 fill=%22%23FFF3D2%22 stroke=%22%233A0F16%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M19.5 6.5H149A4.5 4.5 0 0 1 153.5 11V45A4.5 4.5 0 0 1 149 49.5H19.5L6.5 36.800V19.200Z%22 fill=%22none%22 stroke=%22%23B5202E%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2221%22 cy=%2228%22 r=%228.5%22 fill=%22none%22 stroke=%22%23B5202E%22 stroke-width=%222.600%22/%3E%3C/svg%3E") 0 16 0 44 fill / 0 calc(var(--h) * .2857) 0 calc(var(--h) * .7857) / 0 stretch;
+/* Punta y borde redondo van encima del centro, que pasa por debajo de los dos: así no quedan juntas en Safari */
+.ec-price { --h: 56px; position: relative; display: inline-flex; align-items: center; gap: .3em; box-sizing: border-box; height: var(--h); padding: 0 calc(var(--h) * .285) 0 calc(var(--h) * .76);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 56%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M17 1.5H150.5A8 8 0 0 1 158.5 9.5V46.5A8 8 0 0 1 150.5 54.5H17L1.5 39V17ZM21 22.5A5.5 5.5 0 1 0 21 33.5A5.5 5.5 0 1 0 21 22.5Z%22 fill=%22%23FFF3D2%22 stroke=%22%233A0F16%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M19.5 6.5H149A4.5 4.5 0 0 1 153.5 11V45A4.5 4.5 0 0 1 149 49.5H19.5L6.5 36.8V19.2Z%22 fill=%22none%22 stroke=%22%23B5202E%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2221%22 cy=%2228%22 r=%228.5%22 fill=%22none%22 stroke=%22%23B5202E%22 stroke-width=%222.6%22/%3E%3C/svg%3E") 0 0 / calc(var(--h) * .7857) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22144 0 16 56%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M17 1.5H150.5A8 8 0 0 1 158.5 9.5V46.5A8 8 0 0 1 150.5 54.5H17L1.5 39V17ZM21 22.5A5.5 5.5 0 1 0 21 33.5A5.5 5.5 0 1 0 21 22.5Z%22 fill=%22%23FFF3D2%22 stroke=%22%233A0F16%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M19.5 6.5H149A4.5 4.5 0 0 1 153.5 11V45A4.5 4.5 0 0 1 149 49.5H19.5L6.5 36.8V19.2Z%22 fill=%22none%22 stroke=%22%23B5202E%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 100% 0 / calc(var(--h) * .2857) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 56%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 1.5H10V54.5H0Z%22 fill=%22%23FFF3D2%22/%3E%3Cpath d=%22M0 1.5H10M0 54.5H10%22 stroke=%22%233A0F16%22 stroke-width=%222%22/%3E%3Cpath d=%22M0 6.5H10M0 49.5H10%22 stroke=%22%23B5202E%22 stroke-width=%221.2%22/%3E%3C/svg%3E") left calc(var(--h) * .643) top 0 / calc(100% - var(--h) * .875) 100% no-repeat;
   color: var(--text-price-default); font: 400 calc(var(--h) * .5)/1 Caprasimo, 'Cooper Black', serif; white-space: nowrap; rotate: -4deg; transform-origin: calc(var(--h) * -.4) 50%; filter: drop-shadow(0 6px 7px color-mix(in srgb, var(--accent-sombra) 38%, transparent)); }
 .ec-price > small { font: 400 max(13px, calc(var(--h) * .25))/1 'Kiwi Maru', Georgia, serif; align-self: center; }
 .ec-price--sm { --h: 40px; } .ec-price--lg { --h: 84px; }
-.ec-price--hang::before { content: ''; position: absolute; right: calc(100% + var(--h) * .37); bottom: 50%; width: calc(var(--h) * .9); height: calc(var(--h) * .9); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M49 49C36 50 22 44 16 30S18 6 6 2M49 49C40 42 30 34 29 22S24 4 17 2' fill='none' stroke='%233A0F16' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 100% 100% / contain no-repeat; }
+.ec-price--hang::before { content: ''; position: absolute; right: calc(100% - var(--h) * .39); bottom: 50%; width: calc(var(--h) * .9); height: calc(var(--h) * .9); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M49 49C36 50 22 44 16 30S18 6 6 2M49 49C40 42 30 34 29 22S24 4 17 2' fill='none' stroke='%233A0F16' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 100% 100% / contain no-repeat; }
 .ec-price--swing { animation: ec-swing 1.1s var(--motion-easing-out) both; } @keyframes ec-swing { 0% { rotate: -16deg; } 45% { rotate: 1deg; } 100% { rotate: -4deg; } }
 
 /* ---------- Tag: dato corto, no se pulsa ---------- */
@@ -69,7 +76,7 @@
 
 /* ---------- Card: la caja que sujeta el texto ---------- */
 .ec-card { display: grid; gap: 18px; align-content: start; box-sizing: border-box; padding: clamp(24px, 2.6vw, 40px); border-radius: var(--border-radius-lg); background: var(--background-surface-strong-default); color: var(--text-on-surface-default); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--accent-sombra) 50%, transparent), 0 2px 6px color-mix(in srgb, var(--accent-sombra) 12%, transparent); }
-.ec-card--flat { box-shadow: none; } .ec-card--accent { --text-on-surface-default: var(--accent-tinta); --text-on-surface-subtle-default: var(--accent-tinta-suave); --text-link-default: var(--accent-tinta); --text-link-hover: var(--accent-tinta-suave); --border-action-strong-focus: var(--accent-tinta); background: var(--accent-fondo); color: var(--accent-tinta); }
+.ec-card--flat { box-shadow: none; } .ec-card--accent { background: var(--accent-fondo); color: var(--accent-tinta); }
 .ec-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px 24px; margin: 0; } .ec-facts div { display: grid; gap: 2px; } .ec-facts dt { font: var(--type-caption-regular); color: var(--text-on-surface-subtle-default); } .ec-facts dd { margin: 0; font: var(--type-heading-sm); }
 
 /* ---------- Tabs: bandeja de color y una nube que se desliza ---------- */
@@ -84,6 +91,10 @@
 .ec-card:not(.ec-card--accent) .ec-tabs { --bandeja: color-mix(in srgb, var(--accent-figura) 34%, var(--background-surface-strong-default)); --paso: color-mix(in srgb, var(--accent-figura) 50%, var(--background-surface-strong-default)); --letra: var(--text-on-surface-default); }
 /* Sin sistema.js no hay nube: la opción elegida se pinta sola */
 .ec-tabs label:has(:checked) { color: var(--text-on-status-default); } .ec-tabs:not(:has(.ec-tabs__cloud)) label:has(:checked) { background: var(--background-action-soft-default); }
+/* Light: sin bandeja, sobre el color. La elegida es una nube de la masa del dulce */
+.ec-tabs--light { --bandeja: none; --paso: color-mix(in srgb, currentColor 10%, transparent); padding: 6px 6px 14px; margin: -6px -6px -14px; }
+.ec-tabs--light .ec-tabs__cloud { background: var(--accent-masa); box-shadow: inset 0 -9px 11px -8px color-mix(in srgb, var(--accent-masa-borde) 62%, transparent), inset 0 8px 9px -7px var(--accent-masa-luz), 0 6px 10px -5px var(--accent-sombra); }
+.ec-tabs--light label:has(:checked) { color: var(--accent-masa-texto); } .ec-tabs--light:not(:has(.ec-tabs__cloud)) label:has(:checked) { background: var(--accent-masa); }
 
 /* ---------- Choice: relleno y tamaño del encargo ---------- */
 .ec-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -92,7 +103,7 @@
 .ec-choice small { font: var(--type-caption-regular); color: var(--text-on-surface-subtle-default); }
 .ec-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .ec-choice::after { content: ''; position: absolute; right: 18px; top: 50%; width: 24px; height: 24px; margin-top: -12px; box-sizing: border-box; border-radius: 50%; border: var(--border-width-default) solid var(--border-surface-strong-default); transition: border var(--motion-duration-fast); }
-.ec-choice:has(:checked) { background: var(--background-action-soft-hover); box-shadow: inset 0 0 0 var(--border-width-strong) var(--background-brand-default); } .ec-choice:has(:checked)::after { border: 8px solid var(--background-brand-default); }
+.ec-choice:has(:checked) { background: var(--background-action-soft-hover); box-shadow: inset 0 0 0 var(--border-width-strong) var(--background-action-strong-default); } .ec-choice:has(:checked)::after { border: 8px solid var(--background-action-strong-default); }
 @media (hover: hover) { .ec-choice:hover:not(:has(:checked)) { background: var(--background-action-soft-hover); box-shadow: inset 0 0 0 var(--border-width-default) var(--border-action-strong-default); } }
 .ec-choice:has(:focus-visible) { outline: var(--border-width-focus) solid var(--border-action-strong-focus); outline-offset: var(--border-offset-focus); }
 
@@ -121,6 +132,11 @@
 
 /* ---------- Header, Menu, Sidebar, Footer ---------- */
 .ec-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 12px 12px 28px; border-radius: var(--border-radius-full); background: rgb(255 255 255 / .86); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); color: var(--text-on-surface-default); box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--accent-sombra) 55%, transparent); }
+/* Light: sin cápsula sobre el color. Va con data-accent en la cabecera; prepareHeader la recoge al bajar */
+.ec-header { transition: background-color var(--motion-duration-fast), box-shadow var(--motion-duration-fast); }
+.ec-header--light { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; --text-brand-default: var(--accent-marca); }
+.ec-header--light .ec-nav a[aria-current] { background: color-mix(in srgb, currentColor 12%, transparent); }
+@media (hover: hover) { .ec-header--light .ec-nav a:hover { background: color-mix(in srgb, currentColor 10%, transparent); } }
 .ec-brand { font: 400 24px/1 Caprasimo, 'Cooper Black', serif; color: var(--text-brand-default); text-decoration: none; white-space: nowrap; }
 .ec-nav { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .ec-nav a { display: grid; place-items: center; height: 44px; padding: 0 18px 1px; border-radius: var(--border-radius-full); color: var(--text-on-surface-default); font: var(--type-button-md); text-decoration: none; transition: background-color var(--motion-duration-fast); }
@@ -143,9 +159,14 @@
 .ec-spinner { --s: 64px; width: var(--s); height: var(--s); display: block; overflow: visible; } .ec-button .ec-spinner { --s: 24px; width: 24px; height: 24px; stroke: none; fill: currentColor; }
 .ec-spinner circle { fill: currentColor; transform-box: fill-box; transform-origin: center; animation: ec-nata 1.2s calc(var(--i) * .12s) infinite; } @keyframes ec-nata { 0%, 70%, 100% { scale: .55; opacity: .45; } 25% { scale: 1; opacity: 1; } }
 
+/* ---------- CloudWord: letra de nube. Una palabra por pantalla, la del relleno ---------- */
+.ec-cloud-word { display: block; width: 100%; height: auto; overflow: visible; }
+
 /* ---------- Product ---------- */
 .ec-product { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .ec-product__stage { position: relative; display: grid; place-items: center; aspect-ratio: 1 / .88; } .ec-product__stage .shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent-figura); } .ec-product__stage img { position: relative; width: 78%; height: auto; } .ec-product__stage .ec-price { position: absolute; right: 2%; top: 4%; z-index: 2; }
+/* Lo normal: los datos van directos sobre el color. Si detrás hay foto, mantel o textura, ec-card en su lugar */
+.ec-product__info { display: grid; gap: clamp(16px, 1.8vw, 24px); justify-items: start; align-content: start; min-width: 0; }
 .ec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 @media (max-width: 860px) { .ec-product, .ec-footer { grid-template-columns: minmax(0, 1fr); } .ec-tabs label { padding-inline: 15px; } }
 

@@ -16,9 +16,13 @@
 #hero canvas { translate: 0 calc(var(--q) * -9%); transition: opacity .5s .3s; } #hero.cargando:not(.lista) canvas { opacity: 0; }
 #hero .escena::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: calc(var(--q) * .34); pointer-events: none; }
 
+/* El esquema de cada relleno (fondo, masa de la letra, selector) sale de data-accent. «Solo» va sobre lima para que la corteza destaque, con letra de masa dorada */
+#hero[data-accent="nata"] { --nube-borde: .38; } #hero[data-accent="crema"] { --nube-borde: .95; }
+#hero[data-accent="lima"] { --accent-masa: #e18931; --accent-masa-luz: #feebd9; --accent-masa-borde: #743700; --accent-masa-texto: #3a0f16; }
+
 /* El relleno en letra de nube, con la sombra por dentro en el tono de la escena */
 #hero .palabra { --u: min(.088vw, .138svh, 90vw / var(--n, 700)); position: absolute; left: calc(var(--margin) - 8 * var(--u)); top: 45.5%; margin: 0; width: calc(var(--n) * var(--u)); translate: calc(var(--p) * -14vw) calc(var(--p) * -30svh); opacity: calc(1 - var(--p) * 1.6); }
-#hero .palabra svg { position: absolute; left: calc(var(--l) * var(--u)); top: 0; width: var(--u); height: var(--u); overflow: visible; fill: #fff; animation: letra 1.1s var(--sale) calc(var(--k) * 60ms) backwards; filter: drop-shadow(0 14px 14px rgb(90 30 20 / .16)); }
+#hero .palabra svg { position: absolute; left: calc(var(--l) * var(--u)); top: 0; width: var(--u); height: var(--u); overflow: visible; animation: letra 1.1s var(--sale) calc(var(--k) * 60ms) backwards; }
 @keyframes letra { from { translate: 0 calc(90 * var(--u)); opacity: 0; } }
 #hero.cargando .palabra { display: none; }
 
@@ -26,29 +30,28 @@
 #hero canvas[data-agarrado] { cursor: grabbing; }
 #hero #fija { position: absolute; left: 65%; top: 66%; width: auto; height: 118%; translate: -50% -50%; }
 
-/* Caja: todo el texto va sobre blanco, nunca sobre la foto ni el color */
-#hero :is(.presenta, .tamanos) { position: relative; height: 100vh; height: 100svh; min-height: 560px; pointer-events: none; }
-#hero .presenta { margin-top: max(-100svh, -100vh); } @media (max-height: 560px) { #hero .presenta { margin-top: -560px; } }
-#hero .salida { height: 125vh; height: 125svh; }
-#hero .caja { position: absolute; gap: 16px; padding: 28px; pointer-events: auto; }
-#hero .presenta .caja { left: var(--margin); bottom: clamp(20px, 5svh, 48px); width: min(25rem, 32vw); opacity: calc(1 - var(--p) * 3.2); transition: opacity .9s var(--sale), translate .9s var(--sale); }
-#hero.cargando .presenta .caja { opacity: 0; translate: 0 24px; }
-#hero h1 span { display: block; } #hero h1 { font-size: clamp(28px, 2.35vw, 36px); } #hero #detalle { font: var(--type-caption-regular); color: var(--text-on-surface-subtle-default); }
-#hero .ec-fieldset > legend { margin-bottom: 8px; font: var(--type-body-strong); font-size: 15px; } #hero .ec-tabs { display: flex; } #hero .ec-tabs label { flex: 1 1 0; padding-inline: 4px; font-size: 16px; }
-#hero #precio { position: absolute; margin: 0; right: 14px; top: -24px; --h: 62px; }
-#hero .caja i { display: block; font-style: normal; animation: sube .7s var(--sale) backwards; }
+/* Nada pisa el roscón. El texto flota en los huecos de alrededor, sobre color liso, y se queda quieto mientras cambia la escena */
+#hero { height: 325vh; height: 325svh; }
+#hero .parada { position: absolute; top: 100vh; top: 100svh; }
+#hero :is(.info, .tamanos) { position: absolute; color: var(--accent-tinta); pointer-events: none; }
+#hero .info { left: var(--margin); top: 52%; width: min(23rem, 29vw); display: grid; justify-items: start; gap: 12px; }
+#hero .info { opacity: calc(1 - var(--p) * 6); } #hero :is(.info, .ec-tabs) { transition: opacity .9s var(--sale), translate .9s var(--sale); }
+#hero.cargando :is(.info, .ec-tabs) { opacity: 0; translate: 0 20px; }
+#hero h1 { font-size: clamp(27px, 2.8vw, 44px); } #hero h1 span { display: block; } #hero #detalle { color: var(--accent-tinta-suave); }
+#hero #precio { margin: 8px 0 0 -4px; }
+#hero .info i { display: block; font-style: normal; animation: sube .7s var(--sale) backwards; }
 @keyframes sube { from { translate: 0 14px; opacity: 0; } }
-
+/* Selector ligero: solo palabras, y una nube pequeña en la elegida */
+#hero .ec-tabs { position: absolute; left: calc(var(--margin) - 18px); bottom: clamp(18px, 4.5svh, 40px); overflow: visible; }
+#hero .ec-tabs label { padding-inline: 18px; font-size: 16px; } #hero .ec-tabs__cloud { top: 9px; height: 38px; }
+#hero .ec-tabs { opacity: max(1 - var(--p) * 6, var(--p) * 5 - 4); } #hero[data-paso="1"] .ec-tabs { left: calc(60% - 18px); bottom: auto; top: calc(52% + 168px); }
 #hero canvas:focus-visible { outline: 3px solid var(--border-action-strong-focus); }
 
-/* Tamaños y precios */
-#hero .tamanos .caja { top: 50%; right: var(--margin); width: min(31rem, 40vw); padding: 36px; translate: 0 calc(-50% + (1 - var(--p)) * 12svh); opacity: calc(var(--p) * 3.4 - 2.2); }
-#hero table { width: 100%; border-collapse: collapse; }
-#hero :is(th, td) { padding: 16px 10px 16px 0; text-align: left; font-weight: 400; vertical-align: middle; }
-#hero thead th { padding: 0 10px 8px 0; font-size: 15px; font-weight: 500; color: var(--text-on-surface-subtle-default); }
-#hero tbody tr { border-top: 1px solid rgb(58 15 22 / .14); }
-#hero tbody th { font-size: 20px; font-weight: 500; }
-#hero td small { display: block; margin: 6px 0 0 4px; font-size: 15px; color: var(--text-on-surface-subtle-default); }
+/* Tamaños y precios: en su mitad, sin tocar la masa. Cambian con el selector, que sigue a mano */
+#hero .tamanos { left: 60%; right: var(--margin); top: 52%; translate: 0 calc(-50% + (1 - var(--p)) * 40px); opacity: calc(var(--p) * 5 - 4); }
+#hero h2 { font-size: clamp(30px, 3.4vw, 52px); } #hero #con { margin-top: 8px; color: var(--accent-tinta-suave); }
+#hero dl { display: flex; gap: clamp(28px, 4vw, 64px); margin: 32px 0 0; }
+#hero dt { font: var(--type-heading-sm); } #hero dd { margin: 2px 0 0; } #hero dd + dd { margin: 14px 0 0 -4px; }
 
 /* Carga: un aro mínimo. Al terminar se abre hasta el tamaño del roscón, de él sale el color y sobre él se escudilla la nata */
 #hero .carga { position: absolute; inset: 0; pointer-events: none; }
@@ -60,15 +63,17 @@
 #hero.lista .carga .avance { stroke-dasharray: none; } #hero.lista .carga circle { stroke: #fff; }
 
 @media (max-aspect-ratio: 1/1) {
-  #hero .palabra { --u: calc(80vw / var(--n, 700)); top: 24%; left: 10vw; }
-  #hero .presenta .caja, #hero .tamanos .caja { left: var(--margin); right: var(--margin); width: auto; max-width: 30rem; margin-inline: auto; padding: 20px; border-radius: 24px; }
-  #hero .presenta .caja { bottom: 16px; }
-  #hero .caja { gap: 12px; } #hero :is(h1, h2) { font-size: 27px; } #hero #precio { right: 8px; --h: 56px; }
-  #hero #fija { left: 56%; top: 38%; width: 130%; height: auto; }
-  #hero .carga svg, #hero.lista .carga svg { left: 50%; top: 40%; } #hero.lista .carga svg { width: 70vw; height: 32vw; }
-  #hero .escena::before { clip-path: circle(150% at 50% 40%); } #hero.cargando:not(.lista) .escena::before { clip-path: circle(0 at 50% 40%); }
-  #hero .tamanos .caja { top: auto; bottom: 16px; translate: 0 calc((1 - var(--p)) * 12svh); } #hero table { margin-top: 12px; } #hero :is(th, td) { padding-block: 10px; } #hero tbody th { font-size: 17px; }
+  #hero .palabra { --u: min(76vw / var(--n, 700), .155svh); top: calc(92px + 232 * var(--u)); left: calc(50% - var(--n) * var(--u) / 2); }
+  #hero .info { left: 24px; right: 24px; top: auto; bottom: 78px; width: auto; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+  #hero :is(h1, h2) { font-size: 27px; } #hero #detalle { grid-column: 1 / -1; font-size: 16px; line-height: 1.5; } #hero #precio { --h: 48px; grid-area: 1 / 2; margin: 0; }
+  #hero .ec-tabs, #hero[data-paso] .ec-tabs { left: 12px; right: 12px; top: auto; bottom: 16px; display: flex; opacity: 1; } #hero.cargando .ec-tabs { opacity: 0; } #hero .ec-tabs label { flex: 1 1 0; padding-inline: 4px; }
+  #hero #fija { left: 50%; top: 44%; width: 118%; height: auto; }
+  #hero .carga svg, #hero.lista .carga svg { left: 50%; top: 44%; } #hero.lista .carga svg { width: 70vw; height: 32vw; }
+  #hero .escena::before { clip-path: circle(150% at 50% 44%); } #hero.cargando:not(.lista) .escena::before { clip-path: circle(0 at 50% 44%); }
+  #hero .tamanos { left: 24px; right: 24px; top: auto; bottom: 84px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; translate: 0 calc((1 - var(--p)) * 30px); }
+  #hero #con { margin: 0; } #hero dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; } #hero dd + dd { margin-top: 10px; } #hero dl .ec-price { --h: 48px; }
 }
-@media (max-height: 660px) and (min-aspect-ratio: 1/1) { #hero .caja { gap: 12px; padding: 20px; } #hero #detalle { display: none; } #hero #precio { --h: 50px; top: -18px; } }
+@media (max-height: 660px) and (min-aspect-ratio: 1/1) { #hero #detalle { display: none; } }
+@media (max-height: 620px) and (max-aspect-ratio: 1/1) { #hero #detalle { display: none; } }
 @media (prefers-reduced-motion: reduce) { #hero, #hero *, #hero *::before { transition-duration: .01s !important; transition-delay: 0s !important; animation-duration: .01s !important; animation-delay: 0s !important; } #hero .carga svg { animation-duration: 3s !important; } }
 
