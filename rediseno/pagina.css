@@ -139,7 +139,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
   .encargo { padding-bottom: calc(108px + var(--curva)); } .d-6 { width: 92px; left: auto; right: 10px; bottom: -94px; }
   /* El resumen va compacto: foto pequeña al lado, y el botón de enviar a mano */
   .resumen { position: relative; top: 0; grid-template-columns: clamp(76px, 26vw, 104px) minmax(0, 1fr); gap: 14px 18px; } .resumen > * { grid-column: 1/-1; } .resumen .resumen__foto { grid-column: 1; grid-row: 1/3; align-self: center; } .resumen .resumen__titulo, .resumen #resumen { grid-column: 2; } .resumen__titulo { align-self: end; gap: 10px 12px; } .resumen #resumen { align-self: start; }
-  .encargo__campos { gap: 24px; } #detalle-nota { min-height: 104px; }
+  .encargo__campos { gap: 24px; }
   .pie .ec-footer { justify-items: start; } .pie .ec-footer ul { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px clamp(24px, 9vw, 40px); } .pie .ec-footer li { white-space: nowrap; } .sello { justify-self: center; }
   /* Cada dulce cabe casi entero en una pantalla: foto, nombre, precio y botón se leen juntos */
   .hoja .escena { gap: 14px; padding-top: 24px; padding-bottom: calc(var(--curva) + 20px); } .ficha:not(.ec-card) { gap: 12px; } .ficha .ec-h1 { font-size: clamp(30px, 8.6vw, 38px); } .ficha .ec-lead { font-size: 19px; line-height: 1.35; } .ficha .ec-body { font-size: 16px; line-height: 1.5; } .ficha .ec-actions { gap: 4px; margin-top: 4px; }
