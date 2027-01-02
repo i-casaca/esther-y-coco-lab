@@ -42,7 +42,7 @@
 .ec-button--quiet:active:not(:disabled, [aria-disabled=true]) { --nube: color-mix(in srgb, currentColor 18%, transparent); box-shadow: none; }
 .ec-button:is(:disabled, [aria-disabled=true]) { background: color-mix(in srgb, currentColor 9%, transparent); color: var(--text-on-surface-subtle-default); box-shadow: none; cursor: not-allowed; }
 .ec-button[aria-busy=true] { pointer-events: none; }
-:is(.ec-button, .ec-link, .ec-icon-button, .ec-nav a, .ec-sidebar a):focus-visible { outline: var(--border-width-focus) solid var(--border-action-strong-focus); outline-offset: var(--border-offset-focus); }
+:is(.ec-button, .ec-link, .ec-icon-button, .ec-brand, .ec-nav a, .ec-menu li a, .ec-sidebar a):focus-visible { outline: var(--border-width-focus) solid var(--border-action-strong-focus); outline-offset: var(--border-offset-focus); }
 .ec-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Link: siempre subrayado; al pasar cambia el color ---------- */
@@ -120,11 +120,11 @@
 @media (hover: hover) { .ec-field :is(input, select, textarea):hover { box-shadow: inset 0 0 0 var(--border-width-default) var(--border-action-strong-default); } }
 .ec-field__help { margin: 0; font: var(--type-caption-regular); color: var(--text-on-surface-subtle-default); }
 .ec-field[data-error] :is(input, select, textarea) { box-shadow: inset 0 0 0 var(--border-width-strong) var(--border-danger-default); } .ec-field[data-error] .ec-field__help { color: var(--text-danger-default); font-weight: 500; }
-/* Después del error, para que el foco también se vea en un campo que falla */
-.ec-field :is(input, select, textarea):focus { outline: var(--border-width-focus) solid transparent; box-shadow: inset 0 0 0 var(--border-width-strong) var(--border-action-strong-focus), 0 0 0 4px var(--background-selected-subtle-default); }
-.ec-field[data-error] :is(input, select, textarea):focus { box-shadow: inset 0 0 0 var(--border-width-strong) var(--border-danger-default), 0 0 0 var(--border-width-focus) var(--background-surface-default), 0 0 0 6px var(--border-action-strong-focus); }
+/* focus-within: en la fecha, el icono del calendario es otra parada del tabulador y el campo deja de cumplir :focus.
+   Después del error, para que el foco también se vea en un campo que falla */
+.ec-field :is(input, select, textarea):focus-within { outline: var(--border-width-focus) solid transparent; box-shadow: inset 0 0 0 var(--border-width-strong) var(--border-action-strong-focus), 0 0 0 4px var(--background-selected-subtle-default); }
+.ec-field[data-error] :is(input, select, textarea):focus-within { box-shadow: inset 0 0 0 var(--border-width-strong) var(--border-danger-default), 0 0 0 var(--border-width-focus) var(--background-surface-default), 0 0 0 6px var(--border-action-strong-focus); }
 .ec-field:has(:disabled) { color: var(--text-on-surface-subtle-default); } .ec-field :is(input, select, textarea):disabled { opacity: 1; cursor: not-allowed; background: var(--background-surface-subtle-default); color: var(--text-on-surface-subtle-default); box-shadow: inset 0 0 0 var(--border-width-default) var(--border-surface-disabled); }
-.ec-stepper { display: inline-flex; align-items: center; gap: 14px; } .ec-stepper output { min-width: 2ch; text-align: center; font: var(--type-heading-md); }
 
 /* ---------- Notice ---------- */
 .ec-notice { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 16px 20px; border-radius: var(--border-radius-md); background: var(--background-info-subtle-default); color: var(--text-on-status-default); font: var(--type-body-md); margin: 0; }
@@ -179,7 +179,7 @@
   .ec-button, .ec-icon-button, .ec-tag, .ec-card, .ec-tabs, .ec-choice, .ec-header, .ec-sidebar, .ec-menu, .ec-notice, .ec-field :is(input, select, textarea) { border: 1px solid; }
   .ec-tabs label:has(:checked), .ec-choice:has(:checked), :is(.ec-nav, .ec-sidebar, .ec-menu) [aria-current] { outline: 2px solid Highlight; outline-offset: -3px; }
   .ec-price--hang::before { background: CanvasText; }
-  .ec-field :is(input, select, textarea):focus { outline-color: Highlight; }
+  .ec-field :is(input, select, textarea):focus-within { outline-color: Highlight; }
   .ec-field[data-error] :is(input, select, textarea) { border-width: 3px; }
   :is(.ec-button, .ec-icon-button):is(:disabled, [aria-disabled=true]) { color: GrayText; border-color: GrayText; }
 }
