@@ -72,7 +72,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 }
 @media (min-width: 861px) and (min-height: 680px) and (max-height: 820px) {
   .titular { top: 86px; } .hoja .escena { padding-top: 148px; padding-bottom: 20px; }
-  .ficha { gap: 13px; } .ficha.ec-card { gap: 11px; padding: 22px 28px; } .ficha .ec-h1 { font-size: 48px; } .ficha.ec-card .ec-h1 { font-size: 32px; } .ficha .ec-lead { font-size: 19px; } .ficha .ec-body { font-size: 15.5px; line-height: 1.5; }
+  .ficha { gap: 13px; } .ficha.ec-card { gap: 11px; padding: 22px 28px; } .ficha .ec-h1 { font-size: 48px; } .ficha.ec-card .ec-h1 { font-size: 32px; } .ficha .ec-lead { font-size: 19px; } .ficha .ec-body { font-size: 16px; line-height: 1.5; }
 }
 
 @media (min-width: 861px) and (max-width: 1180px) and (min-height: 680px) { .hoja .escena { grid-template-columns: 25rem minmax(0, 1fr); } .hoja.serie--velas .escena { grid-template-columns: minmax(0, 1fr) 25rem; } .hoja .escena .pieza { width: min(100%, 38vw, 100svh - 220px); } .ficha .ec-h1 { font-size: 42px; } }
@@ -112,6 +112,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 .alma { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px) 4vw; align-items: center; padding: clamp(96px, 11vw, 168px) var(--margin) clamp(88px, 9vw, 136px); }
 .alma .dibujo { position: static; } .alma__texto { display: grid; gap: 22px; justify-items: start; }
 .alma .ec-note { color: var(--text-brand-default); }
+.pasos__titulo { grid-column: 1/-1; margin-bottom: calc(-1 * clamp(8px, 2.4vw, 36px)); }
 .pasos { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 4vw; margin: 0; padding: 0; list-style: none; counter-reset: p; }
 .pasos li { display: grid; align-content: start; gap: 8px; counter-increment: p; } .pasos li::before { content: counter(p); font: 400 64px/1 Caprasimo, serif; color: var(--text-brand-default); } .pasos .ec-body { max-width: 34ch; }
 
@@ -126,6 +127,7 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
 .d-6 { width: 150px; left: -96px; bottom: -58px; }
 
 .pie { margin-top: calc(-1 * var(--curva)); overflow: clip; } .pie .ec-footer > div { display: grid; gap: 24px; } .pie .ec-link { display: inline-flex; align-items: center; min-height: 44px; } .pie .ec-footer { align-items: center; }
+.pie__contacto { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5em; }
 .sello { width: clamp(150px, 16vw, 232px); height: auto; }
 
 @media (max-width: 860px) {
@@ -134,10 +136,15 @@ body { margin: 0; background: #fbe0da; overflow-x: clip; font-synthesis: none; }
   .ficha .ec-link { display: inline-flex; align-items: center; min-height: 44px; }
   .titular .ec-tabs label { padding-inline: clamp(6px, calc((100vw - 310px) / 8), 13px); }
   .alma, #nota, .pasos { grid-template-columns: minmax(0, 1fr); } .alma { padding-top: 72px; } .pasos li { grid-template-columns: 56px 1fr; } .pasos li::before { grid-row: 1/3; font-size: 48px; }
-  .encargo { padding-bottom: calc(150px + var(--curva)); } .resumen { position: relative; top: 0; } .d-6 { width: 110px; left: auto; right: 10px; bottom: -112px; }
-  .pie .ec-footer { justify-items: start; } .sello { justify-self: center; }
+  .encargo { padding-bottom: calc(108px + var(--curva)); } .d-6 { width: 92px; left: auto; right: 10px; bottom: -94px; }
+  /* El resumen va compacto: foto pequeña al lado, y el botón de enviar a mano */
+  .resumen { position: relative; top: 0; grid-template-columns: clamp(76px, 26vw, 104px) minmax(0, 1fr); gap: 14px 18px; } .resumen > * { grid-column: 1/-1; } .resumen .resumen__foto { grid-column: 1; grid-row: 1/3; align-self: center; } .resumen .resumen__titulo, .resumen #resumen { grid-column: 2; } .resumen__titulo { align-self: end; gap: 10px 12px; } .resumen #resumen { align-self: start; }
+  .encargo__campos { gap: 24px; } #detalle-nota { min-height: 104px; }
+  .pie .ec-footer { justify-items: start; } .pie .ec-footer ul { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px clamp(24px, 9vw, 40px); } .pie .ec-footer li { white-space: nowrap; } .sello { justify-self: center; }
+  /* Cada dulce cabe casi entero en una pantalla: foto, nombre, precio y botón se leen juntos */
+  .hoja .escena { gap: 14px; padding-top: 24px; padding-bottom: calc(var(--curva) + 20px); } .ficha:not(.ec-card) { gap: 12px; } .ficha .ec-h1 { font-size: clamp(30px, 8.6vw, 38px); } .ficha .ec-lead { font-size: 19px; line-height: 1.35; } .ficha .ec-body { font-size: 16px; line-height: 1.5; } .ficha .ec-actions { gap: 4px; margin-top: 4px; }
   /* El dulce se ve entero: la etiqueta cuelga fuera y los dibujos pisan el borde de la ficha */
-  .hoja .escena .pieza { margin-top: 44px; width: min(88%, 52svh, 460px) !important; } .pieza > .ec-price { right: -7%; top: -12%; --h: 62px; }
+  .hoja .escena .pieza { margin-top: 40px; width: min(80%, 40svh, 460px) !important; } .pieza > .ec-price { right: -7%; top: -12%; --h: 62px; }
   .d-1 { left: -6%; width: 25%; bottom: -7%; } .d-3 { width: 25%; left: -8%; bottom: -7%; } .d-4, .d-7, .d-8, .d-9 { right: -7%; width: 26%; bottom: -7%; } .d-5 { left: -8%; width: 27%; bottom: -7%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dibujo svg, .dibujo [data-p], .resumen__foto .pieza { animation: none !important; } }
