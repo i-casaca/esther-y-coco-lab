@@ -31,7 +31,7 @@ Cada regla lleva su origen entre corchetes. «Isma» es una decisión suya, reco
 
 **Sistema**
 - Los componentes se usan, no se copian ni se rehacen en la página. [`rediseno/sistema/LEEME.md`]
-- Un componente se llama igual en Figma y en código. `kind` en Figma es `data-kind` en HTML. [`rediseno/sistema/LEEME.md`]
+- Un componente se llama igual en Figma y en código. Las variantes son clases: `Kind=secondary` en Figma es `ec-button--secondary` en HTML. El color del dulce va en `data-accent`. [`rediseno/sistema/LEEME.md`]
 - Un token se llama igual en los dos sitios: `text/link/default` es `--text-link-default`. [`rediseno/sistema/LEEME.md`]
 - Los valores manda Figma. En código se cambian en `tokens.json` y se genera `tokens.css`, que no se edita. [`rediseno/sistema/LEEME.md`]
 - Los botones parecen botones, al estilo de la letra de nube. Al pasar por encima no se subrayan. [Isma]
