@@ -52,7 +52,7 @@ const pon=k=>{const c=C[k];document.querySelectorAll('#todo .t').forEach(t=>{con
 $('#sw').innerHTML=Object.entries(C).map(([k,c])=>`<button data-k="${k}" style="--c:${c.fondo}" aria-label="Fondo ${k}" aria-pressed="false"><i></i></button>`).join('');
 $('#sw').onclick=e=>{const b=e.target.closest('button');b&&pon(b.dataset.k)};
 $('#dib').innerHTML=S('escenas/esther-amasa.svg');
-$('#res').textContent=`${A.length} piezas para montar la web, las etiquetas y las redes sin dibujar nada nuevo. Formas, patrones, marcos y delantales existen en nueve juegos de color, uno por sabor.`;
+$('#res').textContent=`${A.length} piezas para montar la web, las etiquetas y las redes sin dibujar nada nuevo. Formas, patrones, marcos y delantales existen en diez juegos de color, uno por sabor.`;
 const P=(f,x,y,w,r=0,c='',k='fresa')=>`<div style="left:${x}%;top:${y}%;width:${w}%;rotate:${r}deg;${c?'--z:'+c:''}">${f.endsWith('webp')?`<img src="${f}" alt="">`:tinte(E[f],k)}</div>`;
 $('#com').innerHTML=COMB.map(c=>`<figure><div class="esc" style="--f:${c.f}">${c.p.map(p=>P(...p)).join('')}</div><figcaption>${c.t}</figcaption></figure>`).join('');
 document.querySelectorAll('.esc>div').forEach(d=>{const z=d.style.getPropertyValue('--z'),s=d.querySelector('svg');if(z&&s)s.style.color=z});

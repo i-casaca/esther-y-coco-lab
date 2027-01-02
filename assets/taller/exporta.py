@@ -62,6 +62,7 @@ for k,T in SAB.items():
     sale('letra-nube','roscon',palabra('roscon',T,SAB))
     for w,z in(('nata','nata'),('crema','crema'),('trufa','cacao'),('solo','naranja')):
         if z==k:sale('letra-nube',w,palabra(w,T,SAB))
+    if k=='solo':sale('letra-nube','solo',palabra('solo',SAB['naranja'],SAB))   # letra de masa naranja sobre fondo lima
     for a in CAT_B:
         f,n=a['familia'],a['nombre']
         if not a['archivo'].endswith('.svg'):continue
