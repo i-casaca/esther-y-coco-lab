@@ -77,6 +77,8 @@ new MutationObserver(pide).observe(hero, { attributeFilter: ['data-accent'] });
 
 prepareMenu($('#menu'), $('.ec-menu-open'));
 
+$('[data-contacto=whatsapp]').href = wa(window.SITE.whatsappText); $('[data-contacto=correo]').href = `mailto:${window.SITE.email}`;
+
 /* ---------- Encargo ---------- */
 const f = $('#nota'), sel = f.producto, E = { relleno: 'nata', tamano: 'mediano' };
 sel.innerHTML = `<option value="roscon">${ROSCON.nombre}</option>` + MOMENTOS.map(m => `<optgroup label="${m.titulo}">${DULCES.filter(d => d.momento === m.id).map(d => `<option value="${d.id}">${d.nombre}</option>`).join('')}</optgroup>`).join('');
