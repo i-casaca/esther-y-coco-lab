@@ -9,7 +9,7 @@ const wa = t => `https://wa.me/${window.SITE.whatsapp}?text=${encodeURIComponent
 /* ---------- Hojas de dulces ---------- */
 const escena = m => (d, k) => `<i class="ancla" id="${d.id}"></i>
 <article class="escena ${m.mantel ? 'ec-gingham' : ''}" data-accent="${d.acento}" data-dulce="${d.id}" style="--k:${k}">
-  <div class="${m.mantel ? 'ec-card' : 'ec-product__info'} ficha"><h3 class="ec-h1">${d.nombre}</h3><p class="ec-lead">${d.frase}</p><p class="ec-body">${d.texto}</p>
+  <div class="${m.mantel ? 'ec-card' : 'ec-product__info'} ficha"><h3 class="ec-h1" tabindex="-1">${d.nombre}</h3><p class="ec-lead">${d.frase}</p><p class="ec-body">${d.texto}</p>
     <dl class="ec-facts">${d.datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     <div class="ec-actions"><a class="ec-button" href="#encargo" data-pedir="${d.id}">${d.boton}</a><a class="ec-link" href="${wa(`Hola, Esther. Tengo una duda sobre: ${d.nombre}.`)}" target="_blank" rel="noopener">Preguntar a Esther</a></div></div>
   <figure class="pieza">${figura(d.figura)}<img src="img/${d.id}.webp" width="${d.foto[0]}" height="${d.foto[1]}" alt="${d.alt}" style="width:${d.ancho}%" ${k ? 'loading="lazy"' : ''}>${etiqueta(d.precio, 'ec-price--lg ec-price--hang')}<div class="dibujo d-${d.dibujo.split('-')[0]}" data-dibujo="${d.dibujo}" aria-hidden="true"></div></figure>
@@ -28,6 +28,8 @@ function lleva(S, k, behavior = suave()) {
   if (!fijo.matches) return S.escenas[k].previousElementSibling.scrollIntoView({ behavior });
   const r = S.el.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - 2 * innerHeight) * (S.n > 1 ? k / (S.n - 1) : 0), behavior });
 }
+// Con hojas apiladas la hoja es sticky: se calcula desde su ancla dónde se ve su final sin que la tape la siguiente
+const destapa = el => { const c = getComputedStyle(el); scrollTo({ top: scrollY + el.previousElementSibling.getBoundingClientRect().top + parseFloat(c.marginTop) - parseFloat(c.top), behavior: 'instant' }); };
 // Si se deja de bajar a medio cambio, el dulce más cercano termina de entrar
 let reposo = false, espera = 0;
 function coloca(S, top, alto, vh, dt) {
@@ -40,8 +42,13 @@ function coloca(S, top, alto, vh, dt) {
   return m !== S.s;
 }
 for (const S of series) {
-  S.tabs?.addEventListener('change', e => { if (e.target.value) lleva(S, +e.target.value); });
-  S.escenas.forEach((el, k) => el.addEventListener('focusin', () => { if (fijo.matches && Math.abs(S.s - k) > .3) lleva(S, k, 'auto'); }));
+  // Con hojas apiladas, las flechas solo cambian la opción; Intro o Espacio llevan al dulce y el foco va con ellas
+  let flecha = false;
+  S.tabs?.addEventListener('keydown', e => { flecha = e.key.startsWith('Arrow'); if (fijo.matches || e.target.type !== 'radio' || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); lleva(S, +e.target.value, 'instant'); $('h3', S.escenas[e.target.value]).focus({ preventScroll: true }); });
+  S.tabs?.addEventListener('pointerdown', () => { flecha = false; });
+  S.tabs?.addEventListener('change', e => { if (e.target.value && (fijo.matches || !flecha)) lleva(S, +e.target.value); });
+  S.escenas.forEach((el, k) => el.addEventListener('focusin', e => { if (fijo.matches) { if (Math.abs(S.s - k) > .3) lleva(S, k, 'auto'); } else if (e.target.matches('.ec-actions :focus-visible')) requestAnimationFrame(() => destapa(el)); }));
 }
 // Sin escena fija, cada hoja se queda quieta al llegar a su final y la siguiente sube por encima
 const mide = new ResizeObserver(v => v.forEach(e => e.target.style.setProperty('--h', e.target.offsetHeight + 'px'))); $$('.escena').forEach(e => mide.observe(e));

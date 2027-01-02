@@ -22,6 +22,7 @@ HTML, CSS y JavaScript sin compilación. Se abre con cualquier servidor estátic
 
 - Cada sección es una hoja de color que sube y tapa a la anterior. En la merienda los dulces ruedan; en cumpleaños las tartas bajan y suben.
 - En móvil y en ventanas bajas cada dulce es una hoja de altura natural, con el mismo gesto.
+- Con hojas apiladas, al tabular la página coloca el dulce donde la hoja siguiente no lo tapa. Las flechas de las pestañas solo cambian la opción; Intro o Espacio llevan al dulce.
 - Con movimiento reducido, las escenas cambian sin animación. Sin WebGL, el roscón es una imagen fija.
 - `img/dibujos/` viene de la marca, con grupos `data-p`. Solo se animan a la vista, a saltos, como un dibujo animado.
 
